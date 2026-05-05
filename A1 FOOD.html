@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Buen Provecho! — Food & Drinks of the Spanish-Speaking World</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#f0e8ff;--lil-m:#a98fd4;--lil-d:#6e48b8;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#b84d6e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#2f7ab8;
+  --gold:#f5c842;--warm:#fff8f0;--cream:#fefcf8;
+  --tx:#1a1028;--tx-m:#4a3660;--tx-s:#8a7a9a;
+  --bdr:rgba(200,180,227,.22);--sh:0 4px 32px rgba(120,80,180,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--tx);}
+
+/* HERO */
+.hero{
+  background:linear-gradient(145deg,#d0b8f0 0%,#f5ccd8 35%,#b5d8f2 100%);
+  padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.hero-orbs circle{opacity:.12;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.6);border-radius:100px;padding:5px 20px;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:1rem;position:relative;z-index:1;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;text-shadow:0 3px 24px rgba(70,20,120,.2);line-height:1.1;margin-bottom:.5rem;position:relative;z-index:1;}
+.hero h1 em{font-style:italic;opacity:.92;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.92);max-width:600px;margin:.5rem auto 1.5rem;line-height:1.65;position:relative;z-index:1;}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.4rem;position:relative;z-index:1;}
+.hp{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.44);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:4px;}
+.prog-bg{background:rgba(255,255,255,.2);border-radius:100px;height:6px;max-width:660px;width:100%;overflow:hidden;margin:0 auto;position:relative;z-index:1;}
+.prog-fill{height:100%;background:rgba(255,255,255,.85);border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1);width:11%;}
+
+/* NAV */
+.tnav{display:flex;gap:5px;padding:.85rem 1.4rem;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);flex-wrap:wrap;position:sticky;top:0;z-index:300;}
+.nb{padding:6px 12px;border-radius:100px;border:1.5px solid var(--lil-m);background:transparent;color:var(--tx-m);font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+/* PAGE */
+.pg{padding:2rem 1.5rem;max-width:980px;margin:0 auto;}
+.mod{display:none;animation:fu .4s ease;}
+.mod.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* MODULE HEADER */
+.mhd{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;padding:1.5rem 1.7rem;background:var(--white,#fff);border-radius:22px;border:1px solid var(--bdr);box-shadow:var(--sh);position:relative;overflow:hidden;}
+.mhd::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:22px 0 0 22px;}
+.m1 .mhd::before,.m3 .mhd::before,.m5 .mhd::before,.m7 .mhd::before,.m9 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--pnk-m));}
+.m2 .mhd::before,.m4 .mhd::before,.m6 .mhd::before,.m8 .mhd::before{background:linear-gradient(180deg,var(--pnk-m),var(--blu-m));}
+.micon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;margin-left:6px;}
+.mhd-info h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--tx);line-height:1.2;}
+.mhd-info p{font-size:13px;color:var(--tx-s);margin-top:4px;line-height:1.5;}
+.mmeta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ltag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+/* SECTION LABEL */
+.sl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx-s);margin:2rem 0 .85rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* BIG FOOD CARD */
+.food-hero{background:#fff;border-radius:22px;border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--sh);margin:.8rem 0 1.2rem;}
+.food-hero-banner{height:120px;display:flex;align-items:center;justify-content:space-around;padding:1rem;position:relative;}
+.food-hero-emoji{font-size:3.5rem;filter:drop-shadow(0 4px 12px rgba(0,0,0,.12));}
+.food-hero-body{padding:1.3rem 1.5rem;}
+.food-hero-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--tx);margin-bottom:3px;}
+.food-hero-body .subtitle{font-size:13px;color:var(--tx-s);margin-bottom:.7rem;}
+.food-hero-body p{font-size:14px;color:var(--tx-m);line-height:1.75;}
+.food-hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8rem;}
+.ftag{display:inline-block;border-radius:100px;padding:3px 11px;font-size:11px;font-weight:700;}
+.ftag.country{background:var(--lil-l);color:var(--lil-d);}
+.ftag.type{background:var(--pnk-l);color:var(--pnk-d);}
+.ftag.level{background:var(--blu-l);color:var(--blu-d);}
+.ftag.hot{background:#fff0e6;color:#d4600a;}
+.ftag.sweet{background:#fff5e6;color:#c47c00;}
+
+/* DISH GRID */
+.dish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:.5rem 0 1.2rem;}
+.dcard{background:#fff;border-radius:18px;border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--sh);transition:transform .2s;}
+.dcard:hover{transform:translateY(-3px);}
+.dcard-banner{padding:1.1rem 1rem .7rem;display:flex;align-items:center;gap:.8rem;}
+.dcard-emoji{font-size:2.4rem;line-height:1;filter:drop-shadow(0 2px 8px rgba(0,0,0,.1));}
+.dcard-hd{flex:1;}
+.dcard-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--tx);line-height:1.2;}
+.dcard-origin{font-size:10.5px;color:var(--tx-s);margin-top:2px;}
+.dcard-body{padding:.5rem 1rem 1rem;}
+.dcard-pron{font-size:11px;color:var(--blu-d);font-style:italic;margin-bottom:5px;display:block;}
+.dcard-desc{font-size:13px;color:var(--tx-m);line-height:1.6;}
+.dcard-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:.6rem;}
+
+/* MEGA PICTORIAL */
+.pic-board{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l) 50%,var(--blu-l));border-radius:18px;padding:1.3rem;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);}
+.pic-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--lil-d);margin-bottom:.9rem;}
+.pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;}
+.pc{background:#fff;border-radius:13px;padding:.75rem .4rem;text-align:center;border:1px solid rgba(200,180,227,.18);transition:transform .2s;cursor:default;}
+.pc:hover{transform:translateY(-2px);}
+.pc-em{font-size:1.8rem;display:block;margin-bottom:4px;line-height:1;}
+.pc-es{font-size:11.5px;font-weight:800;color:var(--tx);display:block;}
+.pc-en{font-size:10px;color:var(--tx-s);display:block;margin-top:1px;}
+.pc-pr{font-size:9.5px;color:var(--blu-d);font-style:italic;display:block;margin-top:1px;}
+
+/* TABLE */
+.tw{overflow-x:auto;margin:.5rem 0 1.1rem;}
+.vt{width:100%;border-collapse:collapse;font-size:13.5px;}
+.vt th{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);padding:9px 13px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.vt td{padding:9px 13px;border-bottom:1px solid rgba(200,180,227,.18);color:var(--tx);vertical-align:top;}
+.vt td.hil{font-weight:800;color:var(--lil-d);}
+.vt td.pc2{color:var(--blu-d);font-style:italic;font-size:12px;}
+.vt td.nt{color:var(--pnk-d);font-size:12px;font-weight:700;}
+.vt tr:nth-child(even) td{background:rgba(237,228,248,.22);}
+.vt tr:last-child td{border-bottom:none;}
+
+/* DIALOGUE */
+.dlg{background:linear-gradient(145deg,var(--blu-l),rgba(220,238,250,.2));border-radius:18px;padding:1.3rem;margin:.8rem 0 1.2rem;border:1px solid rgba(184,216,240,.45);}
+.dlg-scene{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.9rem;display:flex;align-items:center;gap:6px;}
+.dlg-scene::before{content:'🎬';font-size:.85rem;}
+.msg{margin:7px 0;}
+.msg.r{margin-left:22px;}
+.bbl{background:#fff;border-radius:13px;padding:9px 13px;font-size:13.5px;border:1px solid rgba(200,180,227,.18);}
+.bbl .sp{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.bbl .es{font-weight:700;color:var(--tx);line-height:1.5;}
+.bbl .en{font-size:11.5px;color:var(--tx-s);font-style:italic;margin-top:3px;}
+.bbl .nt{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:700;}
+.bbl .pr{font-size:11px;color:var(--blu-d);font-style:italic;margin-top:2px;}
+
+/* HIGHLIGHT / PRON / CULTURE */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 13px 13px 0;padding:.9rem 1.1rem;margin:.7rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(122,160,220,.25);}
+.plbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:5px;}
+.plbl::before{content:'🔊';}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:#fff;border:1px solid var(--blu-l);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 ';font-size:.95rem;}
+
+/* COMPARE */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.28);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.28);}
+.cl h4{color:var(--lil-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cr h4{color:var(--pnk-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cl p,.cr p{font-size:13px;color:var(--tx-m);line-height:1.7;}
+
+/* VOCAB */
+.vcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin:.5rem 0 1rem;}
+.vcrd{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.9rem 1rem;border:1px solid rgba(200,180,227,.2);transition:transform .2s;}
+.vcrd:hover{transform:translateY(-2px);}
+.vcrd-en{font-size:10px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.vcrd-es{font-size:1rem;font-weight:800;color:var(--tx);margin-top:2px;display:block;}
+.vcrd-pr{font-size:11px;color:var(--blu-d);font-style:italic;margin-top:2px;display:block;}
+.vcrd-nt{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:700;display:block;}
+
+/* QUIZ */
+.qc{background:#fff;border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.3rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.qbdg{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:800;margin-bottom:.8rem;}
+.qq{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a5c38;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#9c2e4e;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:700;min-height:20px;}
+.qfb.y{color:#1a5c38;}.qfb.n{color:#9c2e4e;}
+
+/* NEXT BTN */
+.nxt{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blu-m),var(--lil-m));color:#fff;border:none;border-radius:100px;padding:13px 30px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:2rem;transition:all .25s;box-shadow:0 4px 20px rgba(130,90,190,.22);}
+.nxt:hover{transform:translateY(-2px);box-shadow:0 7px 24px rgba(130,90,190,.32);}
+
+/* LEVEL BADGE */
+.level-badge{display:inline-flex;align-items:center;gap:5px;border-radius:100px;padding:4px 12px;font-size:11px;font-weight:800;margin-bottom:.8rem;}
+.l-beg{background:#d5f5e3;color:#1a5c38;}
+.l-int{background:#fff3cd;color:#856404;}
+.l-adv{background:#fce8ed;color:#9c2e4e;}
+
+/* COUNTRY SECTION */
+.country-hd{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;border-radius:16px;margin:.8rem 0;border:2px solid var(--bdr);}
+.country-flag{font-size:2.2rem;}
+.country-hd-info h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--tx);}
+.country-hd-info p{font-size:12.5px;color:var(--tx-s);margin-top:2px;}
+
+/* SVG SCENE */
+.scene-wrap{border-radius:20px;overflow:hidden;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);}
+
+/* AREPA FEATURE */
+.arepa-feature{background:linear-gradient(145deg,#fff8f0,#fff0fa,#f0f8ff);border-radius:22px;border:2px solid var(--pnk-m);padding:1.5rem;margin:1rem 0;box-shadow:0 6px 32px rgba(224,145,168,.15);}
+.arepa-feature h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--pnk-d);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem;}
+.arepa-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:.8rem 0;}
+.arepa-card{background:#fff;border-radius:14px;padding:1rem;border:1.5px solid var(--pnk-l);text-align:center;}
+.arepa-card .emoji{font-size:2rem;display:block;margin-bottom:5px;}
+.arepa-card h4{font-size:13px;font-weight:800;color:var(--tx);margin-bottom:3px;}
+.arepa-card p{font-size:12px;color:var(--tx-s);line-height:1.5;}
+.arepa-card .country-tag{display:inline-block;background:var(--pnk-l);color:var(--pnk-d);border-radius:100px;padding:2px 9px;font-size:10.5px;font-weight:700;margin-top:5px;}
+
+/* MENU CARD */
+.menu-card{background:#fff;border-radius:18px;border:1px solid var(--bdr);padding:1.3rem 1.5rem;margin:.8rem 0 1.2rem;box-shadow:var(--sh);}
+.menu-section{margin-bottom:1rem;}
+.menu-section h4{font-family:'Playfair Display',serif;font-size:1rem;color:var(--lil-d);margin-bottom:.6rem;border-bottom:1px dashed var(--bdr);padding-bottom:.4rem;}
+.menu-item{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(200,180,227,.18);gap:10px;}
+.menu-item:last-child{border-bottom:none;}
+.menu-item-name{font-weight:700;color:var(--tx);font-size:13.5px;}
+.menu-item-desc{font-size:12px;color:var(--tx-s);margin-top:2px;line-height:1.4;}
+.menu-item-price{font-weight:800;color:var(--pnk-d);font-size:13px;white-space:nowrap;flex-shrink:0;}
+
+/* DRINK CARD */
+.drink-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin:.5rem 0 1rem;}
+.drk{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-radius:14px;padding:.9rem .8rem;text-align:center;border:1px solid rgba(200,180,227,.2);transition:transform .2s;}
+.drk:hover{transform:translateY(-2px);}
+.drk-em{font-size:2rem;display:block;margin-bottom:5px;line-height:1;}
+.drk-es{font-size:13px;font-weight:800;color:var(--tx);display:block;}
+.drk-en{font-size:11px;color:var(--tx-s);display:block;margin-top:2px;}
+.drk-pr{font-size:10.5px;color:var(--blu-d);font-style:italic;display:block;margin-top:2px;}
+.drk-note{font-size:10.5px;color:var(--pnk-d);font-weight:700;display:block;margin-top:3px;}
+
+/* COMPLETION */
+.done{text-align:center;padding:3rem 1.5rem 2rem;animation:fu .5s ease;}
+.done .trophy{font-size:5rem;display:block;margin-bottom:.5rem;}
+.done h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--tx);margin:.5rem 0;}
+.done p{font-size:15px;color:var(--tx-m);line-height:1.75;max-width:560px;margin:0 auto;}
+.score-ring{width:115px;height:115px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;color:#fff;margin:1.5rem auto;box-shadow:0 8px 32px rgba(169,143,212,.45);}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+
+@media(max-width:640px){
+  .cmp,.qo{grid-template-columns:1fr;}
+  .mhd{flex-wrap:wrap;}
+  .mmeta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-orbs" viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="120" cy="80" r="140" fill="#c8b4e3"/>
+    <circle cx="1080" cy="260" r="110" fill="#f2c4ce"/>
+    <circle cx="600" cy="20" r="90" fill="#b8d8f0"/>
+    <circle cx="300" cy="290" r="70" fill="#a98fd4"/>
+    <circle cx="900" cy="60" r="80" fill="#e091a8"/>
+    <circle cx="1150" cy="100" r="50" fill="#7db8e0"/>
+  </svg>
+  <div class="hero-badge">🍽 2-Hour Study Case · Beginner → Advanced</div>
+  <h1>¡Buen Provecho!<br><em>Food & Drinks of the Spanish-Speaking World</em></h1>
+  <p class="hero-sub">From your first taco to a full Venezuelan arepa bar — every dish, drink, meal, culture, ordering phrase and food word across Spain, Mexico, Colombia, Venezuela, Peru, Argentina and beyond.</p>
+  <div class="hero-pills">
+    <span class="hp">🌮 9 Modules</span>
+    <span class="hp">⏱ ~2 Hours</span>
+    <span class="hp">🗺 8 Countries</span>
+    <span class="hp">🫔 Arepas Deep Dive</span>
+    <span class="hp">🇲🇽 Mexican Deep Dive</span>
+    <span class="hp">🔊 Full Pronunciation</span>
+    <span class="hp">💬 Ordering Conversations</span>
+  </div>
+  <div class="prog-bg"><div class="prog-fill" id="prog"></div></div>
+</div>
+
+<!-- NAV -->
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · Food Basics</button>
+  <button class="nb" onclick="go(2)">2 · Spain</button>
+  <button class="nb" onclick="go(3)">3 · 🇲🇽 Mexico Deep Dive</button>
+  <button class="nb" onclick="go(4)">4 · 🫔 Arepas!</button>
+  <button class="nb" onclick="go(5)">5 · South America</button>
+  <button class="nb" onclick="go(6)">6 · Drinks</button>
+  <button class="nb" onclick="go(7)">7 · Ordering</button>
+  <button class="nb" onclick="go(8)">8 · Recipes</button>
+  <button class="nb" onclick="go(9)">9 · Final Review</button>
+</div>
+
+<div class="pg">
+
+<!-- ═══ MODULE 1: FOOD BASICS ═══ -->
+<div class="mod m1 active" id="mod1">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">🍽️</div>
+    <div class="mhd-info">
+      <h2>Módulo 1: Los Fundamentos — Food Vocabulary from Zero</h2>
+      <p>Every essential food word, meal structure, taste, texture and eating culture concept — from absolute beginner to confidently describing any dish.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~14 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Beginner → Intermediate</span>
+    </div>
+  </div>
+
+  <div class="sl">Las Comidas del Día — The Meals of the Day</div>
+
+  <!-- SVG Clock Illustration -->
+  <div class="scene-wrap">
+    <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#f5f0ff,#fff5f8,#eef7ff);">
+      <rect x="0" y="0" width="900" height="32" fill="rgba(169,143,212,.12)"/>
+      <text x="450" y="21" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🕐 The Spanish Meal Schedule — Un Día de Comidas</text>
+      <!-- Desayuno -->
+      <rect x="20" y="45" width="155" height="140" rx="14" fill="#fff9f0" stroke="#f5c842" stroke-width="1.5"/>
+      <text x="97" y="75" text-anchor="middle" font-size="26" font-family="Arial">☕🥐</text>
+      <text x="97" y="100" text-anchor="middle" font-size="12" fill="#a06818" font-weight="bold" font-family="Nunito,Arial">el desayuno</text>
+      <text x="97" y="115" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">breakfast</text>
+      <text x="97" y="132" text-anchor="middle" font-size="10" fill="#2f7ab8" font-family="Nunito,Arial">de-sa-YOO-no</text>
+      <text x="97" y="150" text-anchor="middle" font-size="9" fill="#a06818" font-family="Nunito,Arial">7–10am</text>
+      <text x="97" y="165" text-anchor="middle" font-size="9" fill="#8a7a9a" font-family="Nunito,Arial">Light: café, tostadas</text>
+      <!-- Almuerzo / Comida -->
+      <rect x="195" y="45" width="175" height="140" rx="14" fill="#fff5f8" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="282" y="75" text-anchor="middle" font-size="26" font-family="Arial">🍲🥗</text>
+      <text x="282" y="100" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">el almuerzo/la comida</text>
+      <text x="282" y="115" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">lunch (main meal!)</text>
+      <text x="282" y="132" text-anchor="middle" font-size="10" fill="#2f7ab8" font-family="Nunito,Arial">al-MWER-so</text>
+      <text x="282" y="150" text-anchor="middle" font-size="9" fill="#b84d6e" font-family="Nunito,Arial">2–4pm Spain / 12–1pm LatAm</text>
+      <text x="282" y="165" text-anchor="middle" font-size="9" fill="#8a7a9a" font-family="Nunito,Arial">THE biggest meal of day</text>
+      <!-- Merienda -->
+      <rect x="390" y="45" width="155" height="140" rx="14" fill="#f0e8ff" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="467" y="75" text-anchor="middle" font-size="26" font-family="Arial">🍪☕</text>
+      <text x="467" y="100" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">la merienda</text>
+      <text x="467" y="115" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">afternoon snack</text>
+      <text x="467" y="132" text-anchor="middle" font-size="10" fill="#2f7ab8" font-family="Nunito,Arial">me-RYEN-da</text>
+      <text x="467" y="150" text-anchor="middle" font-size="9" fill="#6e48b8" font-family="Nunito,Arial">5–6pm</text>
+      <text x="467" y="165" text-anchor="middle" font-size="9" fill="#8a7a9a" font-family="Nunito,Arial">Spain mainly</text>
+      <!-- Cena -->
+      <rect x="565" y="45" width="155" height="140" rx="14" fill="#eef7ff" stroke="#7db8e0" stroke-width="1.5"/>
+      <text x="642" y="75" text-anchor="middle" font-size="26" font-family="Arial">🌙🍽️</text>
+      <text x="642" y="100" text-anchor="middle" font-size="12" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">la cena</text>
+      <text x="642" y="115" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">dinner</text>
+      <text x="642" y="132" text-anchor="middle" font-size="10" fill="#2f7ab8" font-family="Nunito,Arial">SE-na</text>
+      <text x="642" y="150" text-anchor="middle" font-size="9" fill="#2f7ab8" font-family="Nunito,Arial">9–10pm Spain / 6–7pm LatAm</text>
+      <text x="642" y="165" text-anchor="middle" font-size="9" fill="#8a7a9a" font-family="Nunito,Arial">Lighter than lunch</text>
+      <!-- Madrugada -->
+      <rect x="740" y="45" width="145" height="140" rx="14" fill="#fff8f0" stroke="#f5c842" stroke-width="1.5"/>
+      <text x="812" y="75" text-anchor="middle" font-size="26" font-family="Arial">🌃🍕</text>
+      <text x="812" y="100" text-anchor="middle" font-size="11" fill="#a06818" font-weight="bold" font-family="Nunito,Arial">la madrugada</text>
+      <text x="812" y="115" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">late-night eating</span></text>
+      <text x="812" y="132" text-anchor="middle" font-size="10" fill="#2f7ab8" font-family="Nunito,Arial">ma-droo-GA-da</text>
+      <text x="812" y="150" text-anchor="middle" font-size="9" fill="#a06818" font-family="Nunito,Arial">After midnight</text>
+      <text x="812" y="165" text-anchor="middle" font-size="9" fill="#8a7a9a" font-family="Nunito,Arial">Churros, bocadillos</text>
+    </svg>
+  </div>
+
+  <div class="sl">Los Sabores y Texturas — Tastes & Textures (Beginner Level)</div>
+  <div class="pic-board">
+    <div class="pic-title">👅 How Does It Taste? — ¿A qué sabe?</div>
+    <div class="pic-grid">
+      <div class="pc"><span class="pc-em">🍯</span><span class="pc-es">dulce</span><span class="pc-en">sweet</span><span class="pc-pr">DOOL-se</span></div>
+      <div class="pc"><span class="pc-em">🧂</span><span class="pc-es">salado</span><span class="pc-en">salty</span><span class="pc-pr">sa-LA-do</span></div>
+      <div class="pc"><span class="pc-em">🌶️</span><span class="pc-es">picante</span><span class="pc-en">spicy</span><span class="pc-pr">pee-KAN-te</span></div>
+      <div class="pc"><span class="pc-em">🍋</span><span class="pc-es">ácido/agrio</span><span class="pc-en">sour/acidic</span><span class="pc-pr">A-see-do</span></div>
+      <div class="pc"><span class="pc-em">☕</span><span class="pc-es">amargo</span><span class="pc-en">bitter</span><span class="pc-pr">a-MAR-go</span></div>
+      <div class="pc"><span class="pc-em">🥩</span><span class="pc-es">sabroso</span><span class="pc-en">flavourful</span><span class="pc-pr">sa-BRO-so</span></div>
+      <div class="pc"><span class="pc-em">😋</span><span class="pc-es">delicioso</span><span class="pc-en">delicious</span><span class="pc-pr">de-lee-SYO-so</span></div>
+      <div class="pc"><span class="pc-em">🧈</span><span class="pc-es">cremoso</span><span class="pc-en">creamy</span><span class="pc-pr">kre-MO-so</span></div>
+      <div class="pc"><span class="pc-em">🍗</span><span class="pc-es">tierno</span><span class="pc-en">tender</span><span class="pc-pr">TYER-no</span></div>
+      <div class="pc"><span class="pc-em">🥐</span><span class="pc-es">crujiente</span><span class="pc-en">crispy</span><span class="pc-pr">kroo-HYEN-te</span></div>
+      <div class="pc"><span class="pc-em">🍑</span><span class="pc-es">jugoso</span><span class="pc-en">juicy</span><span class="pc-pr">hoo-GO-so</span></div>
+      <div class="pc"><span class="pc-em">🔥</span><span class="pc-es">caliente</span><span class="pc-en">hot</span><span class="pc-pr">ka-LYEN-te</span></div>
+      <div class="pc"><span class="pc-em">🧊</span><span class="pc-es">frío</span><span class="pc-en">cold</span><span class="pc-pr">FREE-o</span></div>
+      <div class="pc"><span class="pc-em">🌿</span><span class="pc-es">fresco</span><span class="pc-en">fresh</span><span class="pc-pr">FRES-ko</span></div>
+      <div class="pc"><span class="pc-em">⚡</span><span class="pc-es">fuerte</span><span class="pc-en">strong-flavoured</span><span class="pc-pr">FWER-te</span></div>
+      <div class="pc"><span class="pc-em">💧</span><span class="pc-es">suave</span><span class="pc-en">mild/gentle</span><span class="pc-pr">SWA-ve</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Essential Food Vocabulary — Beginner to Intermediate</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Category</th><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Notes</th></tr>
+      <tr><td>🍳 Cooking</td><td class="hil">asado / a la parrilla</td><td>grilled/BBQ</td><td class="pc2">a-SA-do / pa-RREE-ya</td><td class="nt">Most important Latin cooking method</td></tr>
+      <tr><td>🍳 Cooking</td><td class="hil">frito</td><td>fried</td><td class="pc2">FREE-to</td><td class="nt">Frito → fritura (deep fry)</td></tr>
+      <tr><td>🍳 Cooking</td><td class="hil">hervido / cocido</td><td>boiled/cooked</td><td class="pc2">er-BEE-do</td><td class="nt">cocido = fully cooked through</td></tr>
+      <tr><td>🍳 Cooking</td><td class="hil">al vapor</td><td>steamed</td><td class="pc2">al va-POR</td><td class="nt">Healthy cooking style</td></tr>
+      <tr><td>🍳 Cooking</td><td class="hil">horneado</td><td>baked</td><td class="pc2">or-ne-A-do</td><td class="nt">From hornear (to bake)</td></tr>
+      <tr><td>🥗 Dishes</td><td class="hil">la entrada / el aperitivo</td><td>starter/appetiser</td><td class="pc2">en-TRA-da</td><td class="nt">First course</td></tr>
+      <tr><td>🥗 Dishes</td><td class="hil">el plato principal / el segundo</td><td>main course</td><td class="pc2">prin-see-PAL</td><td class="nt">The central dish</td></tr>
+      <tr><td>🥗 Dishes</td><td class="hil">el postre</td><td>dessert</td><td class="pc2">POS-tre</td><td class="nt">Always at the end!</td></tr>
+      <tr><td>🥗 Dishes</td><td class="hil">el acompañamiento</td><td>side dish</td><td class="pc2">a-kom-pa-nya-MYEN-to</td><td class="nt">Rice, salad, bread etc.</td></tr>
+      <tr><td>🛒 Shopping</td><td class="hil">los ingredientes</td><td>ingredients</td><td class="pc2">een-gre-DYEN-tes</td><td class="nt">Key cooking word</td></tr>
+      <tr><td>🛒 Shopping</td><td class="hil">la receta</td><td>recipe</td><td class="pc2">re-SE-ta</td><td class="nt">Also = prescription (medicine)</td></tr>
+      <tr><td>🌿 Flavour</td><td class="hil">las especias</td><td>spices</td><td class="pc2">es-PE-syas</td><td class="nt">Clave en cocina latina</td></tr>
+      <tr><td>🌿 Flavour</td><td class="hil">las hierbas aromáticas</td><td>aromatic herbs</td><td class="pc2">YER-bas</td><td class="nt">cilantro, orégano, tomillo</td></tr>
+    </table>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Key Pronunciation Patterns for Food Words</div>
+    <div class="ptxt">
+      Most food words stress the <strong>second-to-last syllable</strong>: <em>po-LLO</em> <span class="ipa">PO-yo</span> · <em>to-MA-te</em> <span class="ipa">to-MA-te</span> · <em>a-RRO-z</em> <span class="ipa">a-RROS</span><br>
+      Words ending in consonant stress the <strong>last syllable</strong>: <em>a-RRO-z</em> · <em>ca-FÉ</em> <span class="ipa">ka-FEH</span> · <em>sa-ZÓN</em> <span class="ipa">sa-SON</span><br>
+      <strong>Double R</strong> = always rolled: <em>arroz</em> <span class="ipa">a-RROS</span> · <em>parrilla</em> <span class="ipa">pa-RREE-ya</span><br>
+      <strong>LL</strong> = Y sound in food words: <em>paella</em> <span class="ipa">pa-E-ya</span> · <em>tortilla</em> <span class="ipa">tor-TEE-ya</span> · <em>pollo</em> <span class="ipa">PO-yo</span>
+    </div>
+  </div>
+
+  <div class="qc" id="q1">
+    <div class="qbdg">Module 1 Quiz</div>
+    <div class="qq">In Spain, which meal is the largest and most important of the day?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">El desayuno — breakfast at 8am</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">La comida/el almuerzo — eaten at 2-4pm</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">La cena — dinner at 9pm</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">La merienda — afternoon snack</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(2)">Next: Spain →</button>
+</div>
+
+<!-- ═══ MODULE 2: SPAIN ═══ -->
+<div class="mod m2" id="mod2">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">🇪🇸</div>
+    <div class="mhd-info">
+      <h2>Módulo 2: La Comida Española — Spain's Food Culture</h2>
+      <p>From tapas to paella, gazpacho to churros — the full Spanish food universe with culture, history and ordering language.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~14 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Spain</span>
+    </div>
+  </div>
+
+  <div class="sl">Los Platos Más Famosos de España</div>
+  <div class="dish-grid">
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff5e6,#fff0fa);">
+        <span class="dcard-emoji">🥘</span>
+        <div class="dcard-hd"><div class="dcard-name">La Paella</div><div class="dcard-origin">🇪🇸 Valencia</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">pa-E-ya (LL = Y!)</span>
+        <div class="dcard-desc">Saffron rice cooked with chicken, rabbit or seafood in a special flat pan (la paellera). THE national symbol of Spain. Never cover while cooking!</div>
+        <div class="dcard-tags"><span class="ftag country">Valencia</span><span class="ftag type">Rice dish</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fce8ed,#f0e8ff);">
+        <span class="dcard-emoji">🍳</span>
+        <div class="dcard-hd"><div class="dcard-name">La Tortilla Española</div><div class="dcard-origin">🇪🇸 Nacional</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">tor-TEE-ya es-pa-NYO-la</span>
+        <div class="dcard-desc">Spanish omelette with eggs and potatoes (and the great debate: ¿con o sin cebolla?). Eaten hot, warm or cold. Perfect tapa or meal.</div>
+        <div class="dcard-tags"><span class="ftag country">Spain</span><span class="ftag type">Huevos/Eggs</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#dceefa,#f0e8ff);">
+        <span class="dcard-emoji">🍜</span>
+        <div class="dcard-hd"><div class="dcard-name">El Gazpacho</div><div class="dcard-origin">🇪🇸 Andalucía</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">gas-PA-cho</span>
+        <div class="dcard-desc">Cold blended soup of tomatoes, cucumber, garlic, pepper and olive oil. Served icy cold in summer. One of the most iconic Spanish foods globally.</div>
+        <div class="dcard-tags"><span class="ftag country">Andalucía</span><span class="ftag type">Cold soup</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff9e6,#fce8ed);">
+        <span class="dcard-emoji">🍢</span>
+        <div class="dcard-hd"><div class="dcard-name">Las Tapas</div><div class="dcard-origin">🇪🇸 Nacional</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">TA-pas</span>
+        <div class="dcard-desc">Small portions of food served with drinks. Originally a free slice of bread covering a glass (tapa = lid/cover). Now a whole culture and social ritual.</div>
+        <div class="dcard-tags"><span class="ftag country">Spain</span><span class="ftag type">Social food</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#f0e8ff,#dceefa);">
+        <span class="dcard-emoji">🍥</span>
+        <div class="dcard-hd"><div class="dcard-name">Las Croquetas</div><div class="dcard-origin">🇪🇸 Nacional</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">kro-KE-tas</span>
+        <div class="dcard-desc">Deep-fried balls of creamy béchamel with jamón, chicken or bacalao inside. Crispy outside, molten creamy inside. Every Spanish grandmother has her secret recipe.</div>
+        <div class="dcard-tags"><span class="ftag country">Spain</span><span class="ftag hot">Fried</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff5e6,#f0e8ff);">
+        <span class="dcard-emoji">🍖</span>
+        <div class="dcard-hd"><div class="dcard-name">El Cocido Madrileño</div><div class="dcard-origin">🇪🇸 Madrid</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">ko-SEE-do ma-dri-LE-nyo</span>
+        <div class="dcard-desc">Slow-cooked stew of chickpeas, pork, chorizo, blood sausage and vegetables. Eaten in three courses: first the broth, then chickpeas, then the meat. Winter classic.</div>
+        <div class="dcard-tags"><span class="ftag country">Madrid</span><span class="ftag type">Stew</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fce8ed,#fff9e6);">
+        <span class="dcard-emoji">🍮</span>
+        <div class="dcard-hd"><div class="dcard-name">El Flan</div><div class="dcard-origin">🇪🇸 España/LatAm</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">flan</span>
+        <div class="dcard-desc">Caramel custard made with eggs, milk and sugar, cooked au bain-marie. El postre más clásico. Eaten across Spain and all of Latin America — each country adds its twist.</div>
+        <div class="dcard-tags"><span class="ftag country">Universal</span><span class="ftag sweet">Postre</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff9e6,#dceefa);">
+        <span class="dcard-emoji">🥐</span>
+        <div class="dcard-hd"><div class="dcard-name">Los Churros con Chocolate</div><div class="dcard-origin">🇪🇸 España</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">CHOO-rros kon cho-ko-LA-te</span>
+        <div class="dcard-desc">Fried dough sticks dipped in thick hot chocolate. Eaten for breakfast or as a late-night snack after a night out. A true Spanish institution.</div>
+        <div class="dcard-tags"><span class="ftag country">Spain</span><span class="ftag sweet">Dulce</span><span class="ftag hot">Frito</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">La Cultura de las Tapas — Understanding Tapas Culture</div>
+  <div class="food-hero">
+    <div class="food-hero-banner" style="background:linear-gradient(135deg,#fff5e6,#fce8ed,#f0e8ff);">
+      <span class="food-hero-emoji">🍻</span>
+      <span class="food-hero-emoji">🥘</span>
+      <span class="food-hero-emoji">🍷</span>
+      <span class="food-hero-emoji">🫒</span>
+      <span class="food-hero-emoji">🧀</span>
+    </div>
+    <div class="food-hero-body">
+      <h3>La Cultura de Tapear</h3>
+      <div class="subtitle">The social ritual of going for tapas</div>
+      <p><strong>Ir de tapas</strong> (to go for tapas) is as much a social activity as a food one. You move between bars, having one drink and one tapa at each. The word <em>tapa</em> literally means "lid" — legend says bartenders placed bread slices on glasses to keep flies out, and then began adding food on top. Classic tapas include: <strong>patatas bravas</strong> (fried potatoes with spicy sauce), <strong>calamares</strong> (fried squid rings), <strong>pimientos del padrón</strong> (fried green peppers — some are hot, some aren't!), <strong>jamón ibérico</strong> (cured ham), <strong>pan con tomate</strong> (bread rubbed with tomato and olive oil).</p>
+      <div class="food-hero-tags">
+        <span class="ftag country">España</span><span class="ftag type">Social ritual</span><span class="ftag level">Cultural essential</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cul">In Granada and Almería (southern Spain), tapas are still FREE with every drink. You buy a beer and you get a free tapa — sometimes a full mini-meal! In Madrid and Barcelona, you pay for tapas separately. This regional difference causes great debate among Spaniards.</div>
+
+  <div class="sl">Diálogo: En un Bar de Tapas</div>
+  <div class="dlg">
+    <div class="dlg-scene">Scene: Amina and friends at a Madrid tapas bar — ordering like locals</div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🧑‍🍳 Camarero</div><div class="es">¡Buenas! ¿Qué van a tomar?</div><div class="en">Hi! What will you have?</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina (formal)</div><div class="es">Quisiera una ración de patatas bravas y una caña, por favor.</div><div class="en">I would like a portion of patatas bravas and a small beer, please.</div><div class="nt">una caña = a small draught beer (very Spanish!)</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--blu-d);">👩 Sara (native)</div><div class="es">A mí ponme unas croquetas de jamón y una copa de vino tinto. ¡Y si tienen pimientos del padrón, también!</div><div class="en">For me, give me some jamón croquettes and a glass of red wine. And if they have padrón peppers, those too!</div><div class="nt">💬 "ponme" = give me (very native direct ordering style)</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🧑‍🍳 Camarero</div><div class="es">Marchando. ¿Quieren también pan con tomate de entrada?</div><div class="en">Coming right up. Would you like some bread with tomato to start?</div><div class="nt">marchando = coming right up (restaurant-specific native phrase)</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Sí, por favor! Oye, ¿el gazpacho es de hoy? Tengo calor y apetece algo frío.</div><div class="en">Yes please! Hey, is the gazpacho from today? I'm hot and fancy something cold.</div><div class="nt">apetece = it appeals to me / I fancy (native Spanish expression)</div></div></div>
+  </div>
+
+  <div class="qc" id="q2">
+    <div class="qbdg">Module 2 Quiz</div>
+    <div class="qq">The waiter says "Marchando." What does this mean in a restaurant context?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">We are closed / marching out</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">Coming right up! / It's on its way! (restaurant phrase)</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Sorry, we don't have that</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Please pay at the bar</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(3)">Next: 🇲🇽 Mexico Deep Dive →</button>
+</div>
+
+<!-- ═══ MODULE 3: MEXICO ═══ -->
+<div class="mod m3" id="mod3">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,#fff5e6,#fce8ed);">🇲🇽</div>
+    <div class="mhd-info">
+      <h2>Módulo 3: ¡México! — The Complete Mexican Food Universe</h2>
+      <p>The deepest food culture in Latin America — tacos, mole, tamales, enchiladas, pozole, antojitos, street food and everything in between.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~20 min</span>
+      <span class="ltag" style="background:#fff5e6;color:#d4600a;">Mexico Deep Dive</span>
+    </div>
+  </div>
+
+  <div class="sl">Por qué la Comida Mexicana es Única — Why Mexican Food is UNESCO Heritage</div>
+  <div class="food-hero">
+    <div class="food-hero-banner" style="background:linear-gradient(135deg,#fff5e6,#fce8ed,#f0fff0);">
+      <span class="food-hero-emoji">🌮</span><span class="food-hero-emoji">🫔</span><span class="food-hero-emoji">🍜</span><span class="food-hero-emoji">🌽</span><span class="food-hero-emoji">🌶️</span>
+    </div>
+    <div class="food-hero-body">
+      <h3>La Cocina Mexicana — UNESCO World Heritage</h3>
+      <div class="subtitle">The only Latin American cuisine recognised by UNESCO (2010)</div>
+      <p>Mexican cuisine is built on a foundation of <strong>maíz (corn)</strong>, <strong>frijoles (beans)</strong>, <strong>chile</strong> and <strong>calabaza (squash)</strong> — the <em>"tres hermanas"</em> (three sisters) of pre-Columbian agriculture. It blends Aztec, Mayan and Spanish influences into something entirely unique. The key is <strong>el sofrito</strong> (tomato-onion-garlic base), complex <strong>moles</strong> (sauces with 30+ ingredients), and the sacred art of the <strong>tortilla de maíz</strong>.</p>
+      <div class="food-hero-tags">
+        <span class="ftag country">🇲🇽 México</span><span class="ftag type">UNESCO Heritage</span><span class="ftag level">Deep Culture</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Los Tacos — Everything You Need to Know</div>
+  <div class="food-hero">
+    <div class="food-hero-banner" style="background:linear-gradient(135deg,#fff9e6,#fce8ed);">
+      <span class="food-hero-emoji">🌮</span><span class="food-hero-emoji">🌮</span><span class="food-hero-emoji">🌮</span>
+    </div>
+    <div class="food-hero-body">
+      <h3>El Taco — Mexico's Most Iconic Street Food</h3>
+      <p>A taco is a <strong>tortilla de maíz</strong> (corn tortilla — always corn, not flour, for authentic tacos) folded around a filling. The tortilla is small, soft and usually doubled up (two tortillas) to hold the juice. Always served with <strong>cilantro y cebolla</strong> (coriander and onion), <strong>salsa verde o roja</strong> and a squeeze of <strong>limón</strong>.</p>
+    </div>
+  </div>
+
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Taco Type</th><th>Spanish Name</th><th>Filling</th><th>Pronunciation</th><th>Region</th></tr>
+      <tr><td>🌮</td><td class="hil">Taco al pastor</td><td>Marinated pork on a spit, pineapple, cilantro, onion</td><td class="pc2">al pas-TOR</td><td class="nt">Mexico City — most famous!</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de carnitas</td><td>Slow-cooked braised pork, fried until crispy</td><td class="pc2">kar-NEE-tas</td><td class="nt">Michoacán origin</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de barbacoa</td><td>Slow-cooked meat (beef cheeks/lamb) in agave leaves</td><td class="pc2">bar-ba-KO-a</td><td class="nt">Hidalgo/Central Mexico</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de birria</td><td>Spiced goat or beef stew, often served with consomé for dipping</td><td class="pc2">BEE-rrya</td><td class="nt">Jalisco — now worldwide</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de canasta</td><td>"Basket tacos" — pre-made, steamed in a basket, very cheap</td><td class="pc2">ka-NAS-ta</td><td class="nt">Street food staple</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de suadero</td><td>Thin beef brisket, griddled and crispy</td><td class="pc2">swa-DE-ro</td><td class="nt">Mexico City</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de nopales</td><td>Cactus paddles, grilled with cheese — vegetarian!</td><td class="pc2">no-PA-les</td><td class="nt">Central Mexico</td></tr>
+      <tr><td>🌮</td><td class="hil">Taco de camarón</td><td>Grilled or fried shrimp tacos</td><td class="pc2">ka-ma-RON</td><td class="nt">Baja California coastal</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Los Antojitos — Mexican Street Food</div>
+  <div class="dish-grid">
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff5e6,#fff0fa);">
+        <span class="dcard-emoji">🫔</span>
+        <div class="dcard-hd"><div class="dcard-name">El Tamale</div><div class="dcard-origin">🇲🇽 Mesoamérica</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">ta-MA-le (pl: tamales ta-MA-les)</span>
+        <div class="dcard-desc">Masa (corn dough) stuffed with meat, cheese, chiles or sweet fillings, wrapped in corn husks or banana leaves and steamed. Thousands of years of history. Eaten for celebrations, Christmas (Navidad), and as street food.</div>
+        <div class="dcard-tags"><span class="ftag country">México/Central Am.</span><span class="ftag type">Masa</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fce8ed,#f0e8ff);">
+        <span class="dcard-emoji">🌯</span>
+        <div class="dcard-hd"><div class="dcard-name">La Enchilada</div><div class="dcard-origin">🇲🇽 México</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">en-chee-LA-da</span>
+        <div class="dcard-desc">Corn tortilla rolled around filling (chicken, cheese, beans) and smothered in chile sauce. Enchiladas verdes (green tomatillo sauce), rojas (red chile), or suizas (cream sauce). Baked in the oven.</div>
+        <div class="dcard-tags"><span class="ftag country">México</span><span class="ftag hot">Chile sauce</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#dceefa,#f0e8ff);">
+        <span class="dcard-emoji">🫓</span>
+        <div class="dcard-hd"><div class="dcard-name">La Quesadilla</div><div class="dcard-origin">🇲🇽 México</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">ke-sa-DEE-ya</span>
+        <div class="dcard-desc">Tortilla griddled with cheese (quesillo in Oaxaca!) and optional fillings — flor de calabaza (squash flower), huitlacoche (corn fungus), or mushrooms. In Mexico City debate: quesadilla without cheese exists!</div>
+        <div class="dcard-tags"><span class="ftag country">México</span><span class="ftag type">Queso</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff5e6,#fce8ed);">
+        <span class="dcard-emoji">🥙</span>
+        <div class="dcard-hd"><div class="dcard-name">El Tostada</div><div class="dcard-origin">🇲🇽 México</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">tos-TA-da</span>
+        <div class="dcard-desc">Flat, crispy fried corn tortilla topped with beans, meat or seafood, lettuce, cream, cheese and salsa. The Mexican "open sandwich." Eaten at lunch, never gets soggy if eaten immediately.</div>
+        <div class="dcard-tags"><span class="ftag country">México</span><span class="ftag hot">Frito</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#f0e8ff,#fff5e6);">
+        <span class="dcard-emoji">🍲</span>
+        <div class="dcard-hd"><div class="dcard-name">El Pozole</div><div class="dcard-origin">🇲🇽 Guerrero/Jalisco</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">po-SO-le</span>
+        <div class="dcard-desc">Ancient Aztec soup of hominy corn (maíz cacahuazintle), pork or chicken, and chiles. Served with toppings: shredded cabbage, radishes, oregano, lime, tostadas. Red (rojo), white (blanco) or green (verde) versions.</div>
+        <div class="dcard-tags"><span class="ftag country">México</span><span class="ftag type">Sopa antigua</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fce8ed,#fff9e6);">
+        <span class="dcard-emoji">🫕</span>
+        <div class="dcard-hd"><div class="dcard-name">El Mole</div><div class="dcard-origin">🇲🇽 Puebla/Oaxaca</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">MO-le</span>
+        <div class="dcard-desc">The king of Mexican sauces. Made with 20-40 ingredients: multiple dried chiles, chocolate, spices, nuts, seeds, tomatoes. Takes days to make. Mole negro is the most complex — Oaxaca's "black gold." Served over chicken or turkey.</div>
+        <div class="dcard-tags"><span class="ftag country">Oaxaca/Puebla</span><span class="ftag type">Salsa sagrada</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#dceefa,#fce8ed);">
+        <span class="dcard-emoji">🥑</span>
+        <div class="dcard-hd"><div class="dcard-name">El Guacamole</div><div class="dcard-origin">🇲🇽 México</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">gwa-ka-MO-le</span>
+        <div class="dcard-desc">Mashed avocado with lime, cilantro, onion, tomato and chile serrano. Name from Nahuatl: ahuacamolli (avocado sauce). NEVER pre-made — always fresh. The avocado must be perfectly ripe.</div>
+        <div class="dcard-tags"><span class="ftag country">México</span><span class="ftag type">Salsa/Dip</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff9e6,#f0e8ff);">
+        <span class="dcard-emoji">🌯</span>
+        <div class="dcard-hd"><div class="dcard-name">El Burrito</div><div class="dcard-origin">🇲🇽 Norte/Tex-Mex</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">boo-RREE-to</span>
+        <div class="dcard-desc">Large flour tortilla wrapped around rice, beans, meat, cheese, sour cream and salsa. Actually from northern Mexico (Sonora, Chihuahua) and Tex-Mex cuisine — not eaten in central/south Mexico as commonly. "Burrito" = little donkey.</div>
+        <div class="dcard-tags"><span class="ftag country">Norte México</span><span class="ftag type">Harina</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Las Salsas Mexicanas — The Sauce Universe</div>
+  <div class="pic-board">
+    <div class="pic-title">🌶️ Salsas — The Heart of Mexican Cooking</div>
+    <div class="pic-grid">
+      <div class="pc"><span class="pc-em">🍅</span><span class="pc-es">salsa roja</span><span class="pc-en">red sauce</span><span class="pc-pr">ROH-ha</span></div>
+      <div class="pc"><span class="pc-em">🟢</span><span class="pc-es">salsa verde</span><span class="pc-en">green tomatillo sauce</span><span class="pc-pr">VER-de</span></div>
+      <div class="pc"><span class="pc-em">⚫</span><span class="pc-es">mole negro</span><span class="pc-en">black mole sauce</span><span class="pc-pr">MO-le NEH-gro</span></div>
+      <div class="pc"><span class="pc-em">🟠</span><span class="pc-es">chile habanero</span><span class="pc-en">habanero (very hot!)</span><span class="pc-pr">a-ba-NE-ro</span></div>
+      <div class="pc"><span class="pc-em">🔴</span><span class="pc-es">chile ancho</span><span class="pc-en">mild dried chile</span><span class="pc-pr">AN-cho</span></div>
+      <div class="pc"><span class="pc-em">🥑</span><span class="pc-es">guacamole</span><span class="pc-en">avocado dip</span><span class="pc-pr">gwa-ka-MO-le</span></div>
+      <div class="pc"><span class="pc-em">🍋</span><span class="pc-es">salsa de limón</span><span class="pc-en">lime dressing</span><span class="pc-pr">lee-MON</span></div>
+      <div class="pc"><span class="pc-em">🌿</span><span class="pc-es">salsa de cilantro</span><span class="pc-en">coriander sauce</span><span class="pc-pr">see-LAN-tro</span></div>
+      <div class="pc"><span class="pc-em">🧅</span><span class="pc-es">pico de gallo</span><span class="pc-en">fresh tomato salsa</span><span class="pc-pr">PEE-ko de GA-yo</span></div>
+      <div class="pc"><span class="pc-em">🌶️</span><span class="pc-es">chile jalapeño</span><span class="pc-en">jalapeño pepper</span><span class="pc-pr">ha-la-PEH-nyo</span></div>
+    </div>
+  </div>
+
+  <div class="cul"><strong>El chile en México es una filosofía, no solo un ingrediente.</strong> Mexico has over 60 varieties of chile — each with its own flavour, heat level and use. The word "chile" comes from Nahuatl "chīlli". Fresh chiles have one name (jalapeño, serrano, habanero), dried chiles have different names (jalapeño dried = chipotle!). México es el país del chile.</div>
+
+  <div class="sl">Mexican Street Food Ordering — En la Taquería</div>
+  <div class="dlg">
+    <div class="dlg-scene">Scene: At a Mexico City taquería at midnight — native Mexican ordering</div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🧑‍🍳 Taquero</div><div class="es">¿Qué le pongo, jefa?</div><div class="en">What can I put for you, boss? (friendly address to women)</div><div class="nt">💬 "jefa/jefe" = boss — a very warm, respectful native address in Mexico</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Deme tres de pastor y dos de carnitas, con todo — cilantro, cebolla, salsa verde y roja. Y limón por favor.</div><div class="en">Give me three al pastor and two carnitas, with everything — cilantro, onion, green and red salsa. And lime please.</div><div class="nt">💬 "con todo" = with everything — the most native way to order tacos!</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🧑‍🍳 Taquero</div><div class="es">Ahorita van. ¿Le pongo algo de tomar? Tenemos agua de jamaica, horchata y refresco.</div><div class="en">They're coming right now. Can I get you something to drink? We have hibiscus water, rice drink and soda.</div><div class="nt">ahorita = right now (Mexican Spanish — more immediate than "ahora")</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Una agua de jamaica, por favor! Oye, ¿los de birria también tienen consomé para remojar?</div><div class="en">A hibiscus water please! Hey, do the birria ones also come with consomé for dipping?</div><div class="nt">remojar = to dip/soak — birria tacos are dipped in the broth!</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🧑‍🍳 Taquero</div><div class="es">¡Claro que sí, mamá! El consomé está bien calientito. ¿Le echo chile al consomé?</div><div class="en">Of course, dear! The consomé is nice and hot. Should I add chile to the consomé?</div><div class="nt">💬 "mamá" = affectionate address (not literal). "calientito" = diminutive = warm and lovely!</div></div></div>
+  </div>
+
+  <div class="qc" id="q3">
+    <div class="qbdg">Module 3 Quiz</div>
+    <div class="qq">What is "mole negro" and why is it considered the king of Mexican sauces?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">A simple black bean sauce — quick to make</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">A complex sauce from Oaxaca with 20-40 ingredients including dried chiles and chocolate — takes days to make</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Black squid ink sauce used in seafood</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">A dark sauce made only from avocado</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(4)">Next: 🫔 Las Arepas! →</button>
+</div>
+
+<!-- ═══ MODULE 4: AREPAS ═══ -->
+<div class="mod m4" id="mod4">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--pnk-l),#fff5e6);">🫔</div>
+    <div class="mhd-info">
+      <h2>Módulo 4: ¡Las Arepas! — The Complete Arepa Encyclopedia</h2>
+      <p>You asked for it — EVERYTHING about arepas. The history, the types, the fillings, Venezuela vs Colombia debate, how to make them, and how to order them.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~18 min</span>
+      <span class="ltag" style="background:#fce8ed;color:#b84d6e);">🫔 Arepa Special</span>
+    </div>
+  </div>
+
+  <div class="sl">¿Qué es una Arepa? — What is an Arepa?</div>
+  <div class="arepa-feature">
+    <h3>🫔 La Arepa — El Pan de los Dioses</h3>
+    <p style="font-size:14px;color:var(--tx-m);line-height:1.8;margin-bottom:.8rem;">An arepa is a round, flat cake made from <strong>masarepa</strong> (pre-cooked white or yellow cornmeal), water and salt. The dough is shaped by hand, patted into a round disc, and then cooked — on a <strong>budare</strong> (griddle), in a <strong>sartén</strong>, fried in oil, or baked in the oven. The word comes from the Cumanagoto indigenous word <strong>"erepa"</strong> meaning corn bread. Arepas have been eaten in the region now known as Venezuela and Colombia for over 3,000 years — long before Spanish colonisation. They are the daily bread of the Andean and Caribbean coast regions. A Venezuelan or Colombian cannot start the day without an arepa.</p>
+    <div style="background:rgba(255,255,255,.6);border-radius:12px;padding:.8rem 1rem;margin-bottom:.8rem;font-size:13.5px;color:var(--tx-m);">
+      <strong>The Key Ingredient:</strong> <em>Harina P.A.N.</em> (Producto Alimenticio Nacional) — the pre-cooked cornmeal brand that became so iconic that Venezuelans and Colombians say "harina P.A.N." to mean ALL arepa flour. It's like saying "Hoover" for vacuum cleaner.
+    </div>
+    <div class="arepa-types">
+      <div class="arepa-card">
+        <span class="emoji">🫔</span>
+        <h4>Arepa Asada</h4>
+        <p>Cooked on a budare/griddle — dry, slightly charred, crispy crust. Most traditional method.</p>
+        <span class="country-tag">🇻🇪🇨🇴 Ambas</span>
+      </div>
+      <div class="arepa-card">
+        <span class="emoji">🍳</span>
+        <h4>Arepa Frita</h4>
+        <p>Deep fried in oil — crispy, golden exterior, soft inside. Perfect for fillings.</p>
+        <span class="country-tag">🇻🇪 Venezuela</span>
+      </div>
+      <div class="arepa-card">
+        <span class="emoji">🫠</span>
+        <h4>Arepa al Horno</h4>
+        <p>Baked in the oven — puffed up, hollow inside when cut. Perfect for stuffing.</p>
+        <span class="country-tag">🇻🇪🇨🇴 Ambas</span>
+      </div>
+      <div class="arepa-card">
+        <span class="emoji">🌽</span>
+        <h4>Arepa de Chócolo</h4>
+        <p>Made from fresh corn, sweet and soft. Served with butter and cheese melting on top.</p>
+        <span class="country-tag">🇨🇴 Colombia</span>
+      </div>
+      <div class="arepa-card">
+        <span class="emoji">⚫</span>
+        <h4>Arepa Negra</h4>
+        <p>Made from black corn (maíz negro) — sweeter, denser, usually served with anise.</p>
+        <span class="country-tag">🇻🇪 Venezuela</span>
+      </div>
+      <div class="arepa-card">
+        <span class="emoji">🧀</span>
+        <h4>Arepa de Choclo con Quesito</h4>
+        <p>Sweet corn cake with fresh soft cheese — Colombia's most beloved arepa style.</p>
+        <span class="country-tag">🇨🇴 Antioquia</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Venezuela vs Colombia — The Great Arepa Debate</div>
+  <div class="cmp">
+    <div class="cl">
+      <h4>🇻🇪 Arepa Venezolana</h4>
+      <p><strong>Shape:</strong> Thicker (about 2cm), puffed like a bread roll<br>
+      <strong>Texture:</strong> Smooth, soft, slightly crispy outside<br>
+      <strong>Method:</strong> Budare (griddle) first, then oven<br>
+      <strong>Serving:</strong> Split open and stuffed with fillings<br>
+      <strong>Key fillings:</strong> Reina Pepiada (chicken + avocado), Pelúa (beef + yellow cheese), Dominó (black beans + white cheese)<br>
+      <strong>Philosophy:</strong> The arepa is a meal in itself — lunch, dinner, snack</p>
+    </div>
+    <div class="cr">
+      <h4>🇨🇴 Arepa Colombiana</h4>
+      <p><strong>Shape:</strong> Flatter and wider (like a disc)<br>
+      <strong>Texture:</strong> Crisper, denser, cooked flat<br>
+      <strong>Method:</strong> Griddle or oven, not usually stuffed<br>
+      <strong>Serving:</strong> As a side with food, not usually cut open<br>
+      <strong>Key types:</strong> Arepa de chócolo (fresh sweet corn + quesito), Arepa paisa (from Antioquia), Arepa de choclo<br>
+      <strong>Philosophy:</strong> The arepa accompanies a meal, like bread</p>
+    </div>
+  </div>
+
+  <div class="sl">Los Rellenos — The Fillings (Venezuelan Arepa Style)</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Arepa Name</th><th>Pronunciation</th><th>Filling</th><th>Description</th></tr>
+      <tr><td class="hil">Reina Pepiada</td><td class="pc2">REY-na pe-PYA-da</td><td>Chicken + avocado + mayonnaise + onion</td><td class="nt">THE most famous Venezuelan arepa. Named after 1955 Miss World winner Susana Duijm. "Pepiada" = curvy/full-figured (affectionate). A national treasure.</td></tr>
+      <tr><td class="hil">Pelúa</td><td class="pc2">pe-LOO-a</td><td>Shredded beef (carne mechada) + yellow cheese</td><td class="nt">"Pelúa" = hairy/fluffy — describing the shredded beef texture. Rich, cheesy, meaty. A classic.</td></tr>
+      <tr><td class="hil">Dominó</td><td class="pc2">do-mee-NO</td><td>Black beans + white cheese</td><td class="nt">Black and white like dominoes! Vegetarian-friendly. The simplest and most comforting combination.</td></tr>
+      <tr><td class="hil">La Sifrina</td><td class="pc2">see-FREE-na</td><td>Chicken + avocado + cream cheese + ham</td><td class="nt">"Sifrina" = posh/fancy girl. This is the luxurious version. Very indulgent and creamy.</td></tr>
+      <tr><td class="hil">La Catira</td><td class="pc2">ka-TEE-ra</td><td>Shredded chicken + yellow melted cheese</td><td class="nt">"Catira" = blonde/light-haired. The golden appearance from the melted cheese.</td></tr>
+      <tr><td class="hil">Pisca Andina</td><td class="pc2">PEES-ka an-DEE-na</td><td>Chicken + potato soup filling</td><td class="nt">Based on the Andean soup. Warming and thick. Mountain regions of Venezuela.</td></tr>
+      <tr><td class="hil">La Tumbarrancho</td><td class="pc2">toom-ba-RRAN-cho</td><td>Pernil (pork shoulder) + everything</td><td class="nt">The loaded arepa — pork, cheese, avocado, sauce. Very filling. Street arepa legend.</td></tr>
+      <tr><td class="hil">La Rumbera</td><td class="pc2">room-BE-ra</td><td>Ham + yellow cheese + sweet corn</td><td class="nt">Party arepa! Named after the rumba dance. Sweet, salty, festive combination.</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Cómo Hacer Arepas — How to Make Arepas (in Spanish!)</div>
+  <div class="hl p" style="margin-bottom:1rem;">
+    <strong>La Receta Básica — The Basic Recipe:</strong><br>
+    2 tazas de <em>harina de maíz precocida</em> · 2½ tazas de <em>agua tibia</em> · 1 cucharadita de <em>sal</em> · (opcional: 1 cucharada de <em>aceite</em> o <em>mantequilla</em>)<br><br>
+    <strong>Pasos:</strong> En un tazón, mezcla la harina con la sal. Agrega el agua poco a poco mientras amasas. La masa debe quedar suave y no pegajosa — como "plastilina" dice la abuela. Forma bolitas y aplástala entre las palmas hasta tener un disco de 1-2 cm de grosor. Cocina en el budare a fuego medio 5-7 minutos por cada lado hasta que estén doraditas. ¡Así de fácil!
+  </div>
+
+  <div class="sl">En la Arepera — At the Arepa Restaurant</div>
+  <div class="dlg">
+    <div class="dlg-scene">Scene: At a caracas arepera at 8pm — Venezuelan native ordering</div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🍳 Señora de la arepera</div><div class="es">¡Buenas noches, mi amor! ¿Qué va a llevar hoy?</div><div class="en">Good evening, dear! What will you have today?</div><div class="nt">💬 "mi amor" = term of endearment to any customer — very Venezuelan warmth!</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Buenas. Me da una Reina Pepiada, bien cargada con aguacate por favor, y una Dominó también. ¿Tienen tequeños?</div><div class="en">Good evening. Give me a Reina Pepiada, loaded with avocado please, and a Dominó too. Do you have tequeños?</div><div class="nt">💬 "bien cargada" = loaded up/well-filled. tequeños = fried cheese sticks (Venezuelan!)</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🍳 Señora</div><div class="es">¡Claro que sí, mija! Los tequeños los acabo de sacar del aceite, están calentitos. ¿Con qué bebida?</div><div class="en">Of course, dear! I just took the tequeños out of the oil, they're hot. With what drink?</div><div class="nt">mija = my daughter (affectionate). "acabo de sacar" = I just took out (acabar de + inf = to have just done)</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Una malta bien fría, por favor. ¡Esta arepa huele divino! ¿Cómo le queda tan rica la Reina Pepiada?</div><div class="en">A nice cold malta (malt drink), please. This arepa smells divine! How do you make your Reina Pepiada so good?</div><div class="nt">malta = popular malt soft drink in Venezuela/Colombia · "divino" = divine (very LatAm intensifier)</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🍳 Señora</div><div class="es">¡El secreto es el amor, mija! Y aguacate bien maduro — nunca verde. Si el aguacate está verde, no hay Reina Pepiada que valga.</div><div class="en">The secret is love, dear! And perfectly ripe avocado — never unripe. If the avocado is unripe, no Reina Pepiada is worth it.</div><div class="nt">🌟 "que valga" = that's worth it (subjunctive). Very poetic and very native!</div></div></div>
+  </div>
+
+  <div class="cul"><strong>La arepa es símbolo de identidad latinoamericana.</strong> After the Venezuelan economic crisis from 2013, arepas spread across the world as Venezuelan diaspora opened areperas in Madrid, Lima, Bogotá, New York, London and beyond. Eating an arepa in Madrid is now eating a little piece of Venezuelan culture and resilience. En toda Venezuela, "¿Comiste?" (Did you eat?) almost always means "¿Comiste arepa?"</div>
+
+  <div class="qc" id="q4">
+    <div class="qbdg">Module 4 — Arepa Quiz</div>
+    <div class="qq">What is the "Reina Pepiada" and why is it named that?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">A plain arepa — "pepiada" means simple in Venezuelan slang</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">Chicken and avocado arepa named after 1955 Miss World winner Susana Duijm — "pepiada" means curvy/well-rounded</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">A royal dessert arepa served only at celebrations</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">Black beans and cheese arepa named after a queen</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(5)">Next: South America →</button>
+</div>
+
+<!-- ═══ MODULE 5: SOUTH AMERICA ═══ -->
+<div class="mod m5" id="mod5">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">🌎</div>
+    <div class="mhd-info">
+      <h2>Módulo 5: Sudamérica — The Food of a Continent</h2>
+      <p>From Peruvian ceviche to Argentine asado, Colombian bandeja paisa to Chilean empanadas — a continent on a plate.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~16 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">South America</span>
+    </div>
+  </div>
+
+  <div class="sl">Perú — The World's Most Exciting Food Culture</div>
+  <div class="country-hd" style="background:linear-gradient(135deg,#fff5e6,#fce8ed);">
+    <span class="country-flag">🇵🇪</span>
+    <div class="country-hd-info">
+      <h3>Perú — Lima: The Gastronomic Capital of Latin America</h3>
+      <p>Winner of "World's Best Culinary Destination" multiple years running. Blends indigenous (Inca), Spanish, Japanese (Nikkei), Chinese (Chifa) and African influences into something extraordinary.</p>
+    </div>
+  </div>
+  <div class="dish-grid">
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#dceefa,#fff5e6);">
+        <span class="dcard-emoji">🍋</span>
+        <div class="dcard-hd"><div class="dcard-name">El Ceviche</div><div class="dcard-origin">🇵🇪 Perú</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">se-VEE-che (or she-BEE-che)</span>
+        <div class="dcard-desc">Raw fish marinated in lime juice (the acid "cooks" the fish), mixed with red onion, ají amarillo, cilantro and served with choclo (giant corn), sweet potato and cancha (toasted corn). The dish that put Peru on the world food map.</div>
+        <div class="dcard-tags"><span class="ftag country">🇵🇪 Perú</span><span class="ftag type">Raw fish</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fce8ed,#f0e8ff);">
+        <span class="dcard-emoji">🥘</span>
+        <div class="dcard-hd"><div class="dcard-name">El Lomo Saltado</div><div class="dcard-origin">🇵🇪 Perú</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">LO-mo sal-TA-do</span>
+        <div class="dcard-desc">Stir-fried beef strips with onions, tomatoes, soy sauce, ají amarillo and French fries — the Chifa (Chinese-Peruvian) fusion masterpiece. Served with white rice. East meets Andes.</div>
+        <div class="dcard-tags"><span class="ftag country">🇵🇪 Perú</span><span class="ftag type">Chifa fusion</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff9e6,#dceefa);">
+        <span class="dcard-emoji">🍜</span>
+        <div class="dcard-hd"><div class="dcard-name">La Causa Limeña</div><div class="dcard-origin">🇵🇪 Lima</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">KAW-sa lee-ME-nya</span>
+        <div class="dcard-desc">Layered cold potato terrine made with yellow potato mashed with lime and ají amarillo, stuffed with chicken or tuna salad and avocado. Elegant, yellow, unmistakably Peruvian.</div>
+        <div class="dcard-tags"><span class="ftag country">🇵🇪 Lima</span><span class="ftag sweet">Cold dish</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#f0e8ff,#fce8ed);">
+        <span class="dcard-emoji">🍖</span>
+        <div class="dcard-hd"><div class="dcard-name">El Anticucho</div><div class="dcard-origin">🇵🇪 Perú</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">an-tee-KOO-cho</span>
+        <div class="dcard-desc">Beef heart skewers marinated in vinegar, cumin, ají panca and garlic, then grilled over charcoal. A pre-Columbian tradition adapted by enslaved Africans during colonial times. Street food icon.</div>
+        <div class="dcard-tags"><span class="ftag country">🇵🇪 Perú</span><span class="ftag hot">Parrilla</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Argentina & Uruguay — La Cultura del Asado</div>
+  <div class="country-hd" style="background:linear-gradient(135deg,#dceefa,#f0e8ff);">
+    <span class="country-flag">🇦🇷🇺🇾</span>
+    <div class="country-hd-info">
+      <h3>Argentina & Uruguay — The World Capital of Beef</h3>
+      <p>The gaucho tradition, the parrilla (grill), the Sunday asado as sacred family ritual. Quality beef, simple preparation, enormous passion.</p>
+    </div>
+  </div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Dish</th><th>Spanish</th><th>Description</th><th>Pronunciation</th></tr>
+      <tr><td>🔥</td><td class="hil">El Asado</td><td>The Argentine BBQ — not just a meal, a 4-hour social ritual. Various cuts of beef, chorizo, morcilla (blood sausage), sweetbreads and kidneys on a parrilla.</td><td class="pc2">a-SA-do</td></tr>
+      <tr><td>🥩</td><td class="hil">El Bife de Chorizo</td><td>Argentine ribeye/sirloin — the king cut. Nothing to do with the sausage! Thick, well-marbled, served pink/medium-rare.</td><td class="pc2">BEE-fe de cho-REE-so</td></tr>
+      <tr><td>🫙</td><td class="hil">La Chimichurri</td><td>Green herb sauce of parsley, oregano, garlic, vinegar and olive oil. The ONLY acceptable sauce for Argentine beef. Non-negotiable.</td><td class="pc2">chee-mee-CHOO-rree</td></tr>
+      <tr><td>🫔</td><td class="hil">Las Empanadas</td><td>Baked or fried pastry pockets stuffed with beef (carne), chicken (pollo), cheese (queso), spinach (espinaca). Different edge-folding patterns indicate the filling.</td><td class="pc2">em-pa-NA-das</td></tr>
+      <tr><td>🍮</td><td class="hil">El Dulce de Leche</td><td>Thick caramel made by slowly cooking sweetened milk. Goes on EVERYTHING — medialunas, pancakes, ice cream, facturas. Argentina's greatest gift to the world.</td><td class="pc2">DOOL-se de LE-che</td></tr>
+      <tr><td>🍦</td><td class="hil">El Helado Artesanal</td><td>Argentine artisanal ice cream — Italian influence (gelato). Buenos Aires has the highest ice cream parlour density in the world after Italy.</td><td class="pc2">e-LA-do ar-te-sa-NAL</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Colombia — La Bandeja Paisa y Más</div>
+  <div class="country-hd" style="background:linear-gradient(135deg,#fff9e6,#fce8ed);">
+    <span class="country-flag">🇨🇴</span>
+    <div class="country-hd-info">
+      <h3>Colombia — Diverse, Warm, Abundant</h3>
+      <p>From the coastal costeño food to the mountain paisa tradition, Colombian food is generous, colourful and deeply regional.</p>
+    </div>
+  </div>
+  <div class="dish-grid">
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff9e6,#fce8ed);">
+        <span class="dcard-emoji">🍱</span>
+        <div class="dcard-hd"><div class="dcard-name">La Bandeja Paisa</div><div class="dcard-origin">🇨🇴 Antioquia</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">ban-DE-ha PA-ee-sa</span>
+        <div class="dcard-desc">The ultimate Colombian feast: red beans, white rice, carne molida (ground beef), chicharrón (crispy pork belly), fried egg, sweet plantain, hogao (tomato sauce), arepa and avocado. ALL on one plate. No one finishes it alone.</div>
+        <div class="dcard-tags"><span class="ftag country">Antioquia</span><span class="ftag type">Plato completo</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#dceefa,#f0e8ff);">
+        <span class="dcard-emoji">🍲</span>
+        <div class="dcard-hd"><div class="dcard-name">El Sancocho</div><div class="dcard-origin">🇨🇴🇻🇪🇩🇴</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">san-KO-cho</span>
+        <div class="dcard-desc">Thick, hearty stew with chicken, beef or fish, yuca (cassava), plantain, corn on the cob and potatoes. The ultimate Sunday family meal. If someone offers you sancocho, you are family. Eaten across all of northern South America.</div>
+        <div class="dcard-tags"><span class="ftag country">Caribe/Andes</span><span class="ftag type">Sopa de familia</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#f0e8ff,#fce8ed);">
+        <span class="dcard-emoji">🍛</span>
+        <div class="dcard-hd"><div class="dcard-name">El Ajiaco Bogotano</div><div class="dcard-origin">🇨🇴 Bogotá</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">a-HYA-ko bo-go-TA-no</span>
+        <div class="dcard-desc">Bogotá's signature soup: three types of potato (criolla, pastusa, sabanera), chicken, and guascas herb that gives it its unmistakable flavour. Served with cream, capers and avocado on the side. Cold weather food.</div>
+        <div class="dcard-tags"><span class="ftag country">Bogotá</span><span class="ftag type">Sopa fría</span></div>
+      </div>
+    </div>
+    <div class="dcard">
+      <div class="dcard-banner" style="background:linear-gradient(135deg,#fff5e6,#dceefa);">
+        <span class="dcard-emoji">🍌</span>
+        <div class="dcard-hd"><div class="dcard-name">Los Patacones</div><div class="dcard-origin">🇨🇴🇻🇪 Caribe</div></div>
+      </div>
+      <div class="dcard-body">
+        <span class="dcard-pron">pa-ta-KO-nes</span>
+        <div class="dcard-desc">Green plantain sliced, fried, smashed flat (that's the magic!), then fried again until golden and crispy. Served with ají, hogao or as a base for toppings. Also called "tostones" in the Caribbean. Life-changing snack.</div>
+        <div class="dcard-tags"><span class="ftag country">Caribe</span><span class="ftag hot">Frito doble</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qc" id="q5">
+    <div class="qbdg">Module 5 Quiz</div>
+    <div class="qq">What makes Peruvian ceviche "cooked" even though the fish is raw?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">It's placed in a special refrigerator that pasteurises it</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">The acid in lime juice denatures the fish proteins — "cooking" without heat</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">Salt draws out moisture and cures the fish overnight</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">It's briefly steamed in a double boiler before serving</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(6)">Next: Drinks →</button>
+</div>
+
+<!-- ═══ MODULE 6: DRINKS ═══ -->
+<div class="mod m6" id="mod6">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">🥤</div>
+    <div class="mhd-info">
+      <h2>Módulo 6: Las Bebidas — Drinks of the Spanish-Speaking World</h2>
+      <p>From morning coffee culture to afternoon aguas frescas, from street-side jugo to evening cocktails — every drink with its culture and story.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~12 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Drinks</span>
+    </div>
+  </div>
+
+  <div class="sl">El Café — Coffee Culture Across the Spanish-Speaking World</div>
+  <div class="drink-grid">
+    <div class="drk"><span class="drk-em">☕</span><span class="drk-es">café solo</span><span class="drk-en">black espresso</span><span class="drk-pr">KA-fe SO-lo</span><span class="drk-note">Spain standard</span></div>
+    <div class="drk"><span class="drk-em">🍵</span><span class="drk-es">café con leche</span><span class="drk-en">coffee with milk (half/half)</span><span class="drk-pr">kon LE-che</span><span class="drk-note">Breakfast classic</span></div>
+    <div class="drk"><span class="drk-em">🥛</span><span class="drk-es">cortado</span><span class="drk-en">espresso cut with a little milk</span><span class="drk-pr">kor-TA-do</span><span class="drk-note">Spain/globally popular</span></div>
+    <div class="drk"><span class="drk-em">☕</span><span class="drk-es">café americano</span><span class="drk-en">long black / Americano</span><span class="drk-pr">a-me-ree-KA-no</span><span class="drk-note">Diluted espresso</span></div>
+    <div class="drk"><span class="drk-em">🧊</span><span class="drk-es">café helado</span><span class="drk-en">iced coffee</span><span class="drk-pr">e-LA-do</span><span class="drk-note">Summer essential</span></div>
+    <div class="drk"><span class="drk-em">🫙</span><span class="drk-es">tinto (Colombia)</span><span class="drk-en">small black coffee, Colombia</span><span class="drk-pr">TEEN-to</span><span class="drk-note">Colombia only — NOT wine!</span></div>
+    <div class="drk"><span class="drk-em">☕</span><span class="drk-es">café de olla</span><span class="drk-en">Mexican spiced coffee</span><span class="drk-pr">de O-ya</span><span class="drk-note">Cinnamon + piloncillo</span></div>
+    <div class="drk"><span class="drk-em">💚</span><span class="drk-es">mate</span><span class="drk-en">Argentine herbal drink</span><span class="drk-pr">MA-te</span><span class="drk-note">Not coffee — a ritual!</span></div>
+  </div>
+
+  <div class="sl">Aguas Frescas — Latin American Fresh Drinks</div>
+  <div class="drink-grid">
+    <div class="drk"><span class="drk-em">🌺</span><span class="drk-es">agua de jamaica</span><span class="drk-en">hibiscus flower water</span><span class="drk-pr">ha-MY-ka</span><span class="drk-note">Mexico — deep ruby red, tart</span></div>
+    <div class="drk"><span class="drk-em">🥛</span><span class="drk-es">horchata</span><span class="drk-en">rice + cinnamon drink</span><span class="drk-pr">or-CHA-ta</span><span class="drk-note">Mexico — sweet, milky</span></div>
+    <div class="drk"><span class="drk-em">🌿</span><span class="drk-es">agua de tamarindo</span><span class="drk-en">tamarind water</span><span class="drk-pr">ta-ma-REEN-do</span><span class="drk-note">Sour-sweet, Central Am.</span></div>
+    <div class="drk"><span class="drk-em">🍈</span><span class="drk-es">agua de guanábana</span><span class="drk-en">soursop water</span><span class="drk-pr">gwa-NA-ba-na</span><span class="drk-note">Caribbean/tropical</span></div>
+    <div class="drk"><span class="drk-em">🍋</span><span class="drk-es">limonada de coco</span><span class="drk-en">lime coconut blended</span><span class="drk-pr">lee-mo-NA-da</span><span class="drk-note">Colombia speciality</span></div>
+    <div class="drk"><span class="drk-em">🌽</span><span class="drk-es">chicha</span><span class="drk-en">fermented corn drink</span><span class="drk-pr">CHEE-cha</span><span class="drk-note">Ancient Andean, alcoholic</span></div>
+    <div class="drk"><span class="drk-em">🍵</span><span class="drk-es">atole</span><span class="drk-en">warm corn masa drink</span><span class="drk-pr">a-TO-le</span><span class="drk-note">Mexico — breakfast warming</span></div>
+    <div class="drk"><span class="drk-em">🍫</span><span class="drk-es">champurrado</span><span class="drk-en">chocolate atole</span><span class="drk-pr">cham-pu-RRA-do</span><span class="drk-note">Mexico — with tamales</span></div>
+  </div>
+
+  <div class="sl">Bebidas Alcohólicas — Alcoholic Drinks</div>
+  <div class="drink-grid">
+    <div class="drk"><span class="drk-em">🍹</span><span class="drk-es">la sangría</span><span class="drk-en">wine punch with fruit</span><span class="drk-pr">san-GREE-a</span><span class="drk-note">Spain — summer classic</span></div>
+    <div class="drk"><span class="drk-em">🥂</span><span class="drk-es">el cava</span><span class="drk-en">Spanish sparkling wine</span><span class="drk-pr">KA-va</span><span class="drk-note">Spain — Catalonia</span></div>
+    <div class="drk"><span class="drk-em">🍷</span><span class="drk-es">el malbec</span><span class="drk-en">Argentine red wine</span><span class="drk-pr">mal-BEK</span><span class="drk-note">Mendoza, Argentina</span></div>
+    <div class="drk"><span class="drk-em">🍺</span><span class="drk-es">la caña / el tercio</span><span class="drk-en">small / medium draft beer</span><span class="drk-pr">KA-nya</span><span class="drk-note">Spain — bar culture</span></div>
+    <div class="drk"><span class="drk-em">🥃</span><span class="drk-es">el tequila</span><span class="drk-en">agave spirit</span><span class="drk-pr">te-KEE-la</span><span class="drk-note">Mexico — from blue agave</span></div>
+    <div class="drk"><span class="drk-em">💚</span><span class="drk-es">el mezcal</span><span class="drk-en">smoky agave spirit</span><span class="drk-pr">mes-KAL</span><span class="drk-note">Oaxaca — smokier than tequila</span></div>
+    <div class="drk"><span class="drk-em">🍋</span><span class="drk-es">el pisco sour</span><span class="drk-en">grape brandy cocktail</span><span class="drk-pr">PEES-ko SOW-r</span><span class="drk-note">Peru & Chile (they both claim it!)</span></div>
+    <div class="drk"><span class="drk-em">🍹</span><span class="drk-es">la michelada</span><span class="drk-en">beer + lime + spices</span><span class="drk-pr">mee-che-LA-da</span><span class="drk-note">Mexico — hangover cure!</span></div>
+  </div>
+
+  <div class="cul"><strong>El mate argentino</strong> is not just a drink — it's a social ceremony. You share a single gourd and bombilla (metal straw) and pass it around the circle. The person who makes the mate (el cebador/la cebadora) serves everyone first. If you say <em>"gracias"</em> when you receive the mate, it means you don't want more — so Argentines never say thanks when drinking mate in a round! <em>El mate se comparte, no se agradece.</em></div>
+
+  <div class="qc" id="q6">
+    <div class="qbdg">Module 6 Quiz</div>
+    <div class="qq">In Colombia, someone offers you "un tinto." What are they offering you?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">A glass of red wine — "tinto" = red in Spanish</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">A small black coffee — in Colombia "tinto" = black coffee, NOT wine</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">A dark beer from a bottle</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">A hibiscus tea drink</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(7)">Next: Ordering Conversations →</button>
+</div>
+
+<!-- ═══ MODULE 7: ORDERING ═══ -->
+<div class="mod m7" id="mod7">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">📋</div>
+    <div class="mhd-info">
+      <h2>Módulo 7: ¡A Pedir! — Ordering Food From Beginner to Advanced</h2>
+      <p>Every phrase you need — from your very first restaurant visit to navigating a full tasting menu, handling allergies and complimenting the chef.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~14 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Ordering Skills</span>
+    </div>
+  </div>
+
+  <div class="sl">Nivel 1 — Beginner Ordering Phrases</div>
+  <div class="level-badge l-beg">🌱 Beginner Level</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Context</th></tr>
+      <tr><td class="hil">La carta/el menú, por favor.</td><td>The menu, please.</td><td class="pc2">KAR-ta / me-NOO</td><td>First thing you say when seated</td></tr>
+      <tr><td class="hil">¿Qué recomienda?</td><td>What do you recommend?</td><td class="pc2">re-ko-MYEN-da</td><td>Ask the waiter for their pick</td></tr>
+      <tr><td class="hil">Para mí, ___.</td><td>For me, ___.</td><td class="pc2">PA-ra mee</td><td>The simplest way to order</td></tr>
+      <tr><td class="hil">Quiero ___, por favor.</td><td>I want ___, please.</td><td class="pc2">KYEH-ro</td><td>Direct but polite</td></tr>
+      <tr><td class="hil">La cuenta, por favor.</td><td>The bill, please.</td><td class="pc2">KWEN-ta</td><td>Essential! At the end</td></tr>
+      <tr><td class="hil">¿Están listos?</td><td>Are you ready? (waiter to customers)</td><td class="pc2">ees-TAN LEES-tos</td><td>Response: "Sí" or "Un momento"</td></tr>
+      <tr><td class="hil">Sin ___, por favor.</td><td>Without ___, please.</td><td class="pc2">seen</td><td>sin cebolla / sin gluten / sin sal</td></tr>
+      <tr><td class="hil">¿Qué lleva este plato?</td><td>What does this dish contain?</td><td class="pc2">YE-va</td><td>Ask about ingredients</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Nivel 2 — Intermediate Ordering Phrases</div>
+  <div class="level-badge l-int">⭐ Intermediate Level</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Spanish (Formal)</th><th>Spanish (Native)</th><th>English</th><th>Note</th></tr>
+      <tr><td class="hil">Quisiera ordenar.</td><td>Me pone/me da ___ .</td><td>I would like to order.</td><td class="nt">quisiera = politer · me pone = native</td></tr>
+      <tr><td class="hil">¿Me podría traer ___?</td><td>¿Me trae ___?</td><td>Could you bring me ___?</td><td class="nt">formal conditional vs direct</td></tr>
+      <tr><td class="hil">El plato del día, por favor.</td><td>¿Qué hay de especial hoy?</td><td>The daily special.</td><td class="nt">formal = state · native = ask</td></tr>
+      <tr><td class="hil">¿Está incluido el pan?</td><td>¿Y el pan va incluido?</td><td>Is bread included?</td><td class="nt">both formal enough</td></tr>
+      <tr><td class="hil">¿Tienen opciones vegetarianas?</td><td>¿Hay algo sin carne?</td><td>Do you have vegetarian options?</td><td class="nt">formal vs direct native</td></tr>
+      <tr><td class="hil">Estaba delicioso.</td><td>¡Estuvo buenísimo!/¡Qué rico!</td><td>It was delicious.</td><td class="nt">after eating — compliment!</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Nivel 3 — Advanced: Allergies, Dietary Needs & Special Requests</div>
+  <div class="level-badge l-adv">🔥 Advanced Level</div>
+  <div class="vcg">
+    <div class="vcrd"><span class="vcrd-en">Vegetarian</span><span class="vcrd-es">Soy vegetariana/o</span><span class="vcrd-pr">ve-he-ta-RYA-na</span><span class="vcrd-nt">Use -a (women) / -o (men)</span></div>
+    <div class="vcrd"><span class="vcrd-en">Vegan</span><span class="vcrd-es">Soy vegana/o</span><span class="vcrd-pr">VEH-ga-na</span><span class="vcrd-nt">Increasingly understood everywhere</span></div>
+    <div class="vcrd"><span class="vcrd-en">Gluten intolerant</span><span class="vcrd-es">Soy intolerante al gluten</span><span class="vcrd-pr">een-to-le-RAN-te</span><span class="vcrd-nt">Or: "no puedo comer gluten"</span></div>
+    <div class="vcrd"><span class="vcrd-en">Dairy allergy</span><span class="vcrd-es">Soy alérgica/o a los lácteos</span><span class="vcrd-pr">a-LER-hee-ka</span><span class="vcrd-nt">lácteos = dairy products</span></div>
+    <div class="vcrd"><span class="vcrd-en">Shellfish allergy</span><span class="vcrd-es">Soy alérgica/o a los mariscos</span><span class="vcrd-pr">ma-REES-kos</span><span class="vcrd-nt">Important in coastal regions</span></div>
+    <div class="vcrd"><span class="vcrd-en">No spice please</span><span class="vcrd-es">Sin picante, por favor</span><span class="vcrd-pr">see-NOWN pee-KAN-te</span><span class="vcrd-nt">Essential in Mexico!</span></div>
+    <div class="vcrd"><span class="vcrd-en">Well done</span><span class="vcrd-es">Bien cocida/hecha</span><span class="vcrd-pr">BYEN ko-SEE-da</span><span class="vcrd-nt">For steaks</span></div>
+    <div class="vcrd"><span class="vcrd-en">Medium/medium-rare</span><span class="vcrd-es">Término medio / a punto</span><span class="vcrd-pr">TER-mee-no</span><span class="vcrd-nt">For meat doneness</span></div>
+  </div>
+
+  <div class="sl">Un Menú de Restaurante — Reading a Real Menu</div>
+  <div class="menu-card">
+    <div class="menu-section">
+      <h4>Entradas — Starters</h4>
+      <div class="menu-item"><div><div class="menu-item-name">Gazpacho andaluz</div><div class="menu-item-desc">Sopa fría de tomate, pepino y pimiento. Servida con crutones y aceite de oliva virgen.</div></div><div class="menu-item-price">€6.50</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Croquetas caseras de jamón ibérico (x4)</div><div class="menu-item-desc">Rellenas de bechamel con jamón 100% ibérico. Crujientes por fuera, cremosas por dentro.</div></div><div class="menu-item-price">€8.90</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Tabla de quesos ibéricos</div><div class="menu-item-desc">Manchego curado, tetilla gallega y cabrales. Con membrillo y nueces.</div></div><div class="menu-item-price">€12.50</div></div>
+    </div>
+    <div class="menu-section">
+      <h4>Platos Principales — Main Courses</h4>
+      <div class="menu-item"><div><div class="menu-item-name">Paella valenciana de mariscos</div><div class="menu-item-desc">Arroz con azafrán, gambas, mejillones, calamares y almejas. Para 2 personas.</div></div><div class="menu-item-price">€26.00</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Solomillo de ternera a la parrilla</div><div class="menu-item-desc">Acompañado de patatas asadas y ensalada verde. Punto de cocción a elegir.</div></div><div class="menu-item-price">€19.90</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Risotto de setas y trufa ⓥ</div><div class="menu-item-desc">Arroz cremoso con champiñones, setas de temporada y aceite de trufa negra.</div></div><div class="menu-item-price">€16.50</div></div>
+    </div>
+    <div class="menu-section">
+      <h4>Postres — Desserts</h4>
+      <div class="menu-item"><div><div class="menu-item-name">Flan casero con caramelo</div><div class="menu-item-desc">Hecho en casa con huevos frescos y leche entera. Caramelo artesanal.</div></div><div class="menu-item-price">€5.50</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Crema catalana</div><div class="menu-item-desc">La versión española del crème brûlée. Cremosa por dentro, caramelizada por fuera.</div></div><div class="menu-item-price">€5.90</div></div>
+      <div class="menu-item"><div><div class="menu-item-name">Helado artesanal (3 bolas)</div><div class="menu-item-desc">Sabores: vainilla, chocolate, fresas, turrón o sorbete de limón. Pregunte al camarero.</div></div><div class="menu-item-price">€4.80</div></div>
+    </div>
+  </div>
+
+  <div class="sl">Full Restaurant Conversation — From Arrival to Goodbye</div>
+  <div class="dlg">
+    <div class="dlg-scene">Scene: Amina at a restaurant in Barcelona — formal service, advanced language</div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🤵 Maître</div><div class="es">Buenas noches. ¿Tienen reserva?</div><div class="en">Good evening. Do you have a reservation?</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Sí, a nombre de Osei, para dos personas a las nueve.</div><div class="en">Yes, under the name Osei, for two people at nine.</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🤵 Maître</div><div class="es">Perfecto, por aquí por favor. ¿Le traigo la carta de vinos también?</div><div class="en">Perfect, this way please. Shall I bring you the wine list as well?</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Sí, gracias. Y una pregunta — el risotto, ¿lleva algún tipo de carne o marisco? Soy vegetariana.</div><div class="en">Yes, thank you. And one question — the risotto, does it contain any meat or seafood? I'm vegetarian.</div><div class="nt">💡 Very polite way to ask about ingredients for dietary reasons</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👨‍🍳 Camarero</div><div class="es">No, señorita. Es completamente vegetariano — solo setas, trufa y queso parmesano. También puedo preparárselo sin queso si lo prefiere.</div><div class="en">No, miss. It's completely vegetarian — only mushrooms, truffle and parmesan. I can also prepare it without cheese if you prefer.</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Perfecto, lo tomo con queso. Y para mi amiga, el solomillo a punto, con las patatas asadas de acompañamiento, por favor.</div><div class="en">Perfect, I'll have it with cheese. And for my friend, the sirloin medium, with the roast potatoes as a side, please.</div><div class="nt">a punto = medium cooked (for steak)</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👨‍🍳 Camarero</div><div class="es">Marchando. ¿Les pongo una botella de agua con gas o sin gas mientras esperan?</div><div class="en">Right away. Shall I bring you a bottle of sparkling or still water while you wait?</div><div class="nt">marchando = coming right up!</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina (after eating)</div><div class="es">Ha estado absolutamente delicioso. El risotto tenía un sabor increíble — se notaba la calidad de la trufa. ¿Le pueden dar la enhorabuena al chef de mi parte?</div><div class="en">It was absolutely delicious. The risotto had an incredible flavour — you could tell the quality of the truffle. Could you congratulate the chef for me?</div><div class="nt">🌟 Advanced: enhorabuena = congratulations · "se notaba la calidad" = you could tell the quality</div></div></div>
+  </div>
+
+  <div class="qc" id="q7">
+    <div class="qbdg">Module 7 Quiz</div>
+    <div class="qq">How do you ask for your steak medium-rare in Spanish? (choosing from the correct Spanish culinary term)</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q7',this,'w')">Bien cocido / bien hecho</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">A punto / término medio</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">Muy crudo / al sangre</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">Con poco fuego</button>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(8)">Next: Recipes →</button>
+</div>
+
+<!-- ═══ MODULE 8: RECIPES ═══ -->
+<div class="mod m8" id="mod8">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">📝</div>
+    <div class="mhd-info">
+      <h2>Módulo 8: Recetas Culturales — Cultural Recipes to Make & Speak</h2>
+      <p>Make real food while practising Spanish — a Venezuelan arepa recipe and a Mexican guacamole recipe in full bilingual instruction.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~12 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Practical</span>
+    </div>
+  </div>
+
+  <div class="sl">Receta 1: La Arepa Venezolana Perfecta</div>
+  <div class="hl p" style="margin-bottom:1rem;">
+    <strong>Ingredientes para 4 arepas:</strong><br>
+    • 2 tazas de <em>harina de maíz precocida</em> (harina P.A.N.) — pre-cooked white cornmeal<br>
+    • 2½ tazas de <em>agua tibia</em> — warm water<br>
+    • 1 cucharadita de <em>sal</em> — 1 teaspoon salt<br>
+    • (Opcional) 1 cucharada de <em>aceite</em> o <em>mantequilla</em>
+  </div>
+
+  <div class="cmp">
+    <div class="cl">
+      <h4>📖 Formal Recipe (se + verb)</h4>
+      <p style="line-height:2;">
+        1. <em>Se mezcla la harina con la sal en un tazón.</em><br>
+        2. <em>Se agrega el agua poco a poco, amasando constantemente.</em><br>
+        3. <em>Se amasa hasta obtener una masa suave y homogénea.</em><br>
+        4. <em>Se deja reposar 5 minutos para que la harina absorba el agua.</em><br>
+        5. <em>Se forman bolitas y se aplanan hasta obtener discos de 1.5cm.</em><br>
+        6. <em>Se cuecen en el budare o sartén a fuego medio, 7 minutos por lado.</em><br>
+        7. <em>Se terminan en el horno a 180°C por 10 minutos (opcional para que inflen).</em><br>
+        8. <em>Se abren por el lado y se rellenan al gusto.</em>
+      </p>
+    </div>
+    <div class="cr">
+      <h4>💬 Native Version (tú/vos)</h4>
+      <p style="line-height:2;">
+        1. Mezcla la harina con la sal.<br>
+        2. Échale el agua de a poco, amasando.<br>
+        3. Amasa hasta que quede suavecita.<br>
+        4. Déjala reposar 5 minutitos.<br>
+        5. Haz bolitas y aplástelas con las manos.<br>
+        6. Al budare a fuego medio, 7 minutos por lado.<br>
+        7. Si quieres que inflen, al horno 10 minutos.<br>
+        8. Las abres y las rellenas con lo que quieras — ¡a disfrutar!
+      </p>
+    </div>
+  </div>
+
+  <div class="sl">Receta 2: El Guacamole Auténtico Mexicano</div>
+  <div class="hl b">
+    <strong>La Regla de Oro del Guacamole:</strong> El aguacate debe estar perfectamente maduro — ni duro ni pasado. La prueba: presiona suavemente; si cede levemente, está listo. Nunca lo hagas con aguacate verde. <em>Jamás.</em>
+  </div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Ingredient</th><th>Spanish</th><th>Pronunciation</th><th>Note</th></tr>
+      <tr><td>🥑 2 avocados</td><td class="hil">2 aguacates maduros</td><td class="pc2">a-gwa-KA-tes ma-DOO-ros</td><td class="nt">Hass variety preferred</td></tr>
+      <tr><td>🍋 1 lime</td><td class="hil">1 limón (el jugo)</td><td class="pc2">lee-MON · HOO-go</td><td class="nt">Mexican lime = key acid</td></tr>
+      <tr><td>🌿 Coriander</td><td class="hil">cilantro fresco al gusto</td><td class="pc2">see-LAN-tro</td><td class="nt">Love it or hate it!</td></tr>
+      <tr><td>🧅 ¼ onion</td><td class="hil">¼ cebolla blanca picada</td><td class="pc2">se-BO-ya BLAN-ka</td><td class="nt">White onion only for authentic</td></tr>
+      <tr><td>🌶️ 1 chile</td><td class="hil">1 chile serrano (o jalapeño)</td><td class="pc2">se-RRA-no</td><td class="nt">Remove seeds for less heat</td></tr>
+      <tr><td>🧂 Salt</td><td class="hil">sal al gusto</td><td class="pc2">sal al GOOS-to</td><td class="nt">"al gusto" = to taste — very native!</td></tr>
+    </table>
+  </div>
+  <div class="hl"><strong>Preparación:</strong> Aplasta el aguacate en un molcajete (stone mortar) o tazón con un tenedor — no lo licúes, debe quedar rústico. Agrega el limón primero (previene que se oxide y se ponga negro). Mezcla con la cebolla, chile, cilantro y sal. Prueba y ajusta. Sírvelo inmediatamente. El guacamole no espera. <em>¿Tacos o totopos?</em></div>
+
+  <div class="qc" id="q8">
+    <div class="qbdg">Module 8 Quiz</div>
+    <div class="qq">In the arepa recipe, "Se deja reposar 5 minutos." What does this instruction mean?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8',this,'w')">Let it fry for 5 minutes on each side</button>
+      <button class="qopt" onclick="chk('q8',this,'c')">Let it rest for 5 minutes (so flour absorbs water)</button>
+      <button class="qopt" onclick="chk('q8',this,'w')">Refrigerate it for 5 minutes</button>
+      <button class="qopt" onclick="chk('q8',this,'w')">Knead it for 5 more minutes</button>
+    </div>
+    <div class="qfb" id="q8-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(9)">Final Review →</button>
+</div>
+
+<!-- ═══ MODULE 9: FINAL REVIEW ═══ -->
+<div class="mod m9" id="mod9">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));">🏆</div>
+    <div class="mhd-info">
+      <h2>Módulo 9: Revisión y Celebración — The Full Food Map</h2>
+      <p>Every country, every essential dish, every key phrase — your complete reference guide to food across the Spanish-speaking world.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~10 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Final Review</span>
+    </div>
+  </div>
+
+  <div class="sl">El Mapa de la Comida — The Food Map</div>
+
+  <div class="scene-wrap">
+    <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#f5f0ff,#fff5f8,#eef7ff);">
+      <!-- Title -->
+      <rect x="0" y="0" width="900" height="30" fill="rgba(169,143,212,.15)"/>
+      <text x="450" y="21" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🗺 La Comida del Mundo Hispanohablante</text>
+      <!-- Spain -->
+      <rect x="10" y="38" width="175" height="265" rx="14" fill="rgba(252,232,237,.7)" stroke="rgba(224,145,168,.35)" stroke-width="1.5"/>
+      <text x="97" y="60" text-anchor="middle" font-size="14" font-family="Arial">🇪🇸</text>
+      <text x="97" y="78" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">España</text>
+      <text x="97" y="96" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🥘 Paella</text>
+      <text x="97" y="112" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍳 Tortilla española</text>
+      <text x="97" y="128" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍜 Gazpacho</text>
+      <text x="97" y="144" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍢 Tapas</text>
+      <text x="97" y="160" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🥐 Churros</text>
+      <text x="97" y="180" text-anchor="middle" font-size="9" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">Drinks:</text>
+      <text x="97" y="195" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🍷 Sangría · ☕ Cortado</text>
+      <text x="97" y="210" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🍺 Caña · 🥂 Cava</text>
+      <!-- Mexico -->
+      <rect x="198" y="38" width="175" height="265" rx="14" fill="rgba(255,245,230,.8)" stroke="rgba(200,150,80,.35)" stroke-width="1.5"/>
+      <text x="285" y="60" text-anchor="middle" font-size="14" font-family="Arial">🇲🇽</text>
+      <text x="285" y="78" text-anchor="middle" font-size="11" fill="#d4600a" font-weight="bold" font-family="Nunito,Arial">México 🌶️ UNESCO</text>
+      <text x="285" y="96" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🌮 Tacos al pastor</text>
+      <text x="285" y="112" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🫔 Tamales</text>
+      <text x="285" y="128" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🌯 Enchiladas</text>
+      <text x="285" y="144" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🫕 Mole negro</text>
+      <text x="285" y="160" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍲 Pozole</text>
+      <text x="285" y="180" text-anchor="middle" font-size="9" fill="#d4600a" font-weight="bold" font-family="Nunito,Arial">Drinks:</text>
+      <text x="285" y="195" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🥃 Tequila · 💚 Mezcal</text>
+      <text x="285" y="210" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🌺 Agua de Jamaica</text>
+      <text x="285" y="225" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🥛 Horchata</text>
+      <!-- Venezuela & Colombia -->
+      <rect x="386" y="38" width="175" height="265" rx="14" fill="rgba(252,232,237,.7)" stroke="rgba(224,145,168,.3)" stroke-width="1.5"/>
+      <text x="473" y="58" text-anchor="middle" font-size="12" font-family="Arial">🇻🇪🇨🇴</text>
+      <text x="473" y="76" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">Venezuela &amp; Colombia</text>
+      <text x="473" y="94" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🫔 Arepas (Reina Pepiada!)</text>
+      <text x="473" y="110" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍲 Sancocho</text>
+      <text x="473" y="126" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍱 Bandeja Paisa 🇨🇴</text>
+      <text x="473" y="142" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍛 Ajiaco Bogotano 🇨🇴</text>
+      <text x="473" y="158" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍌 Patacones</text>
+      <text x="473" y="176" text-anchor="middle" font-size="9" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">Drinks:</text>
+      <text x="473" y="192" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🍺 Malta · ☕ Tinto</text>
+      <text x="473" y="208" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🍋 Limonada de coco</text>
+      <!-- Peru & Argentina -->
+      <rect x="574" y="38" width="165" height="265" rx="14" fill="rgba(220,238,250,.7)" stroke="rgba(125,184,224,.35)" stroke-width="1.5"/>
+      <text x="656" y="58" text-anchor="middle" font-size="12" font-family="Arial">🇵🇪🇦🇷</text>
+      <text x="656" y="76" text-anchor="middle" font-size="11" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">Perú &amp; Argentina</text>
+      <text x="656" y="94" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍋 Ceviche 🇵🇪</text>
+      <text x="656" y="110" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🥘 Lomo Saltado 🇵🇪</text>
+      <text x="656" y="126" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍖 Anticucho 🇵🇪</text>
+      <text x="656" y="142" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🔥 Asado 🇦🇷</text>
+      <text x="656" y="158" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🫔 Empanadas 🇦🇷</text>
+      <text x="656" y="174" text-anchor="middle" font-size="9.5" fill="#4a3660" font-family="Nunito,Arial">🍮 Dulce de leche 🇦🇷</text>
+      <text x="656" y="192" text-anchor="middle" font-size="9" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">Drinks:</text>
+      <text x="656" y="207" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🥃 Pisco Sour 🇵🇪🇨🇱</text>
+      <text x="656" y="222" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">💚 Mate 🇦🇷</text>
+      <text x="656" y="237" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">🍷 Malbec 🇦🇷</text>
+      <!-- Universal -->
+      <rect x="752" y="38" width="138" height="265" rx="14" fill="rgba(237,228,248,.7)" stroke="rgba(169,143,212,.3)" stroke-width="1.5"/>
+      <text x="820" y="60" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">Universal 🌎</text>
+      <text x="820" y="80" text-anchor="middle" font-size="9" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">Key Phrases:</text>
+      <text x="820" y="96" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">¡Buen provecho!</text>
+      <text x="820" y="111" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">La carta, por favor</text>
+      <text x="820" y="126" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">Para mí, ___</text>
+      <text x="820" y="141" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">¿Qué recomienda?</text>
+      <text x="820" y="156" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">¡Qué rico!</text>
+      <text x="820" y="173" text-anchor="middle" font-size="9" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">Flavours:</text>
+      <text x="820" y="188" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">dulce · salado</text>
+      <text x="820" y="203" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">picante · ácido</text>
+      <text x="820" y="218" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">crujiente · tierno</text>
+      <text x="820" y="235" text-anchor="middle" font-size="9" fill="#4a3660" font-family="Nunito,Arial">cremoso · jugoso</text>
+    </svg>
+  </div>
+
+  <div class="sl">Pronunciación Final — 15 Essential Food Words to Say Aloud</div>
+  <div class="pbox">
+    <div class="plbl">Read Every Line Aloud — Perfect Your Food Pronunciation</div>
+    <div class="ptxt">
+      1. <em>paella</em> → <span class="ipa">pa-E-ya</span> — LL=Y! NOT "pa-EL-la"<br>
+      2. <em>tortilla española</em> → <span class="ipa">tor-TEE-ya es-pa-NYO-la</span> — LL=Y, Ñ=NY<br>
+      3. <em>guacamole</em> → <span class="ipa">gwa-ka-MO-le</span> — GUA is one "gwa" sound<br>
+      4. <em>mole negro</em> → <span class="ipa">MO-le NEH-gro</span> — 2 syllables, stress on first<br>
+      5. <em>empanadas</em> → <span class="ipa">em-pa-NA-das</span> — 4 clean syllables<br>
+      6. <em>ceviche</em> → <span class="ipa">se-VEE-che</span> — or <span class="ipa">she-BEE-che</span> (Peruvian native)<br>
+      7. <em>arepa</em> → <span class="ipa">a-RE-pa</span> — 3 clean syllables, stress on RE<br>
+      8. <em>Reina Pepiada</em> → <span class="ipa">REY-na pe-PYA-da</span> — PEPIA as one flow<br>
+      9. <em>dulce de leche</em> → <span class="ipa">DOOL-se de LE-che</span> — CH = English "ch"<br>
+      10. <em>sancocho</em> → <span class="ipa">san-KO-cho</span> — CH like "church"<br>
+      11. <em>tequila</em> → <span class="ipa">te-KEE-la</span> — QUI = KI, never "te-KWEE-la"<br>
+      12. <em>horchata</em> → <span class="ipa">or-CHA-ta</span> — H is silent! OR-cha-ta<br>
+      13. <em>chicharrón</em> → <span class="ipa">chee-cha-RRON</span> — double R rolled, stress on last<br>
+      14. <em>pozole</em> → <span class="ipa">po-SO-le</span> — 3 syllables, Z=S in LatAm<br>
+      15. <em>¡Buen provecho!</em> → <span class="ipa">BWEN pro-VE-cho</span> — the essential food blessing!
+    </div>
+  </div>
+
+  <div class="sl">Grand Final Quiz</div>
+  <div class="qc" id="q9a">
+    <div class="qbdg">Final Quiz A</div>
+    <div class="qq">What are the "three sisters" that form the ancient foundation of Mexican cuisine?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q9a',this,'w')">Tomato, onion and garlic (el sofrito)</button>
+      <button class="qopt" onclick="chk('q9a',this,'c')">Maíz (corn), frijoles (beans) and calabaza (squash)</button>
+      <button class="qopt" onclick="chk('q9a',this,'w')">Rice, beans and plantain</button>
+      <button class="qopt" onclick="chk('q9a',this,'w')">Chile, avocado and coriander</button>
+    </div>
+    <div class="qfb" id="q9a-fb"></div>
+  </div>
+
+  <div class="qc" id="q9b" style="margin-top:1rem;">
+    <div class="qbdg">Final Quiz B — Arepa Expert!</div>
+    <div class="qq">What is the main difference between a Venezuelan arepa and a Colombian arepa in terms of structure and use?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q9b',this,'w')">Venezuelan arepas are always sweet; Colombian ones are always savoury</button>
+      <button class="qopt" onclick="chk('q9b',this,'c')">Venezuelan: thick and puffed, split open and stuffed as a meal. Colombian: flatter, served as a side accompaniment like bread.</button>
+      <button class="qopt" onclick="chk('q9b',this,'w')">Venezuelan use flour tortillas; Colombian use corn masa</button>
+      <button class="qopt" onclick="chk('q9b',this,'w')">There is no difference — they are identical in both countries</button>
+    </div>
+    <div class="qfb" id="q9b-fb"></div>
+  </div>
+
+  <div class="qc" id="q9c" style="margin-top:1rem;">
+    <div class="qbdg">Final Quiz C — Cultural Knowledge</div>
+    <div class="qq">In Argentine mate culture, when should you say "gracias" when receiving the mate gourd?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q9c',this,'w')">Every single time you receive it — it's polite</button>
+      <button class="qopt" onclick="chk('q9c',this,'c')">Only when you want no more — saying "gracias" means you're done for the round</button>
+      <button class="qopt" onclick="chk('q9c',this,'w')">Before drinking, never after</button>
+      <button class="qopt" onclick="chk('q9c',this,'w')">Only when the host offers a second round</button>
+    </div>
+    <div class="qfb" id="q9c-fb"></div>
+  </div>
+
+  <div id="endZone" style="margin-top:1.2rem;">
+    <button class="nxt" onclick="finish()" id="endBtn" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      🌸 ¡Completar el Curso! — I've Eaten It All!
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done">
+      <span class="trophy">🌮</span>
+      <h2>¡Buen provecho, estudiante!</h2>
+      <p>You have completed the full 2-hour <em>¡Buen Provecho!</em> food and drinks course — covering Spain's tapas culture, Mexico's UNESCO-recognised food heritage (with every taco type!), the complete arepa encyclopedia from Venezuela and Colombia, South American food from ceviche to asado, drinks from morning café to evening pisco sour, ordering language from beginner to advanced, two full bilingual recipes, and a complete visual food map of the Spanish-speaking world.</p>
+      <div class="score-ring"><span id="snum">—</span><span>Score</span></div>
+      <p style="margin-top:1rem;"><strong>Your next feast:</strong> Make a Reina Pepiada arepa this weekend. Make guacamole and narrate every step in Spanish. Watch a Mexican cooking show (<em>MasterChef México</em> is incredible). Order food in Spanish next time you're at a Latin restaurant. And remember: <em>con todo</em> = with everything!</p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:800;color:var(--lil-d);">¡La comida une al mundo! Food unites the world! 🌎🍽️💜</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.pg -->
+
+<script>
+const TOTAL=12;let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('active');if(i===n-1)b.classList.add('active');});
+  document.getElementById('prog').style.width=((n-1)/9*100+11.1)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){
+    btn.classList.add('ok');fb.textContent='✓ ¡Correcto! ¡Excelente!';fb.className='qfb y';scores[id]=1;
+  }else{
+    btn.classList.add('no');
+    sec.querySelectorAll('.qopt').forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');});
+    fb.textContent='✗ Not quite — correct answer highlighted. Keep going!';fb.className='qfb n';scores[id]=0;
+  }
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>

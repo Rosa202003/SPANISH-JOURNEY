@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Español en Acción! — Verbs, Food, Shopping & Conversations</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#ede4f8;--lil-m:#a98fd4;--lil-d:#7255b0;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#c4607e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#3d7fc2;
+  --cream:#fdfaf5;--white:#ffffff;
+  --tx:#271a38;--tx-m:#564472;--tx-s:#9b88ab;
+  --bdr:rgba(200,180,227,.28);--sh:0 3px 20px rgba(130,90,190,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--tx);line-height:1.6;}
+
+/* HERO */
+.hero{background:linear-gradient(140deg,#cdb5e8 0%,#ecc5d2 42%,#aed0ee 100%);padding:3.2rem 2rem 2.8rem;text-align:center;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.11);}
+.o1{width:300px;height:300px;top:-110px;left:-80px;}
+.o2{width:200px;height:200px;bottom:-60px;right:-55px;}
+.o3{width:110px;height:110px;top:25px;right:20%;}
+.chip{display:inline-block;background:rgba(255,255,255,.3);border:1.5px solid rgba(255,255,255,.55);border-radius:100px;padding:5px 20px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:1.1rem;}
+.hero h1{font-family:'Lora',serif;font-size:clamp(1.9rem,4.5vw,3rem);color:#fff;text-shadow:0 2px 20px rgba(80,30,120,.18);line-height:1.15;margin-bottom:.45rem;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.9);margin-bottom:1.4rem;max-width:560px;margin-left:auto;margin-right:auto;}
+.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:1.3rem;}
+.spill{background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.44);border-radius:100px;padding:6px 15px;font-size:12.5px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px;}
+.pw{background:rgba(255,255,255,.18);border-radius:100px;height:5px;max-width:620px;margin:0 auto;overflow:hidden;}
+.pf{height:100%;background:rgba(255,255,255,.8);border-radius:100px;transition:width .6s cubic-bezier(.4,0,.2,1);width:12.5%;}
+
+/* NAV */
+.tnav{display:flex;gap:5px;padding:.85rem 1.4rem;background:rgba(255,255,255,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdr);flex-wrap:wrap;position:sticky;top:0;z-index:200;}
+.nb{padding:6px 13px;border-radius:100px;border:1.5px solid var(--lil-m);background:transparent;color:var(--tx-m);font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;border-color:var(--lil-m);}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+/* LAYOUT */
+.pg{padding:2rem 1.5rem;max-width:920px;margin:0 auto;}
+.mod{display:none;animation:fu .4s ease;}
+.mod.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* MODULE HEADER */
+.mhd{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;padding:1.4rem 1.6rem;background:var(--white);border-radius:20px;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.mnum{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:1.35rem;flex-shrink:0;}
+.minf h2{font-family:'Lora',serif;font-size:1.5rem;color:var(--tx);line-height:1.2;}
+.minf p{font-size:13px;color:var(--tx-s);margin-top:3px;line-height:1.5;}
+.mmeta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ltag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+/* SECTION LABEL */
+.sl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx-s);margin:2rem 0 .75rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* CARD */
+.card{background:var(--white);border-radius:16px;border:1px solid var(--bdr);padding:1.25rem 1.45rem;margin-bottom:1rem;box-shadow:var(--sh);}
+.card h3{font-family:'Lora',serif;font-size:1.1rem;margin-bottom:.6rem;color:var(--tx);}
+.card p{font-size:14px;line-height:1.75;color:var(--tx-m);}
+
+/* PIC BOARD */
+.pb{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-radius:16px;padding:1.25rem;margin-bottom:1rem;border:1px solid rgba(184,216,240,.4);}
+.pt{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.9rem;}
+.pg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;}
+.pi{background:var(--white);border-radius:11px;padding:.7rem .45rem;text-align:center;border:1px solid rgba(200,180,227,.2);transition:transform .2s;}
+.pi:hover{transform:translateY(-3px);}
+.pe{font-size:1.85rem;display:block;margin-bottom:4px;line-height:1;}
+.ps{font-size:12px;font-weight:700;color:var(--tx);display:block;}
+.pn{font-size:10.5px;color:var(--tx-s);display:block;margin-top:1px;}
+.pp{font-size:10px;color:var(--blu-d);display:block;font-style:italic;margin-top:1px;}
+
+/* VOCAB GRID */
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:9px;margin-top:.5rem;}
+.vc{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.88rem 1rem;border:1px solid rgba(200,180,227,.22);transition:transform .2s;}
+.vc:hover{transform:translateY(-2px);}
+.ve{font-size:10px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.vs{font-size:1rem;font-weight:700;color:var(--tx);margin-top:2px;display:block;}
+.vp{font-size:11px;color:var(--blu-d);font-style:italic;margin-top:2px;display:block;}
+.vn{font-size:11px;color:var(--pnk-d);margin-top:4px;font-weight:600;display:block;}
+
+/* COMPARE */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.5rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.28);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.28);}
+.cl h4,.cr h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.55rem;}
+.cl h4{color:var(--lil-d);}
+.cr h4{color:var(--pnk-d);}
+.cl p,.cr p{font-size:13.5px;color:var(--tx-m);line-height:1.7;}
+
+/* TABLE */
+.tw{overflow-x:auto;margin-top:.5rem;}
+.ct{width:100%;border-collapse:collapse;font-size:13.5px;}
+.ct th{background:var(--lil-l);color:var(--lil-d);padding:9px 13px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.ct td{padding:9px 13px;border-bottom:1px solid rgba(200,180,227,.18);color:var(--tx);}
+.ct td.pc{color:var(--blu-d);font-style:italic;font-size:12px;}
+.ct td.hi{font-weight:700;color:var(--lil-d);}
+.ct tr:nth-child(even) td{background:rgba(240,230,255,.3);}
+.ct tr:last-child td{border-bottom:none;}
+
+/* HIGHLIGHT */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 13px 13px 0;padding:1rem 1.2rem;margin:.75rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+
+/* PRON BOX */
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1.1rem 1.3rem;margin:.75rem 0;border:1px solid rgba(122,160,220,.28);}
+.plbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:6px;}
+.plbl::before{content:'🔊';}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:var(--white);border:1px solid var(--blu-l);border-radius:5px;padding:1px 7px;font-size:12.5px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.st{color:var(--lil-d);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+/* CULTURE */
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.75rem 0;border:1px solid rgba(240,190,80,.25);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 Cultura: ';font-weight:700;color:#a06818;}
+
+/* SCENARIO */
+.scn{background:var(--blu-l);border-radius:14px;padding:1.1rem 1.3rem;margin:.8rem 0;border:1px solid rgba(184,216,240,.5);}
+.st2{font-size:10px;font-weight:700;color:var(--blu-d);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.8rem;}
+.bbl{background:var(--white);border-radius:12px;padding:9px 13px;margin:6px 0;font-size:13.5px;border:1px solid rgba(200,180,227,.2);}
+.bbl .sp{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.bbl .tr{font-size:11.5px;color:var(--tx-s);font-style:italic;margin-top:2px;}
+.bbl.r{margin-left:22px;}
+
+/* RULE BOX */
+.rb{background:var(--white);border-radius:14px;border:2px solid var(--lil-l);padding:1.2rem 1.4rem;margin:.8rem 0;}
+.rb h4{font-family:'Lora',serif;font-size:1.05rem;color:var(--lil-d);margin-bottom:.6rem;}
+.rl{list-style:none;}
+.rl li{padding:7px 0;border-bottom:1px solid rgba(200,180,227,.18);font-size:13.5px;color:var(--tx-m);display:flex;gap:8px;align-items:flex-start;line-height:1.6;}
+.rl li:last-child{border-bottom:none;}
+.rl li::before{content:'→';color:var(--lil-m);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* EXAMPLE ROW */
+.ex{background:var(--lil-l);border-radius:10px;padding:10px 14px;margin:5px 0;font-size:13.5px;display:flex;flex-direction:column;gap:3px;}
+.ex .es{font-weight:700;color:var(--tx);}
+.ex .en{color:var(--tx-s);font-size:12.5px;}
+.ex .pr{color:var(--blu-d);font-style:italic;font-size:11.5px;}
+
+/* QUIZ */
+.qc{background:var(--white);border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.2rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.qhdr{display:flex;align-items:center;gap:8px;margin-bottom:1rem;}
+.qbdg{background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:700;}
+.qq{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a6b3c;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#a03355;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:600;min-height:22px;}
+.qfb.y{color:#1a6b3c;}.qfb.n{color:#a03355;}
+
+/* NEXT BTN */
+.nb2{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blu-m),var(--lil-m));color:#fff;border:none;border-radius:100px;padding:12px 28px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:1.8rem;transition:all .25s;box-shadow:0 4px 16px rgba(140,100,200,.2);}
+.nb2:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(140,100,200,.3);}
+
+/* VERB CONJUGATION CARD */
+.conj-full{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:.6rem 0;}
+.conj-col{background:var(--white);border-radius:13px;padding:1rem;border:1px solid var(--bdr);}
+.conj-col h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.7rem;}
+.conj-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(200,180,227,.25);font-size:13px;}
+.conj-row:last-child{border-bottom:none;}
+.conj-pro{color:var(--tx-s);}
+.conj-form{font-weight:700;color:var(--lil-d);}
+.conj-pron{font-size:10.5px;color:var(--blu-d);font-style:italic;}
+
+/* VERB TYPE BADGES */
+.vtype{display:inline-block;border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;margin-left:6px;}
+.ar{background:var(--lil-l);color:var(--lil-d);}
+.er{background:var(--pnk-l);color:var(--pnk-d);}
+.ir{background:var(--blu-l);color:var(--blu-d);}
+
+/* FOOD CATEGORY */
+.food-cat{background:var(--white);border-radius:14px;border:1px solid var(--bdr);padding:1.1rem 1.3rem;margin-bottom:.9rem;}
+.food-cat-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.8rem;display:flex;align-items:center;gap:8px;}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:7px;}
+.food-item{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:10px;padding:.7rem .5rem;text-align:center;border:1px solid rgba(200,180,227,.2);transition:transform .2s;}
+.food-item:hover{transform:translateY(-2px);}
+.fi-emoji{font-size:1.6rem;display:block;margin-bottom:3px;}
+.fi-esp{font-size:12px;font-weight:700;color:var(--tx);display:block;}
+.fi-eng{font-size:10.5px;color:var(--tx-s);display:block;}
+.fi-pron{font-size:10px;color:var(--blu-d);font-style:italic;display:block;margin-top:1px;}
+
+/* SHOPPING CARD */
+.shop-card{background:var(--white);border-radius:14px;border:1px solid var(--bdr);padding:1.2rem 1.4rem;margin-bottom:1rem;}
+.shop-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--pnk-d);margin-bottom:.8rem;}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(200,180,227,.25);font-size:13.5px;}
+.price-row:last-child{border-bottom:none;}
+.pr-esp{font-weight:700;color:var(--tx);}
+.pr-eng{color:var(--tx-s);font-size:12.5px;}
+.pr-pron{color:var(--blu-d);font-size:10.5px;font-style:italic;display:block;}
+
+/* PHRASE COLLECTION */
+.phrase-box{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:14px;padding:1.2rem;margin-bottom:1rem;}
+.phrase-box h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--lil-d);margin-bottom:.8rem;}
+.ph-row{display:flex;flex-direction:column;gap:2px;padding:8px 0;border-bottom:1px dashed rgba(200,180,227,.3);}
+.ph-row:last-child{border-bottom:none;}
+.ph-es{font-weight:700;color:var(--tx);font-size:13.5px;}
+.ph-en{color:var(--tx-s);font-size:12px;}
+.ph-pr{color:var(--blu-d);font-size:11px;font-style:italic;}
+
+/* REVIEW SECTION */
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.5rem 0;}
+.rev-card{background:var(--white);border-radius:14px;padding:1.2rem;border:2px solid var(--lil-l);}
+.rev-card h4{font-family:'Lora',serif;font-size:1rem;color:var(--lil-d);margin-bottom:.7rem;}
+.rev-item{padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.22);font-size:13px;color:var(--tx-m);}
+.rev-item:last-child{border-bottom:none;}
+.rev-item strong{color:var(--tx);}
+
+/* MODULE NUM COLORS */
+.m1 .mnum{background:var(--lil-l);color:var(--lil-d);}
+.m2 .mnum{background:var(--pnk-l);color:var(--pnk-d);}
+.m3 .mnum{background:var(--blu-l);color:var(--blu-d);}
+.m4 .mnum{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);}
+.m5 .mnum{background:linear-gradient(135deg,var(--pnk-l),var(--blu-l));color:var(--pnk-d);}
+.m6 .mnum{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));color:var(--blu-d);}
+.m7 .mnum{background:var(--lil-l);color:var(--lil-d);}
+.m8 .mnum{background:var(--pnk-l);color:var(--pnk-d);}
+
+/* COMPLETION */
+.done{text-align:center;padding:3rem 2rem 2rem;animation:fu .5s ease;}
+.done .tr2{font-size:4rem;display:block;margin-bottom:.5rem;}
+.done h2{font-family:'Lora',serif;font-size:2.1rem;color:var(--tx);margin:.5rem 0;}
+.done p{font-size:15px;color:var(--tx-m);line-height:1.75;max-width:520px;margin:0 auto;}
+.sring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:#fff;margin:1.5rem auto;box-shadow:0 8px 30px rgba(169,143,212,.4);}
+.sring span{font-size:11px;font-weight:500;opacity:.85;}
+
+/* STEM CHANGE VISUAL */
+.stem-vis{display:flex;align-items:center;justify-content:center;gap:5px;font-size:1.1rem;font-weight:700;padding:.6rem;background:var(--lil-l);border-radius:10px;margin:4px 0;}
+.stem-base{color:var(--tx-s);}
+.stem-change{color:var(--lil-d);background:white;padding:2px 8px;border-radius:6px;border:1.5px solid var(--lil-m);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .cmp,.review-grid,.qo,.conj-full{grid-template-columns:1fr;}
+  .mhd{flex-wrap:wrap;}
+  .mmeta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+
+/* MINI TAGS */
+.tgf{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:2px 9px;font-size:10.5px;font-weight:700;}
+.tgn{display:inline-block;background:var(--pnk-l);color:var(--pnk-d);border-radius:100px;padding:2px 9px;font-size:10.5px;font-weight:700;}
+.tgt{display:inline-block;background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:2px 9px;font-size:10.5px;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="chip">✨ 4-Hour Action Course — Level 3</div>
+  <h1>¡Español en Acción!<br>Verbs · Food · Shopping · Conversations</h1>
+  <p class="hero-sub">Irregular & Reflexive Verbs · Food Vocabulary · Shopping Language · Review Systems · First Real Conversations — all new content!</p>
+  <div class="stats">
+    <span class="spill">📚 8 Modules</span>
+    <span class="spill">⏱ ~4 Hours</span>
+    <span class="spill">🔊 Full Pronunciation</span>
+    <span class="spill">💬 Formal + Native</span>
+    <span class="spill">🗣 8 Rich Dialogues</span>
+    <span class="spill">🍽 Food + 🛍 Shopping</span>
+  </div>
+  <div class="pw"><div class="pf" id="prog"></div></div>
+</div>
+
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · Stem-Change Verbs</button>
+  <button class="nb" onclick="go(2)">2 · Reflexive Verbs</button>
+  <button class="nb" onclick="go(3)">3 · Food Vocabulary</button>
+  <button class="nb" onclick="go(4)">4 · At the Table</button>
+  <button class="nb" onclick="go(5)">5 · Shopping Language</button>
+  <button class="nb" onclick="go(6)">6 · Shopping Conversations</button>
+  <button class="nb" onclick="go(7)">7 · Full Review</button>
+  <button class="nb" onclick="go(8)">8 · Mini Conversations</button>
+</div>
+
+<div class="pg">
+
+<!-- ═══════════════════ MODULE 1 ═══════════════════ -->
+<div class="mod m1 active" id="mod1">
+  <div class="mhd">
+    <div class="mnum">1</div>
+    <div class="minf">
+      <h2>Stem-Changing Verbs — When the Root Changes</h2>
+      <p>Beyond regular -AR/-ER/-IR: verbs whose stem vowel changes in most forms. Master these and you unlock a huge portion of everyday Spanish speech.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Verbs — Advanced</span>
+    </div>
+  </div>
+
+  <div class="sl">What Are Stem-Changing Verbs?</div>
+  <div class="card">
+    <p>In regular verbs, you simply remove the -AR/-ER/-IR and add endings. In <strong>stem-changing verbs</strong>, the <em>vowel inside the stem</em> also changes — but ONLY in stressed forms. The nosotros and vosotros forms keep the original stem (this is called the "boot" or "shoe" pattern because if you draw a shoe around the changing forms, it looks like a boot).</p>
+    <div class="hl b" style="margin-top:.8rem;"><strong>The Three Patterns:</strong> E→IE (querer: quiero) · O→UE (poder: puedo) · E→I (pedir: pido). The stem ONLY changes when that syllable is stressed — nosotros/vosotros are NEVER stressed on the stem, so they don't change!</div>
+  </div>
+
+  <div class="sl">Pattern 1: E → IE (e changes to ie)</div>
+  <div class="card">
+    <h3>QUERER — to want/love <span class="vtype er">-ER</span></h3>
+    <div class="conj-full">
+      <div class="conj-col">
+        <h4 style="color:var(--lil-d);">Singular</h4>
+        <div class="conj-row"><span class="conj-pro">yo</span><span><span class="conj-form">qu<u>ie</u>ro</span><br><span class="conj-pron">KYEH-ro</span></span></div>
+        <div class="conj-row"><span class="conj-pro">tú</span><span><span class="conj-form">qu<u>ie</u>res</span><br><span class="conj-pron">KYEH-res</span></span></div>
+        <div class="conj-row"><span class="conj-pro">él/ella</span><span><span class="conj-form">qu<u>ie</u>re</span><br><span class="conj-pron">KYEH-re</span></span></div>
+      </div>
+      <div class="conj-col">
+        <h4 style="color:var(--pnk-d);">Plural</h4>
+        <div class="conj-row"><span class="conj-pro">nosotros</span><span><span class="conj-form">queremos</span><br><span class="conj-pron">ke-REH-mos</span></span></div>
+        <div class="conj-row"><span class="conj-pro">vosotros</span><span><span class="conj-form">queréis</span><br><span class="conj-pron">ke-RAYS</span></span></div>
+        <div class="conj-row"><span class="conj-pro">ellos/ustedes</span><span><span class="conj-form">qu<u>ie</u>ren</span><br><span class="conj-pron">KYEH-ren</span></span></div>
+      </div>
+      <div class="conj-col">
+        <h4 style="color:var(--blu-d);">Example Sentences</h4>
+        <div style="font-size:13px;color:var(--tx-m);line-height:1.8;">
+          <em>Quiero un café.</em><br>I want a coffee.<br><br>
+          <em>¿Qué quieres tú?</em><br>What do you want?<br><br>
+          <em>Queremos comer.</em><br>We want to eat.
+        </div>
+      </div>
+    </div>
+    <div class="hl" style="margin-top:.5rem;"><strong>Native use:</strong> <em>Te quiero</em> = "I love you" (romantic/family, less intense than <em>te amo</em>). <em>¿Qué quieres hacer?</em> = "What do you want to do?" — one of the most-used phrases in casual conversation!</div>
+  </div>
+
+  <div class="sl">More E→IE Verbs — Apply the Same Pattern</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Infinitive</th><th>Meaning</th><th>Yo form</th><th>Tú form</th><th>Pronunciation (yo)</th><th>Example</th></tr>
+        <tr><td><strong>pensar</strong> <span class="vtype ar">-AR</span></td><td>to think</td><td class="hi">pienso</td><td>piensas</td><td class="pc">PYEN-so</td><td><em>Pienso que sí.</em> (I think so.)</td></tr>
+        <tr><td><strong>empezar</strong> <span class="vtype ar">-AR</span></td><td>to start/begin</td><td class="hi">empiezo</td><td>empiezas</td><td class="pc">em-PYEH-so</td><td><em>Empiezo a las nueve.</em> (I start at nine.)</td></tr>
+        <tr><td><strong>entender</strong> <span class="vtype er">-ER</span></td><td>to understand</td><td class="hi">entiendo</td><td>entiendes</td><td class="pc">en-TYEN-do</td><td><em>No entiendo.</em> (I don't understand.)</td></tr>
+        <tr><td><strong>perder</strong> <span class="vtype er">-ER</span></td><td>to lose</td><td class="hi">pierdo</td><td>pierdes</td><td class="pc">PYER-do</td><td><em>Pierdo las llaves.</em> (I lose the keys.)</td></tr>
+        <tr><td><strong>venir</strong> <span class="vtype ir">-IR</span></td><td>to come</td><td class="hi">vengo</td><td>vienes</td><td class="pc">VEN-go</td><td><em>Vengo ahora.</em> (I'm coming now.)</td></tr>
+        <tr><td><strong>tener</strong> <span class="vtype er">-ER</span></td><td>to have</td><td class="hi">tengo</td><td>tienes</td><td class="pc">TEN-go</td><td><em>Tengo hambre.</em> (I'm hungry.)</td></tr>
+        <tr><td><strong>preferir</strong> <span class="vtype ir">-IR</span></td><td>to prefer</td><td class="hi">prefiero</td><td>prefieres</td><td class="pc">pre-FYEH-ro</td><td><em>Prefiero el té.</em> (I prefer tea.)</td></tr>
+        <tr><td><strong>cerrar</strong> <span class="vtype ar">-AR</span></td><td>to close</td><td class="hi">cierro</td><td>cierras</td><td class="pc">SYEH-rro</td><td><em>Cierro la tienda.</em> (I close the shop.)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Pattern 2: O → UE (o changes to ue)</div>
+  <div class="card">
+    <h3>PODER — to be able to / can <span class="vtype er">-ER</span></h3>
+    <div class="conj-full">
+      <div class="conj-col">
+        <h4 style="color:var(--lil-d);">Singular</h4>
+        <div class="conj-row"><span class="conj-pro">yo</span><span><span class="conj-form">p<u>ue</u>do</span><br><span class="conj-pron">PWE-do</span></span></div>
+        <div class="conj-row"><span class="conj-pro">tú</span><span><span class="conj-form">p<u>ue</u>des</span><br><span class="conj-pron">PWE-des</span></span></div>
+        <div class="conj-row"><span class="conj-pro">él/ella</span><span><span class="conj-form">p<u>ue</u>de</span><br><span class="conj-pron">PWE-de</span></span></div>
+      </div>
+      <div class="conj-col">
+        <h4 style="color:var(--pnk-d);">Plural</h4>
+        <div class="conj-row"><span class="conj-pro">nosotros</span><span><span class="conj-form">podemos</span><br><span class="conj-pron">po-DEH-mos</span></span></div>
+        <div class="conj-row"><span class="conj-pro">vosotros</span><span><span class="conj-form">podéis</span><br><span class="conj-pron">po-DAYS</span></span></div>
+        <div class="conj-row"><span class="conj-pro">ellos/ustedes</span><span><span class="conj-form">p<u>ue</u>den</span><br><span class="conj-pron">PWE-den</span></span></div>
+      </div>
+      <div class="conj-col">
+        <h4 style="color:var(--blu-d);">Key Patterns</h4>
+        <div style="font-size:13px;color:var(--tx-m);line-height:1.9;">
+          <em>¿Puedo ayudar?</em><br>Can I help?<br><br>
+          <em>No puedo ir.</em><br>I can't go.<br><br>
+          <em>¿Puedes esperar?</em><br>Can you wait?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">More O→UE Verbs</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Infinitive</th><th>Meaning</th><th>Yo form</th><th>Ellos form</th><th>Pronunciation</th><th>Example</th></tr>
+        <tr><td><strong>dormir</strong> <span class="vtype ir">-IR</span></td><td>to sleep</td><td class="hi">duermo</td><td>duermen</td><td class="pc">DWER-mo</td><td><em>Duermo ocho horas.</em></td></tr>
+        <tr><td><strong>volver</strong> <span class="vtype er">-ER</span></td><td>to return</td><td class="hi">vuelvo</td><td>vuelven</td><td class="pc">VWEL-vo</td><td><em>Vuelvo mañana.</em></td></tr>
+        <tr><td><strong>encontrar</strong> <span class="vtype ar">-AR</span></td><td>to find</td><td class="hi">encuentro</td><td>encuentran</td><td class="pc">en-KWEN-tro</td><td><em>Encuentro la tienda.</em></td></tr>
+        <tr><td><strong>recordar</strong> <span class="vtype ar">-AR</span></td><td>to remember</td><td class="hi">recuerdo</td><td>recuerdan</td><td class="pc">re-KWER-do</td><td><em>Recuerdo todo.</em></td></tr>
+        <tr><td><strong>costar</strong> <span class="vtype ar">-AR</span></td><td>to cost</td><td class="hi">cuesta</td><td>cuestan</td><td class="pc">KWES-ta</td><td><em>¿Cuánto cuesta?</em></td></tr>
+        <tr><td><strong>contar</strong> <span class="vtype ar">-AR</span></td><td>to count/tell</td><td class="hi">cuento</td><td>cuentan</td><td class="pc">KWEN-to</td><td><em>Cuento el dinero.</em></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Pattern 3: E → I (only in -IR verbs!)</div>
+  <div class="card">
+    <h3>PEDIR — to ask for / to order <span class="vtype ir">-IR</span></h3>
+    <div class="conj-full">
+      <div class="conj-col">
+        <h4 style="color:var(--lil-d);">Singular</h4>
+        <div class="conj-row"><span class="conj-pro">yo</span><span><span class="conj-form">p<u>i</u>do</span><br><span class="conj-pron">PEE-do</span></span></div>
+        <div class="conj-row"><span class="conj-pro">tú</span><span><span class="conj-form">p<u>i</u>des</span><br><span class="conj-pron">PEE-des</span></span></div>
+        <div class="conj-row"><span class="conj-pro">él/ella</span><span><span class="conj-form">p<u>i</u>de</span><br><span class="conj-pron">PEE-de</span></span></div>
+      </div>
+      <div class="conj-col">
+        <h4 style="color:var(--pnk-d);">Plural</h4>
+        <div class="conj-row"><span class="conj-pro">nosotros</span><span><span class="conj-form">pedimos</span><br><span class="conj-pron">pe-DEE-mos</span></span></div>
+        <div class="conj-row"><span class="conj-pro">vosotros</span><span><span class="conj-form">pedís</span><br><span class="conj-pron">pe-DEES</span></span></div>
+        <div class="conj-row"><span class="conj-pro">ellos/ustedes</span><span><span class="conj-form">p<u>i</u>den</span><br><span class="conj-pron">PEE-den</span></span></div>
+      </div>
+      <div class="conj-col">
+        <h4 style="color:var(--blu-d);">PEDIR vs PREGUNTAR</h4>
+        <div style="font-size:13px;color:var(--tx-m);line-height:1.9;">
+          <strong>pedir</strong> = ask for (objects, food, favours)<br><em>Pido un café.</em><br><br>
+          <strong>preguntar</strong> = ask a question<br><em>Pregunto la hora.</em>
+        </div>
+      </div>
+    </div>
+    <div class="hl" style="margin-top:.5rem;"><strong>Common E→I verbs:</strong> <em>servir</em> (to serve: sirvo), <em>seguir</em> (to follow: sigo), <em>repetir</em> (to repeat: repito), <em>conseguir</em> (to get/achieve: consigo), <em>vestirse</em> (to get dressed: me visto).</div>
+  </div>
+
+  <div class="sl">Pronunciation Guide — Stem-Changing Verbs</div>
+  <div class="pbox">
+    <div class="plbl">Stress Shifts in Stem-Changing Verbs</div>
+    <div class="ptxt">
+      The key is WHERE the stress falls. Stressed syllable = change. Unstressed = no change.<br><br>
+      <em>quiero</em> → <span class="ipa">KYEH-ro</span> (stress on QUI-ER = change) vs <em>queremos</em> → <span class="ipa">ke-REH-mos</span> (stress on RE = NO change)<br>
+      <em>puedo</span> → <span class="ipa">PWE-do</span> (stress on PUE = change) vs <em>podemos</em> → <span class="ipa">po-DEH-mos</span> (stress on DE = NO change)<br>
+      <em>pido</em> → <span class="ipa">PEE-do</span> (stress on PI = change) vs <em>pedimos</em> → <span class="ipa">pe-DEE-mos</span> (stress on DI = NO change)<br><br>
+      <strong>The boot shape:</strong> yo, tú, él/ella, ellos/ustedes all change. Nosotros and vosotros DO NOT.
+    </div>
+  </div>
+
+  <div class="cul">Native speakers use <strong>poder</strong> constantly as a softener: <em>¿Puedes traerme...?</em> (Can you bring me...?) is far more polite than just <em>tráeme</em> (bring me). <strong>¿Puedo?</strong> alone (Can I?) is used when you want permission to do something — like sit down or taste something. It's essential social Spanish!</div>
+
+  <div class="sl">Module 1 Quiz</div>
+  <div class="qc" id="q1">
+    <div class="qhdr"><span class="qbdg">Module 1 Quiz</span></div>
+    <div class="qq">Fill in: "Ella ___ (querer) un vaso de agua." — What is the correct stem-changing form?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">quere</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">quiere</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">querere</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">queremos</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(2)">Next: Reflexive Verbs →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 2 ═══════════════════ -->
+<div class="mod m2" id="mod2">
+  <div class="mhd">
+    <div class="mnum">2</div>
+    <div class="minf">
+      <h2>Reflexive Verbs — Actions You Do to Yourself</h2>
+      <p>Daily routines, emotions, and movements — reflexive verbs are everywhere in Spanish and are essential for talking about your day.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Verbs — Reflexive</span>
+    </div>
+  </div>
+
+  <div class="sl">What Are Reflexive Verbs?</div>
+  <div class="card">
+    <p>Reflexive verbs show that the subject does the action <strong>to themselves</strong>. In Spanish, they are identified by the <strong>-se</strong> ending on the infinitive: <em>lavarse</em> (to wash oneself), <em>llamarse</em> (to call oneself / to be named), <em>levantarse</em> (to get oneself up).</p>
+    <div class="hl p" style="margin-top:.8rem;"><strong>The reflexive pronouns must always match the subject:</strong> me (yo) · te (tú) · se (él/ella/usted) · nos (nosotros) · os (vosotros) · se (ellos/ustedes). They go BEFORE the conjugated verb.</div>
+  </div>
+
+  <div class="sl">Reflexive Pronouns — Full Table</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Subject</th><th>Reflexive Pronoun</th><th>Pronunciation</th><th>Example</th><th>Translation</th></tr>
+        <tr><td>yo</td><td class="hi">me</td><td class="pc">me</td><td><em>Me lavo las manos.</em></td><td>I wash my hands.</td></tr>
+        <tr><td>tú</td><td class="hi">te</td><td class="pc">te</td><td><em>Te peinas bien.</em></td><td>You comb your hair well.</td></tr>
+        <tr><td>él/ella/usted</td><td class="hi">se</td><td class="pc">se</td><td><em>Se llama Sofía.</em></td><td>Her name is Sofía.</td></tr>
+        <tr><td>nosotros</td><td class="hi">nos</td><td class="pc">nos</td><td><em>Nos despertamos tarde.</em></td><td>We wake up late.</td></tr>
+        <tr><td>vosotros</td><td class="hi">os</td><td class="pc">os</td><td><em>Os levantáis temprano.</em></td><td>You all get up early.</td></tr>
+        <tr><td>ellos/ustedes</td><td class="hi">se</td><td class="pc">se</td><td><em>Se visten rápido.</em></td><td>They get dressed quickly.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Daily Routine — La Rutina Diaria</div>
+  <div class="pb">
+    <div class="pt">⏰ Morning to Night — Reflexive Verbs of Daily Life</div>
+    <div class="pg2">
+      <div class="pi"><span class="pe">⏰</span><span class="ps">despertarse</span><span class="pn">to wake up</span><span class="pp">des-per-TAR-se</span></div>
+      <div class="pi"><span class="pe">🛏️</span><span class="ps">levantarse</span><span class="pn">to get up</span><span class="pp">le-van-TAR-se</span></div>
+      <div class="pi"><span class="pe">🚿</span><span class="ps">ducharse</span><span class="pn">to shower</span><span class="pp">du-CHAR-se</span></div>
+      <div class="pi"><span class="pe">🦷</span><span class="ps">lavarse</span><span class="pn">to wash (self)</span><span class="pp">la-VAR-se</span></div>
+      <div class="pi"><span class="pe">💄</span><span class="ps">maquillarse</span><span class="pn">to put on makeup</span><span class="pp">ma-ki-YAR-se</span></div>
+      <div class="pi"><span class="pe">👗</span><span class="ps">vestirse</span><span class="pn">to get dressed</span><span class="pp">ves-TEER-se</span></div>
+      <div class="pi"><span class="pe">🪞</span><span class="ps">mirarse</span><span class="pn">to look at oneself</span><span class="pp">mi-RAR-se</span></div>
+      <div class="pi"><span class="pe">☕</span><span class="ps">desayunarse</span><span class="pn">to eat breakfast</span><span class="pp">de-sa-yu-NAR-se</span></div>
+      <div class="pi"><span class="pe">🏃</span><span class="ps">irse</span><span class="pn">to leave/go away</span><span class="pp">EER-se</span></div>
+      <div class="pi"><span class="pe">😴</span><span class="ps">acostarse</span><span class="pn">to go to bed</span><span class="pp">a-kos-TAR-se</span></div>
+      <div class="pi"><span class="pe">😊</span><span class="ps">sentirse</span><span class="pn">to feel (emotion)</span><span class="pp">sen-TEER-se</span></div>
+      <div class="pi"><span class="pe">😠</span><span class="ps">enojarse</span><span class="pn">to get angry</span><span class="pp">e-no-HAR-se</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Full Conjugation — LEVANTARSE (to get up)</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Subject</th><th>Reflexive Pronoun</th><th>Verb Form</th><th>Full Form</th><th>Pronunciation</th><th>Meaning</th></tr>
+        <tr><td>yo</td><td>me</td><td>levanto</td><td class="hi">me levanto</td><td class="pc">me le-VAN-to</td><td>I get up</td></tr>
+        <tr><td>tú</td><td>te</td><td>levantas</td><td class="hi">te levantas</td><td class="pc">te le-VAN-tas</td><td>you get up</td></tr>
+        <tr><td>él/ella</td><td>se</td><td>levanta</td><td class="hi">se levanta</td><td class="pc">se le-VAN-ta</td><td>he/she gets up</td></tr>
+        <tr><td>nosotros</td><td>nos</td><td>levantamos</td><td class="hi">nos levantamos</td><td class="pc">nos le-van-TA-mos</td><td>we get up</td></tr>
+        <tr><td>ellos</td><td>se</td><td>levantan</td><td class="hi">se levantan</td><td class="pc">se le-VAN-tan</td><td>they get up</td></tr>
+      </table>
+    </div>
+    <div class="hl" style="margin-top:.6rem;"><strong>Word order rule:</strong> The reflexive pronoun always goes BEFORE the conjugated verb: <em>Me levanto</em> ✓. With infinitives, it can attach to the end: <em>Quiero levantarme temprano</em> OR <em>Me quiero levantar temprano</em> — both are correct!</div>
+  </div>
+
+  <div class="sl">Emotion Reflexive Verbs — Feelings in Action</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Verb</th><th>Meaning</th><th>Yo form</th><th>Pronunciation</th><th>Example Sentence</th></tr>
+        <tr><td><strong>alegrarse</strong></td><td>to become happy / to be glad</td><td class="hi">me alegro</td><td class="pc">me a-LEH-gro</td><td><em>Me alegro mucho por ti.</em> (I'm so happy for you.)</td></tr>
+        <tr><td><strong>preocuparse</strong></td><td>to worry</td><td class="hi">me preocupo</td><td class="pc">me pre-o-KOO-po</td><td><em>No te preocupes.</em> (Don't worry.)</td></tr>
+        <tr><td><strong>sorprenderse</strong></td><td>to be surprised</td><td class="hi">me sorprendo</td><td class="pc">me sor-PREN-do</td><td><em>Me sorprendo cada día.</em></td></tr>
+        <tr><td><strong>aburrirse</strong></td><td>to get bored</td><td class="hi">me aburro</td><td class="pc">me a-BOO-rro</td><td><em>No me aburro nunca aquí.</em></td></tr>
+        <tr><td><strong>enamorarse</strong></td><td>to fall in love</td><td class="hi">me enamoro</td><td class="pc">me e-na-MO-ro</td><td><em>Me enamoro del español.</em></td></tr>
+        <tr><td><strong>cansarse</strong></td><td>to get tired</td><td class="hi">me canso</td><td class="pc">me KAN-so</td><td><em>Me canso después del trabajo.</em></td></tr>
+        <tr><td><strong>olvidarse</strong></td><td>to forget</td><td class="hi">me olvido</td><td class="pc">me ol-VEE-do</td><td><em>Se me olvida todo.</em> (I forget everything.)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Formal vs Native — Reflexive Verbs</div>
+  <div class="cmp">
+    <div class="cl">
+      <h4>📖 Formal Register</h4>
+      <p><em>Me levanto a las siete de la mañana, me ducho y me preparo para ir a la oficina.</em><br>
+      (I get up at seven, shower, and get ready to go to the office.)<br><br>
+      Full subject pronouns when needed for clarity. Complete, polished sentences. Used in writing, presentations, professional contexts.</p>
+    </div>
+    <div class="cr">
+      <h4>💬 Native Register</h4>
+      <p><em>¡Me levanté tardísimo! Me duché rápido y me fui corriendo.</em><br>
+      (I woke up super late! I showered quickly and ran out.)<br><br>
+      Stacking reflexives naturally, adding intensifiers (<em>tardísimo</em> = super late), shortening. Natives link reflexive sequences without restating the subject.</p>
+    </div>
+  </div>
+
+  <div class="sl">Daily Routine Conversation</div>
+  <div class="scn">
+    <div class="st2">☕ Scene: Chatting with a friend about morning routines</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Oye, ¿a qué hora te despiertas normalmente? <div class="tr">(Hey, what time do you normally wake up?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vale</div>Me despierto a las seis, pero me levanto a las seis y media. ¿Y tú? <div class="tr">(I wake up at six, but I get up at six-thirty. And you?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Yo me despierto a las siete, me ducho, me visto y desayuno antes de irme. Me arreglo bastante rápido, unos treinta minutos. <div class="tr">(I wake up at seven, shower, get dressed and eat breakfast before leaving. I get ready pretty quickly, about thirty minutes.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vale</div>¡Eso es rápido! Yo me maquillo y me peino, así que me tardo casi una hora. <div class="tr">(That's fast! I do my makeup and style my hair, so it takes me almost an hour.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¿Te cansas en la mañana? Yo a veces me siento muy cansada y me cuesta levantarme. <div class="tr">(Do you get tired in the morning? Sometimes I feel very tired and it's hard for me to get up.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vale</div>¡Igual yo! Me preocupa no dormir bien. Me acuesto muy tarde últimamente. <div class="tr">(Same! I worry about not sleeping well. I've been going to bed very late lately.)</div></div>
+  </div>
+
+  <div class="sl">Module 2 Quiz</div>
+  <div class="qc" id="q2">
+    <div class="qhdr"><span class="qbdg">Module 2 Quiz</span></div>
+    <div class="qq">How do you say "She gets dressed quickly every morning"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">Ella viste rápido cada mañana.</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">Ella se viste rápido cada mañana.</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Se ella viste rápido cada mañana.</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Ella vestirse rápido cada mañana.</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(3)">Next: Food Vocabulary →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 3 ═══════════════════ -->
+<div class="mod m3" id="mod3">
+  <div class="mhd">
+    <div class="mnum">3</div>
+    <div class="minf">
+      <h2>La Comida — Food Vocabulary, Deep & Wide</h2>
+      <p>Every food category: meats, vegetables, fruits, grains, drinks, desserts, dairy — with pronunciation and cultural notes.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Vocabulary</span>
+    </div>
+  </div>
+
+  <div class="sl">Meats & Proteins — Las Carnes y Proteínas</div>
+  <div class="food-cat">
+    <div class="food-cat-title" style="color:var(--pnk-d);">🥩 Carnes, Pescados y Proteínas</div>
+    <div class="food-grid">
+      <div class="food-item"><span class="fi-emoji">🥩</span><span class="fi-esp">la carne</span><span class="fi-eng">meat (general)</span><span class="fi-pron">KAR-ne</span></div>
+      <div class="food-item"><span class="fi-emoji">🐄</span><span class="fi-esp">la res / vaca</span><span class="fi-eng">beef</span><span class="fi-pron">res / VAH-ka</span></div>
+      <div class="food-item"><span class="fi-emoji">🐷</span><span class="fi-esp">el cerdo / puerco</span><span class="fi-eng">pork</span><span class="fi-pron">SER-do</span></div>
+      <div class="food-item"><span class="fi-emoji">🐔</span><span class="fi-esp">el pollo</span><span class="fi-eng">chicken</span><span class="fi-pron">PO-yo</span></div>
+      <div class="food-item"><span class="fi-emoji">🐟</span><span class="fi-esp">el pescado</span><span class="fi-eng">fish (food)</span><span class="fi-pron">pes-KA-do</span></div>
+      <div class="food-item"><span class="fi-emoji">🦐</span><span class="fi-esp">los camarones</span><span class="fi-eng">shrimp/prawns</span><span class="fi-pron">ka-ma-RO-nes</span></div>
+      <div class="food-item"><span class="fi-emoji">🥚</span><span class="fi-esp">el huevo</span><span class="fi-eng">egg</span><span class="fi-pron">WEH-vo</span></div>
+      <div class="food-item"><span class="fi-emoji">🫘</span><span class="fi-esp">los frijoles</span><span class="fi-eng">beans</span><span class="fi-pron">free-HO-les</span></div>
+      <div class="food-item"><span class="fi-emoji">🥜</span><span class="fi-esp">las lentejas</span><span class="fi-eng">lentils</span><span class="fi-pron">len-TE-has</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Vegetables — Las Verduras y Vegetales</div>
+  <div class="food-cat">
+    <div class="food-cat-title" style="color:#2e7d32;">🥦 Verduras y Vegetales</div>
+    <div class="food-grid">
+      <div class="food-item"><span class="fi-emoji">🥕</span><span class="fi-esp">la zanahoria</span><span class="fi-eng">carrot</span><span class="fi-pron">sa-na-O-rya</span></div>
+      <div class="food-item"><span class="fi-emoji">🍅</span><span class="fi-esp">el tomate</span><span class="fi-eng">tomato</span><span class="fi-pron">to-MA-te</span></div>
+      <div class="food-item"><span class="fi-emoji">🧅</span><span class="fi-esp">la cebolla</span><span class="fi-eng">onion</span><span class="fi-pron">se-BO-ya</span></div>
+      <div class="food-item"><span class="fi-emoji">🫑</span><span class="fi-esp">el pimiento</span><span class="fi-eng">bell pepper</span><span class="fi-pron">pee-MYEN-to</span></div>
+      <div class="food-item"><span class="fi-emoji">🥔</span><span class="fi-esp">la papa / patata</span><span class="fi-eng">potato</span><span class="fi-pron">PA-pa</span></div>
+      <div class="food-item"><span class="fi-emoji">🌽</span><span class="fi-esp">el maíz / elote</span><span class="fi-eng">corn</span><span class="fi-pron">ma-EES</span></div>
+      <div class="food-item"><span class="fi-emoji">🥦</span><span class="fi-esp">el brócoli</span><span class="fi-eng">broccoli</span><span class="fi-pron">BRO-ko-lee</span></div>
+      <div class="food-item"><span class="fi-emoji">🥬</span><span class="fi-esp">la lechuga</span><span class="fi-eng">lettuce</span><span class="fi-pron">le-CHOO-ga</span></div>
+      <div class="food-item"><span class="fi-emoji">🍆</span><span class="fi-esp">la berenjena</span><span class="fi-eng">eggplant</span><span class="fi-pron">be-ren-HE-na</span></div>
+      <div class="food-item"><span class="fi-emoji">🧄</span><span class="fi-esp">el ajo</span><span class="fi-eng">garlic</span><span class="fi-pron">A-ho</span></div>
+      <div class="food-item"><span class="fi-emoji">🫛</span><span class="fi-esp">las arvejas</span><span class="fi-eng">peas</span><span class="fi-pron">ar-VE-has</span></div>
+      <div class="food-item"><span class="fi-emoji">🌶️</span><span class="fi-esp">el chile / ají</span><span class="fi-eng">chili</span><span class="fi-pron">CHEE-le</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Fruits — Las Frutas</div>
+  <div class="food-cat">
+    <div class="food-cat-title" style="color:#e65100;">🍓 Frutas</div>
+    <div class="food-grid">
+      <div class="food-item"><span class="fi-emoji">🍎</span><span class="fi-esp">la manzana</span><span class="fi-eng">apple</span><span class="fi-pron">man-SA-na</span></div>
+      <div class="food-item"><span class="fi-emoji">🍌</span><span class="fi-esp">el plátano / banano</span><span class="fi-eng">banana</span><span class="fi-pron">PLA-ta-no</span></div>
+      <div class="food-item"><span class="fi-emoji">🍊</span><span class="fi-esp">la naranja</span><span class="fi-eng">orange</span><span class="fi-pron">na-RAN-ha</span></div>
+      <div class="food-item"><span class="fi-emoji">🍋</span><span class="fi-esp">el limón</span><span class="fi-eng">lemon/lime</span><span class="fi-pron">lee-MON</span></div>
+      <div class="food-item"><span class="fi-emoji">🍇</span><span class="fi-esp">las uvas</span><span class="fi-eng">grapes</span><span class="fi-pron">OO-vas</span></div>
+      <div class="food-item"><span class="fi-emoji">🍓</span><span class="fi-esp">las fresas</span><span class="fi-eng">strawberries</span><span class="fi-pron">FRE-sas</span></div>
+      <div class="food-item"><span class="fi-emoji">🥭</span><span class="fi-esp">el mango</span><span class="fi-eng">mango</span><span class="fi-pron">MAN-go</span></div>
+      <div class="food-item"><span class="fi-emoji">🍍</span><span class="fi-esp">la piña</span><span class="fi-eng">pineapple</span><span class="fi-pron">PEE-nya</span></div>
+      <div class="food-item"><span class="fi-emoji">🥑</span><span class="fi-esp">el aguacate / palta</span><span class="fi-eng">avocado</span><span class="fi-pron">a-gwa-KA-te</span></div>
+      <div class="food-item"><span class="fi-emoji">🍉</span><span class="fi-esp">la sandía</span><span class="fi-eng">watermelon</span><span class="fi-pron">san-DEE-a</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Grains, Dairy & Staples</div>
+  <div class="food-cat">
+    <div class="food-cat-title" style="color:#795548;">🍞 Granos, Lácteos y Básicos</div>
+    <div class="food-grid">
+      <div class="food-item"><span class="fi-emoji">🍚</span><span class="fi-esp">el arroz</span><span class="fi-eng">rice</span><span class="fi-pron">a-RROS</span></div>
+      <div class="food-item"><span class="fi-emoji">🍞</span><span class="fi-esp">el pan</span><span class="fi-eng">bread</span><span class="fi-pron">pan</span></div>
+      <div class="food-item"><span class="fi-emoji">🍝</span><span class="fi-esp">la pasta</span><span class="fi-eng">pasta</span><span class="fi-pron">PAS-ta</span></div>
+      <div class="food-item"><span class="fi-emoji">🌾</span><span class="fi-esp">la harina</span><span class="fi-eng">flour</span><span class="fi-pron">a-REE-na</span></div>
+      <div class="food-item"><span class="fi-emoji">🧀</span><span class="fi-esp">el queso</span><span class="fi-eng">cheese</span><span class="fi-pron">KE-so</span></div>
+      <div class="food-item"><span class="fi-emoji">🥛</span><span class="fi-esp">la leche</span><span class="fi-eng">milk</span><span class="fi-pron">LE-che</span></div>
+      <div class="food-item"><span class="fi-emoji">🍦</span><span class="fi-esp">la crema / nata</span><span class="fi-eng">cream</span><span class="fi-pron">KRE-ma</span></div>
+      <div class="food-item"><span class="fi-emoji">🧈</span><span class="fi-esp">la mantequilla</span><span class="fi-eng">butter</span><span class="fi-pron">man-te-KEE-ya</span></div>
+      <div class="food-item"><span class="fi-emoji">🫙</span><span class="fi-esp">el yogur</span><span class="fi-eng">yogurt</span><span class="fi-pron">YO-goor</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Drinks — Las Bebidas</div>
+  <div class="food-cat">
+    <div class="food-cat-title" style="color:var(--blu-d);">🥤 Bebidas</div>
+    <div class="food-grid">
+      <div class="food-item"><span class="fi-emoji">💧</span><span class="fi-esp">el agua</span><span class="fi-eng">water (fem!)</span><span class="fi-pron">A-gwa</span></div>
+      <div class="food-item"><span class="fi-emoji">☕</span><span class="fi-esp">el café</span><span class="fi-eng">coffee</span><span class="fi-pron">ka-FEH</span></div>
+      <div class="food-item"><span class="fi-emoji">🫖</span><span class="fi-esp">el té</span><span class="fi-eng">tea</span><span class="fi-pron">teh</span></div>
+      <div class="food-item"><span class="fi-emoji">🧃</span><span class="fi-esp">el jugo / zumo</span><span class="fi-eng">juice</span><span class="fi-pron">HOO-go</span></div>
+      <div class="food-item"><span class="fi-emoji">🥤</span><span class="fi-esp">el refresco / soda</span><span class="fi-eng">soda/fizzy drink</span><span class="fi-pron">re-FRES-ko</span></div>
+      <div class="food-item"><span class="fi-emoji">🍵</span><span class="fi-esp">la leche tibia</span><span class="fi-eng">warm milk</span><span class="fi-pron">LE-che TIH-bya</span></div>
+      <div class="food-item"><span class="fi-emoji">🍹</span><span class="fi-esp">el batido / smoothie</span><span class="fi-eng">smoothie/milkshake</span><span class="fi-pron">ba-TEE-do</span></div>
+      <div class="food-item"><span class="fi-emoji">🫗</span><span class="fi-esp">el caldo / caldo de pollo</span><span class="fi-eng">broth</span><span class="fi-pron">KAL-do</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Cooking Methods & Describing Food</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Example</th></tr>
+        <tr><td><strong>frito/frita</strong></td><td>fried</td><td class="pc">FREE-to</td><td>los huevos fritos (fried eggs)</td></tr>
+        <tr><td><strong>hervido/a</strong></td><td>boiled</td><td class="pc">er-VEE-do</td><td>el arroz hervido (boiled rice)</td></tr>
+        <tr><td><strong>asado/a</strong></td><td>grilled/roasted</td><td class="pc">a-SA-do</td><td>el pollo asado (roast chicken)</td></tr>
+        <tr><td><strong>al vapor</strong></td><td>steamed</td><td class="pc">al va-POR</td><td>las verduras al vapor</td></tr>
+        <tr><td><strong>crudo/a</strong></td><td>raw</td><td class="pc">KRU-do</td><td>la ensalada cruda (raw salad)</td></tr>
+        <tr><td><strong>dulce</strong></td><td>sweet</td><td class="pc">DOOL-se</td><td>el postre está muy dulce</td></tr>
+        <tr><td><strong>salado/a</strong></td><td>salty</td><td class="pc">sa-LA-do</td><td>la sopa está muy salada</td></tr>
+        <tr><td><strong>picante</strong></td><td>spicy/hot</td><td class="pc">pee-KAN-te</td><td>el chile es muy picante</td></tr>
+        <tr><td><strong>amargo/a</strong></td><td>bitter</td><td class="pc">a-MAR-go</td><td>el café está amargo</td></tr>
+        <tr><td><strong>agrio/a</strong></td><td>sour</td><td class="pc">A-gryo</td><td>el limón es agrio</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Food Pronunciation — The Trickiest Words</div>
+    <div class="ptxt">
+      <em>huevo</em> → <span class="ipa">WEH-vo</span> — H is silent, UE is a diphthong "weh", V sounds like B<br>
+      <em>pollo</em> → <span class="ipa">PO-yo</span> — LL = Y sound: "PO-yo" not "POL-oh"<br>
+      <em>frijoles</em> → <span class="ipa">free-HO-les</span> — J = deep H sound: "free-HOH-les"<br>
+      <em>zanahoria</em> → <span class="ipa">sa-na-O-rya</span> — Z = S in LatAm, 5 syllables! "sa-na-HO-rya"<br>
+      <em>aguacate</em> → <span class="ipa">a-gwa-KA-te</span> — GUA = "gwa" as one sound, stress on KA<br>
+      <em>mantequilla</em> → <span class="ipa">man-te-KEE-ya</span> — LL = Y: "man-te-KEE-ya"
+    </div>
+  </div>
+
+  <div class="cul">Regional food vocab is wildly different! <strong>Popcorn</strong> = palomitas (Mexico) / crispetas (Colombia) / pochoclo (Argentina). <strong>Avocado</strong> = aguacate (Mexico/Spain) / palta (South America). <strong>Banana</strong> = plátano (Mexico/Spain) / banano (Colombia). <strong>Beans</strong> = frijoles (Mexico/Central America) / caraotas (Venezuela) / porotos (South America). When in doubt, ask "¿Cómo le llaman aquí a...?"</div>
+
+  <div class="sl">Module 3 Quiz</div>
+  <div class="qc" id="q3">
+    <div class="qhdr"><span class="qbdg">Module 3 Quiz</span></div>
+    <div class="qq">How do you say "grilled chicken with rice and vegetables" in Spanish?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">Pollo frito con arroz y vegetales.</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">Pollo asado con arroz y verduras.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">El pollo hervido con el arroz frito.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">La pollo asada con arroces.</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(4)">Next: At the Table →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 4 ═══════════════════ -->
+<div class="mod m4" id="mod4">
+  <div class="mhd">
+    <div class="mnum">4</div>
+    <div class="minf">
+      <h2>En la Mesa — At the Table, Ordering & Eating</h2>
+      <p>Table settings, ordering food formally and natively, describing preferences, dietary needs, and rich restaurant dialogues.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Food in Context</span>
+    </div>
+  </div>
+
+  <div class="sl">Table Vocabulary — La Mesa</div>
+  <div class="pb">
+    <div class="pt">🍽 Everything on the Table</div>
+    <div class="pg2">
+      <div class="pi"><span class="pe">🍽️</span><span class="ps">el plato</span><span class="pn">plate/dish</span><span class="pp">PLA-to</span></div>
+      <div class="pi"><span class="pe">🥣</span><span class="ps">el tazón / bowl</span><span class="pn">bowl</span><span class="pp">ta-SON</span></div>
+      <div class="pi"><span class="pe">🥄</span><span class="ps">la cuchara</span><span class="pn">spoon</span><span class="pp">ku-CHA-ra</span></div>
+      <div class="pi"><span class="pe">🍴</span><span class="ps">el tenedor</span><span class="pn">fork</span><span class="pp">te-ne-DOR</span></div>
+      <div class="pi"><span class="pe">🔪</span><span class="ps">el cuchillo</span><span class="pn">knife</span><span class="pp">ku-CHEE-yo</span></div>
+      <div class="pi"><span class="pe">🥛</span><span class="ps">el vaso</span><span class="pn">glass</span><span class="pp">VA-so</span></div>
+      <div class="pi"><span class="pe">☕</span><span class="ps">la taza</span><span class="pn">cup/mug</span><span class="pp">TA-sa</span></div>
+      <div class="pi"><span class="pe">🧂</span><span class="ps">la sal</span><span class="pn">salt</span><span class="pp">sal</span></div>
+      <div class="pi"><span class="pe">🌶️</span><span class="ps">la pimienta</span><span class="pn">pepper</span><span class="pp">pee-MYEN-ta</span></div>
+      <div class="pi"><span class="pe">🧻</span><span class="ps">la servilleta</span><span class="pn">napkin</span><span class="pp">ser-vee-YE-ta</span></div>
+      <div class="pi"><span class="pe">🫙</span><span class="ps">la salsa</span><span class="pn">sauce</span><span class="pp">SAL-sa</span></div>
+      <div class="pi"><span class="pe">📋</span><span class="ps">el menú / la carta</span><span class="pn">menu</span><span class="pp">me-NOO</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Ordering Food — Formal vs Native Phrases</div>
+  <div class="phrase-box">
+    <h4>📖 Formal Ordering Phrases</h4>
+    <div class="ph-row"><span class="ph-es">Quisiera ordenar, por favor.</span><span class="ph-en">I would like to order, please.</span><span class="ph-pr">kee-SYEH-ra or-de-NAR</span></div>
+    <div class="ph-row"><span class="ph-es">¿Me podría traer la carta, por favor?</span><span class="ph-en">Could you bring me the menu, please?</span><span class="ph-pr">me po-DREE-a tra-ER</span></div>
+    <div class="ph-row"><span class="ph-es">Para mí, el plato del día, por favor.</span><span class="ph-en">For me, the daily special, please.</span><span class="ph-pr">PA-ra mee el PLA-to del DEE-a</span></div>
+    <div class="ph-row"><span class="ph-es">¿Qué recomienda usted?</span><span class="ph-en">What do you recommend? (formal)</span><span class="ph-pr">ke re-ko-MYEN-da</span></div>
+    <div class="ph-row"><span class="ph-es">La cuenta, por favor, cuando pueda.</span><span class="ph-en">The check, please, when you can.</span><span class="ph-pr">la KWEN-ta</span></div>
+    <div class="ph-row"><span class="ph-es">¿Está incluido el servicio?</span><span class="ph-en">Is service/tip included?</span><span class="ph-pr">es-TA een-kloo-EE-do</span></div>
+  </div>
+
+  <div class="phrase-box" style="background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));">
+    <h4>💬 Native Ordering Phrases</h4>
+    <div class="ph-row"><span class="ph-es">Me pone / Me da un café, por fa.</span><span class="ph-en">Give me a coffee, please. (direct native order)</span><span class="ph-pr">me PO-ne / por FA (short for por favor)</span></div>
+    <div class="ph-row"><span class="ph-es">¿Qué hay de especial hoy?</span><span class="ph-en">What's the special today?</span><span class="ph-pr">ke AY de es-pe-SYAL</span></div>
+    <div class="ph-row"><span class="ph-es">¿Qué está bueno hoy?</span><span class="ph-en">What's good today?</span><span class="ph-pr">ke es-TA BWE-no OY</span></div>
+    <div class="ph-row"><span class="ph-es">Tráigame la misma.</span><span class="ph-en">Bring me the same (as before).</span><span class="ph-pr">TRA-ee-ga-me</span></div>
+    <div class="ph-row"><span class="ph-es">La cuenta, ¿sí? / ¿Me cobra?</span><span class="ph-en">Can I get the check? / Can you charge me?</span><span class="ph-pr">me KO-bra</span></div>
+    <div class="ph-row"><span class="ph-es">¿Le echo queso? / ¿Con todo?</span><span class="ph-en">Should I add cheese? / With everything? (street food)</span><span class="ph-pr">le E-cho</span></div>
+  </div>
+
+  <div class="sl">Expressing Food Preferences & Dietary Needs</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th></tr>
+        <tr><td><strong>Soy vegetariana / vegana.</strong></td><td>I am vegetarian / vegan.</td><td class="pc">ve-he-ta-RYA-na / VE-ga-na</td></tr>
+        <tr><td><strong>Soy alérgica a los mariscos.</strong></td><td>I am allergic to seafood.</td><td class="pc">a-LER-hee-ka</td></tr>
+        <tr><td><strong>No como gluten.</strong></td><td>I don't eat gluten.</td><td class="pc">GLOO-ten</td></tr>
+        <tr><td><strong>Prefiero la comida sin sal.</strong></td><td>I prefer food without salt.</td><td class="pc">sin sal</td></tr>
+        <tr><td><strong>¿Tiene opciones sin carne?</strong></td><td>Do you have meatless options?</td><td class="pc">OP-syo-nes sin KAR-ne</td></tr>
+        <tr><td><strong>No me gusta el picante.</strong></td><td>I don't like spicy food.</td><td class="pc">pee-KAN-te</td></tr>
+        <tr><td><strong>Me encanta la comida picante.</strong></td><td>I love spicy food.</td><td class="pc">me en-KAN-ta</td></tr>
+        <tr><td><strong>¿Lleva gluten este plato?</strong></td><td>Does this dish contain gluten?</td><td class="pc">YE-va GLOO-ten</td></tr>
+        <tr><td><strong>¿Puede hacerlo sin cebolla?</strong></td><td>Can you make it without onion?</td><td class="pc">sin se-BO-ya</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Meal Conversations — 3 Different Contexts</div>
+
+  <div class="scn">
+    <div class="st2">🍳 Context 1: Breakfast at Home (Native Casual)</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Mamá</div>¡Amina, baja! El desayuno está listo. Hice huevos revueltos y tostadas. <div class="tr">(Amina, come down! Breakfast is ready. I made scrambled eggs and toast.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Amina</div>¡Ya voy! ¡Qué rico huele, mamá! ¿Tienes jugo de naranja? <div class="tr">(Coming! It smells so good, mom! Do you have orange juice?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Mamá</div>Sí, en la nevera. Sírvete. Y come fruta también — hay mangos maduros. <div class="tr">(Yes, in the fridge. Help yourself. And eat fruit too — there are ripe mangoes.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Amina</div>Perfecto. Mamá, ¿quieres que te prepare un café? Voy a hacer uno. <div class="tr">(Perfect. Mom, do you want me to make you a coffee? I'm going to make one.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Mamá</div>¡Ay sí, hijita! Con leche y sin azúcar, por favor. <div class="tr">(Oh yes, dear! With milk and no sugar, please.)</div></div>
+  </div>
+
+  <div class="scn">
+    <div class="st2">🍽 Context 2: At a Restaurant (Mixed Formal/Casual)</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mesero</div>Buenas noches. ¿Están listas para ordenar? <div class="tr">(Good evening. Are you ready to order?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Casi. ¿Me puede explicar qué lleva el ceviche? Soy alérgica a los camarones. <div class="tr">(Almost. Can you explain what's in the ceviche? I'm allergic to shrimp.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mesero</div>Claro. El ceviche lleva pescado blanco, limón, cebolla y cilantro. Sin camarones. <div class="tr">(Of course. The ceviche has white fish, lemon, onion and cilantro. No shrimp.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Perfecto. Entonces quisiera el ceviche de entrada y el pollo asado de plato principal. <div class="tr">(Perfect. Then I would like the ceviche as a starter and the grilled chicken as main course.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mesero</div>Excelente elección. ¿Le traigo agua con o sin gas? <div class="tr">(Excellent choice. Shall I bring you still or sparkling water?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sin gas, por favor. Y si tiene rodajas de limón, mucho mejor. <div class="tr">(Still, please. And if you have lemon slices, even better.)</div></div>
+  </div>
+
+  <div class="sl">Module 4 Quiz</div>
+  <div class="qc" id="q4">
+    <div class="qhdr"><span class="qbdg">Module 4 Quiz</span></div>
+    <div class="qq">You are allergic to gluten. How do you ask the waiter if this dish contains gluten?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">¿Tiene gluten en la comida?</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">¿Lleva gluten este plato?</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">¿Este plato es sin carne?</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">¿Puede quitarme la sal?</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(5)">Next: Shopping Language →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 5 ═══════════════════ -->
+<div class="mod m5" id="mod5">
+  <div class="mhd">
+    <div class="mnum">5</div>
+    <div class="minf">
+      <h2>De Compras — Shopping Language & Vocabulary</h2>
+      <p>Everything for shopping: types of shops, quantities, prices, sizes, clothes, markets — all the language you need to shop confidently in Spanish.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Shopping</span>
+    </div>
+  </div>
+
+  <div class="sl">Types of Shops — Los Tipos de Tiendas</div>
+  <div class="pb">
+    <div class="pt">🏪 Where to Shop</div>
+    <div class="pg2">
+      <div class="pi"><span class="pe">🛒</span><span class="ps">el supermercado</span><span class="pn">supermarket</span><span class="pp">soo-per-mer-KA-do</span></div>
+      <div class="pi"><span class="pe">🏪</span><span class="ps">la tienda</span><span class="pn">store / shop</span><span class="pp">TYEN-da</span></div>
+      <div class="pi"><span class="pe">🥩</span><span class="ps">la carnicería</span><span class="pn">butcher shop</span><span class="pp">kar-nee-se-REE-a</span></div>
+      <div class="pi"><span class="pe">🥐</span><span class="ps">la panadería</span><span class="pn">bakery</span><span class="pp">pa-na-de-REE-a</span></div>
+      <div class="pi"><span class="pe">🥗</span><span class="ps">la verdulería</span><span class="pn">vegetable shop</span><span class="pp">ver-doo-le-REE-a</span></div>
+      <div class="pi"><span class="pe">👗</span><span class="ps">la tienda de ropa</span><span class="pn">clothing store</span><span class="pp">ROH-pa</span></div>
+      <div class="pi"><span class="pe">💊</span><span class="ps">la farmacia</span><span class="pn">pharmacy</span><span class="pp">far-MA-sya</span></div>
+      <div class="pi"><span class="pe">📚</span><span class="ps">la librería</span><span class="pn">bookstore</span><span class="pp">lee-bre-REE-a</span></div>
+      <div class="pi"><span class="pe">🏬</span><span class="ps">el centro comercial</span><span class="pn">mall/shopping center</span><span class="pp">ko-mer-SYAL</span></div>
+      <div class="pi"><span class="pe">🏠</span><span class="ps">la ferretería</span><span class="pn">hardware store</span><span class="pp">fe-rre-te-REE-a</span></div>
+      <div class="pi"><span class="pe">🧴</span><span class="ps">la droguería</span><span class="pn">drugstore (Colombia)</span><span class="pp">dro-ge-REE-a</span></div>
+      <div class="pi"><span class="pe">🐟</span><span class="ps">la pescadería</span><span class="pn">fishmonger</span><span class="pp">pes-ka-de-REE-a</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Quantities & Measurements — Cantidades</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Example</th></tr>
+        <tr><td><strong>un kilo de</strong></td><td>a kilogram of</td><td class="pc">oon KEE-lo de</td><td>un kilo de arroz (a kilo of rice)</td></tr>
+        <tr><td><strong>medio kilo de</strong></td><td>half a kilogram of</td><td class="pc">ME-dyo KEE-lo</td><td>medio kilo de tomates</td></tr>
+        <tr><td><strong>un litro de</strong></td><td>a litre of</td><td class="pc">oon LEE-tro</td><td>un litro de leche</td></tr>
+        <tr><td><strong>una docena de</strong></td><td>a dozen of</td><td class="pc">oo-na do-SE-na</td><td>una docena de huevos</td></tr>
+        <tr><td><strong>una bolsa de</strong></td><td>a bag of</td><td class="pc">oo-na BOL-sa</td><td>una bolsa de papas</td></tr>
+        <tr><td><strong>una lata de</strong></td><td>a tin/can of</td><td class="pc">oo-na LA-ta</td><td>una lata de atún</td></tr>
+        <tr><td><strong>un paquete de</strong></td><td>a packet of</td><td class="pc">oon pa-KE-te</td><td>un paquete de galletas</td></tr>
+        <tr><td><strong>un trozo de</strong></td><td>a piece/slice of</td><td class="pc">oon TRO-so</td><td>un trozo de queso</td></tr>
+        <tr><td><strong>una botella de</strong></td><td>a bottle of</td><td class="pc">oo-na bo-TE-ya</td><td>una botella de agua</td></tr>
+        <tr><td><strong>unos / unas</strong></td><td>some / a few</td><td class="pc">OO-nos / OO-nas</td><td>unos tomates (some tomatoes)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Price & Money — El Precio y El Dinero</div>
+  <div class="shop-card">
+    <div class="shop-title">💰 Talking About Prices</div>
+    <div class="price-row"><span class="pr-esp">¿Cuánto cuesta? <span class="pr-pron">KWAN-to KWES-ta</span></span><span class="pr-eng">How much does it cost? (singular)</span></div>
+    <div class="price-row"><span class="pr-esp">¿Cuánto cuestan? <span class="pr-pron">KWAN-to KWES-tan</span></span><span class="pr-eng">How much do they cost? (plural)</span></div>
+    <div class="price-row"><span class="pr-esp">¿A cuánto está el kilo? <span class="pr-pron">a KWAN-to es-TA</span></span><span class="pr-eng">How much is the kilo? (market)</span></div>
+    <div class="price-row"><span class="pr-esp">Cuesta diez euros / pesos. <span class="pr-pron">KWES-ta</span></span><span class="pr-eng">It costs ten euros/pesos.</span></div>
+    <div class="price-row"><span class="pr-esp">Es muy caro/a. <span class="pr-pron">es mwee KA-ro</span></span><span class="pr-eng">It's very expensive.</span></div>
+    <div class="price-row"><span class="pr-esp">Es barato/a. / Está en oferta. <span class="pr-pron">ba-RA-to / o-FER-ta</span></span><span class="pr-eng">It's cheap. / It's on sale.</span></div>
+    <div class="price-row"><span class="pr-esp">¿Puede hacerme un descuento? <span class="pr-pron">des-KWEN-to</span></span><span class="pr-eng">Can you give me a discount?</span></div>
+    <div class="price-row"><span class="pr-esp">¿Tienen rebajas? <span class="pr-pron">re-BA-has</span></span><span class="pr-eng">Do you have sales/discounts?</span></div>
+    <div class="price-row"><span class="pr-esp">¿Puedo pagar con tarjeta? <span class="pr-pron">tar-HE-ta</span></span><span class="pr-eng">Can I pay by card?</span></div>
+    <div class="price-row"><span class="pr-esp">¿Tiene cambio? <span class="pr-pron">KAM-byo</span></span><span class="pr-eng">Do you have change?</span></div>
+  </div>
+
+  <div class="sl">Clothing & Sizes — La Ropa y Las Tallas</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th></tr>
+        <tr><td><strong>la talla / el tamaño</strong></td><td>size</td><td class="pc">TA-ya / ta-MA-nyo</td></tr>
+        <tr><td><strong>¿Qué talla usa?</strong></td><td>What size do you wear?</td><td class="pc">ke TA-ya OO-sa</td></tr>
+        <tr><td><strong>pequeño/a (S)</strong></td><td>small</td><td class="pc">pe-KE-nyo</td></tr>
+        <tr><td><strong>mediano/a (M)</strong></td><td>medium</td><td class="pc">me-DYA-no</td></tr>
+        <tr><td><strong>grande (L/XL)</strong></td><td>large</td><td class="pc">GRAN-de</td></tr>
+        <tr><td><strong>¿Tiene una talla más grande/pequeña?</strong></td><td>Do you have a bigger/smaller size?</td><td class="pc">una TA-ya MAS GRAN-de</td></tr>
+        <tr><td><strong>¿Dónde está el probador?</strong></td><td>Where is the fitting room?</td><td class="pc">pro-ba-DOR</td></tr>
+        <tr><td><strong>¿Puedo probarme esto?</strong></td><td>Can I try this on?</td><td class="pc">pro-BAR-me ES-to</td></tr>
+        <tr><td><strong>Me queda bien / mal / grande / pequeño.</strong></td><td>It fits me well / badly / big / small.</td><td class="pc">me KE-da BYEN</td></tr>
+        <tr><td><strong>¿Lo tienen en otro color?</strong></td><td>Do you have it in another colour?</td><td class="pc">en O-tro ko-LOR</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Clothes Vocabulary</div>
+  <div class="vg">
+    <div class="vc"><span class="ve">Top</span><span class="vs">la camisa / blusa</span><span class="vp">ka-MEE-sa / BLOO-sa</span><span class="vn">shirt / blouse</span></div>
+    <div class="vc"><span class="ve">Dress</span><span class="vs">el vestido</span><span class="vp">ves-TEE-do</span><span class="vn">dress</span></div>
+    <div class="vc"><span class="ve">Skirt</span><span class="vs">la falda</span><span class="vp">FAL-da</span><span class="vn">skirt</span></div>
+    <div class="vc"><span class="ve">Trousers</span><span class="vs">los pantalones</span><span class="vp">pan-ta-LO-nes</span><span class="vn">trousers/pants</span></div>
+    <div class="vc"><span class="ve">Jeans</span><span class="vs">los jeans / vaqueros</span><span class="vp">JEANS / va-KE-ros</span><span class="vn">jeans</span></div>
+    <div class="vc"><span class="ve">Jacket</span><span class="vs">la chaqueta</span><span class="vp">cha-KE-ta</span><span class="vn">jacket</span></div>
+    <div class="vc"><span class="ve">Shoes</span><span class="vs">los zapatos</span><span class="vp">sa-PA-tos</span><span class="vn">shoes</span></div>
+    <div class="vc"><span class="ve">Bag</span><span class="vs">la bolsa / el bolso</span><span class="vp">BOL-sa / BOL-so</span><span class="vn">bag / handbag</span></div>
+    <div class="vc"><span class="ve">Underwear</span><span class="vs">la ropa interior</span><span class="vp">ro-pa een-te-RYOR</span><span class="vn">underwear</span></div>
+    <div class="vc"><span class="ve">Socks</span><span class="vs">las medias / calcetines</span><span class="vp">ME-dyas</span><span class="vn">socks / stockings</span></div>
+    <div class="vc"><span class="ve">Hat</span><span class="vs">el sombrero / gorro</span><span class="vp">som-BRE-ro</span><span class="vn">hat / beanie</span></div>
+    <div class="vc"><span class="ve">Belt</span><span class="vs">el cinturón</span><span class="vp">seen-too-RON</span><span class="vn">belt</span></div>
+  </div>
+
+  <div class="sl">Module 5 Quiz</div>
+  <div class="qc" id="q5">
+    <div class="qhdr"><span class="qbdg">Module 5 Quiz</span></div>
+    <div class="qq">You try on a jacket but it's too big. How do you tell the shop assistant?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">Esta chaqueta está cara.</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">Me queda grande. ¿Tiene una talla más pequeña?</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">¿Dónde está el probador?</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">No me gusta el color.</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(6)">Next: Shopping Conversations →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 6 ═══════════════════ -->
+<div class="mod m6" id="mod6">
+  <div class="mhd">
+    <div class="mnum">6</div>
+    <div class="minf">
+      <h2>Shopping Conversations — 5 Real Contexts</h2>
+      <p>From a local market to a pharmacy, supermarket, clothes store and online shopping — full authentic dialogues.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Applied Practice</span>
+    </div>
+  </div>
+
+  <div class="sl">Context 1 — At the Local Market (Native Casual)</div>
+  <div class="scn">
+    <div class="st2">🛒 Mercado local — native street market interaction</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedor</div>¡Buenos días! ¿Qué le doy? ¿Qué se le ofrece hoy? <div class="tr">(Good morning! What can I give you? What can I offer you today?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Buenos días. ¿A cuánto están los mangos? <div class="tr">(Good morning. How much are the mangoes?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedor</div>Tres por mil, o cinco por mil quinientos. Están maduros, están riquísimos. <div class="tr">(Three for a thousand, or five for fifteen hundred. They are ripe, they are delicious.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Me llevo cinco entonces. Y también quiero un kilo de tomates y medio de cebolla. <div class="tr">(I'll take five then. And I also want a kilo of tomatoes and half a kilo of onion.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedor</div>Perfecto. ¿Algo más? Tenemos aguacates bellísimos hoy, recién llegados. <div class="tr">(Perfect. Anything else? We have beautiful avocados today, just arrived.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¿A cómo está el aguacate? <div class="tr">(How much is the avocado?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedor</div>Dos por ochocientos. Son grandes y cremosos, mire. <div class="tr">(Two for eight hundred. They're large and creamy, look.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Bueno, lléveme dos. ¿Cuánto es todo? <div class="tr">(Okay, give me two. How much is everything?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedor</div>Todo junto... tres mil trescientos. Le dejo en tres mil porque es cliente frecuente. <div class="tr">(All together... three thousand three hundred. I'll make it three thousand since you're a regular customer.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Qué amable! Aquí tiene. Gracias, hasta la próxima. <div class="tr">(How kind! Here you go. Thanks, until next time.)</div></div>
+  </div>
+
+  <div class="sl">Context 2 — Clothes Store (Formal + Casual Mix)</div>
+  <div class="scn">
+    <div class="st2">👗 Tienda de ropa — trying on clothes and asking for help</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>¡Buenas! ¿Busca algo en particular o quiere ver todo? <div class="tr">(Hi! Are you looking for something specific or do you want to browse?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Estoy buscando un vestido para una cena formal. No demasiado largo, algo elegante pero cómodo. <div class="tr">(I'm looking for a dress for a formal dinner. Not too long, something elegant but comfortable.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>¡Perfecto! Tenemos estos dos modelos que llegaron esta semana. ¿Le gusta más el azul marino o el burdeos? <div class="tr">(Perfect! We have these two styles that arrived this week. Do you prefer the navy blue or the burgundy?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>El azul marino es precioso. ¿Lo tienen en mi talla? Uso mediana o treinta y ocho. <div class="tr">(The navy blue is gorgeous. Do you have it in my size? I wear medium or thirty-eight.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>Déjeme revisar... Sí, tenemos la treinta y ocho. El probador está al fondo a la derecha. <div class="tr">(Let me check... Yes, we have the thirty-eight. The fitting room is at the back on the right.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>(después de probarse) Me queda un poco estrecho en los hombros. ¿Tiene una talla cuarenta? <div class="tr">((after trying on) It's a little tight in the shoulders. Do you have a size forty?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>Lamentablemente en azul marino no. Pero en el burdeos sí tenemos la cuarenta. ¿Quiere probárselo? <div class="tr">(Unfortunately not in navy blue. But we do have a forty in the burgundy. Would you like to try it on?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, por favor. ¿Y cuánto cuesta? <div class="tr">(Yes, please. And how much is it?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>Está en oferta esta semana — de ochenta a sesenta y cinco. <div class="tr">(It's on sale this week — from eighty to sixty-five.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Qué bien! Me lo llevo si me queda. <div class="tr">(Great! I'll take it if it fits me.)</div></div>
+  </div>
+
+  <div class="sl">Context 3 — At the Pharmacy</div>
+  <div class="scn">
+    <div class="st2">💊 Farmacia — getting what you need politely and clearly</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Buenas tardes. Quisiera algo para el dolor de cabeza y para la tos, por favor. <div class="tr">(Good afternoon. I would like something for a headache and for a cough, please.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Farmacéutica</div>Claro. ¿Tiene fiebre también? ¿Y hace cuánto tiempo tiene la tos? <div class="tr">(Of course. Do you also have a fever? And how long have you had the cough?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>No tengo fiebre. La tos empezó hace dos días. No es muy fuerte pero es molesta. <div class="tr">(No fever. The cough started two days ago. It's not very bad but it's annoying.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Farmacéutica</div>Entonces le recomiendo este jarabe para la tos — es muy efectivo. Y para el dolor de cabeza, el ibuprofeno funciona muy bien. ¿Es alérgica a algún medicamento? <div class="tr">(Then I recommend this cough syrup — it's very effective. And for the headache, ibuprofen works very well. Are you allergic to any medication?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>No, que yo sepa no. ¿Cuántas veces al día tomo el jarabe? <div class="tr">(No, not that I know of. How many times a day do I take the syrup?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Farmacéutica</div>Tres veces al día, después de las comidas. Aquí están las instrucciones en el frasco. <div class="tr">(Three times a day, after meals. The instructions are here on the bottle.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Perfecto. Muchas gracias por su ayuda. ¿Cuánto le debo? <div class="tr">(Perfect. Thank you very much for your help. How much do I owe you?)</div></div>
+  </div>
+
+  <div class="sl">Module 6 Quiz</div>
+  <div class="qc" id="q6">
+    <div class="qhdr"><span class="qbdg">Module 6 Quiz</span></div>
+    <div class="qq">At the market you want 2 kilos of tomatoes and half a kilo of garlic. How do you ask?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">Quiero tomates y ajo, por favor.</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">Quisiera dos kilos de tomates y medio kilo de ajo, por favor.</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Dos tomates y un ajo grande, por favor.</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Deme tomates — muchos — y también ajo.</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(7)">Next: Full Review →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 7 ═══════════════════ -->
+<div class="mod m7" id="mod7">
+  <div class="mhd">
+    <div class="mnum">7</div>
+    <div class="minf">
+      <h2>Repaso Completo — Full Review & Consolidation</h2>
+      <p>Bring everything together: verbs, food, shopping, pronunciation, and formal vs native register — in one comprehensive revision session.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~25 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Review</span>
+    </div>
+  </div>
+
+  <div class="sl">Verb Review — At a Glance</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Verb Type</th><th>Key Verbs</th><th>Pattern</th><th>Key Sentence</th></tr>
+        <tr><td><strong>E→IE stem</strong></td><td>querer, pensar, entender, preferir</td><td class="pc">e becomes ie in stressed forms</td><td><em>Quiero comer. Prefiero el pollo.</em></td></tr>
+        <tr><td><strong>O→UE stem</strong></td><td>poder, dormir, volver, costar</td><td class="pc">o becomes ue in stressed forms</td><td><em>¿Puedo probarme esto? ¿Cuánto cuesta?</em></td></tr>
+        <tr><td><strong>E→I stem</strong></td><td>pedir, servir, seguir, repetir</td><td class="pc">e becomes i (only -IR verbs!)</td><td><em>Pido el menú. ¿Qué sirven hoy?</em></td></tr>
+        <tr><td><strong>Reflexive</strong></td><td>levantarse, ducharse, vestirse</td><td class="pc">me/te/se/nos/os/se + verb</td><td><em>Me levanto, me ducho, me visto.</em></td></tr>
+        <tr><td><strong>Emotion reflexive</strong></td><td>alegrarse, preocuparse, olvidarse</td><td class="pc">feelings done to oneself</td><td><em>Me alegro mucho. No te preocupes.</em></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Food Review — Key Categories & Sentences</div>
+  <div class="review-grid">
+    <div class="rev-card">
+      <h4 style="color:var(--pnk-d);">🍽 Describing Food</h4>
+      <div class="rev-item"><strong>dulce</strong> — sweet · la fruta está dulce</div>
+      <div class="rev-item"><strong>salado</strong> — salty · el queso es muy salado</div>
+      <div class="rev-item"><strong>picante</strong> — spicy · me gusta el picante</div>
+      <div class="rev-item"><strong>asado</strong> — grilled · pollo asado</div>
+      <div class="rev-item"><strong>crudo</strong> — raw · verduras crudas</div>
+    </div>
+    <div class="rev-card">
+      <h4 style="color:var(--blu-d);">🥗 Ordering</h4>
+      <div class="rev-item"><strong>quisiera</strong> — I would like (formal)</div>
+      <div class="rev-item"><strong>me da / me pone</strong> — give me (native)</div>
+      <div class="rev-item"><strong>para mí</strong> — for me</div>
+      <div class="rev-item"><strong>la cuenta</strong> — the check/bill</div>
+      <div class="rev-item"><strong>¿qué recomienda?</strong> — what do you recommend?</div>
+    </div>
+    <div class="rev-card">
+      <h4 style="color:var(--lil-d);">🛒 Shopping</h4>
+      <div class="rev-item"><strong>¿cuánto cuesta?</strong> — how much is it?</div>
+      <div class="rev-item"><strong>un kilo de</strong> — one kilo of</div>
+      <div class="rev-item"><strong>es muy caro</strong> — it's very expensive</div>
+      <div class="rev-item"><strong>está en oferta</strong> — it's on sale</div>
+      <div class="rev-item"><strong>me queda bien</strong> — it fits me well</div>
+    </div>
+    <div class="rev-card">
+      <h4 style="color:var(--pnk-d);">🔊 Pronunciation Reminders</h4>
+      <div class="rev-item"><strong>J = deep H</strong> — jugo, ajo, jamón</div>
+      <div class="rev-item"><strong>LL = Y</strong> — pollo, mantequilla</div>
+      <div class="rev-item"><strong>H = silent</strong> — huevo, harina</div>
+      <div class="rev-item"><strong>V = B</strong> — volver, vino</div>
+      <div class="rev-item"><strong>Z = S (LatAm)</strong> — zanahoria, azúcar</div>
+    </div>
+  </div>
+
+  <div class="sl">Formal vs Native — Quick Side-by-Side Review</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Situation</th><th>Formal</th><th>Native</th></tr>
+        <tr><td>Ordering food</td><td>Quisiera el plato del día, por favor.</td><td>Me pone lo de siempre, por fa.</td></tr>
+        <tr><td>Asking price</td><td>¿Cuánto cuesta este artículo?</td><td>¿A cuánto está esto?</td></tr>
+        <tr><td>Asking for discount</td><td>¿Podría hacerme un descuento?</td><td>¿Me lo deja más barato?</td></tr>
+        <tr><td>Can't find something</td><td>Disculpe, ¿podría indicarme dónde está...?</td><td>Oye, ¿sabes dónde está...?</td></tr>
+        <tr><td>Food tastes good</td><td>Está absolutamente delicioso.</td><td>¡Está buenísimo! ¡Qué rico!</td></tr>
+        <tr><td>Morning routine</td><td>Me levanto a las siete de la mañana.</td><td>Me levanto tardísimo — a las siete y pico.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Pronunciation Consolidation</div>
+  <div class="pbox">
+    <div class="plbl">Review the Hardest Sounds from This Course</div>
+    <div class="ptxt">
+      <strong>Stem-changing verbs:</strong> <em>quiero</em> <span class="ipa">KYEH-ro</span> · <em>puedo</em> <span class="ipa">PWE-do</span> · <em>pido</em> <span class="ipa">PEE-do</span> · <em>encuentro</em> <span class="ipa">en-KWEN-tro</span> · <em>vuelvo</em> <span class="ipa">BWEL-vo</span><br><br>
+      <strong>Food words:</strong> <em>pollo</em> <span class="ipa">PO-yo</span> · <em>zanahoria</em> <span class="ipa">sa-na-O-rya</span> · <em>aguacate</em> <span class="ipa">a-gwa-KA-te</span> · <em>frijoles</em> <span class="ipa">free-HO-les</span> · <em>mantequilla</em> <span class="ipa">man-te-KEE-ya</span><br><br>
+      <strong>Shopping:</strong> <em>cuesta</em> <span class="ipa">KWES-ta</span> · <em>probador</em> <span class="ipa">pro-ba-DOR</span> · <em>descuento</em> <span class="ipa">des-KWEN-to</span> · <em>tarjeta</em> <span class="ipa">tar-HE-ta</span> · <em>carnicería</em> <span class="ipa">kar-nee-se-REE-a</span>
+    </div>
+  </div>
+
+  <div class="sl">Error Prevention — Common Mistakes</div>
+  <div class="card">
+    <div class="rb">
+      <h4>Top 6 Mistakes to Avoid</h4>
+      <ul class="rl">
+        <li><strong>Nosotros/vosotros DON'T stem-change:</strong> NOT "queremos" with stem → queremos ✓ (NOT quieremos ✗)</li>
+        <li><strong>Reflexive pronoun goes BEFORE the verb:</strong> "me levanto" ✓ NOT "levanto me" ✗ (attaching at the end is only for infinitives: "quiero levantarme" ✓)</li>
+        <li><strong>PEDIR vs PREGUNTAR:</strong> Pido un café (ask for coffee) ✓ Pregunto la hora (ask the time) ✓ — never swap these!</li>
+        <li><strong>Un kilo de vs un kilo:</strong> Always use "de" before the food: "un kilo DE tomates" ✓ NOT "un kilo tomates" ✗</li>
+        <li><strong>Me queda bien/mal for clothing:</strong> NOT "me está bien" — always use QUEDAR for fit: "me queda perfecta" ✓</li>
+        <li><strong>Agua is feminine but uses EL:</strong> EL agua ✓ (not la agua) — but adjectives stay feminine: el agua fría ✓</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sl">Module 7 Quiz</div>
+  <div class="qc" id="q7">
+    <div class="qhdr"><span class="qbdg">Module 7 Quiz</span></div>
+    <div class="qq">Which sentence is INCORRECT? Spot the error!</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q7',this,'w')">Me levanto a las seis todos los días.</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">¿Cuánto cuesta el kilo de arroz?</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">Nosotros quieremos comer pollo asado.</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">Pido un café con leche, por favor.</button>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(8)">Next: Mini Conversations →</button>
+</div>
+
+<!-- ═══════════════════ MODULE 8 ═══════════════════ -->
+<div class="mod m8" id="mod8">
+  <div class="mhd">
+    <div class="mnum">8</div>
+    <div class="minf">
+      <h2>Primeras Mini Conversaciones — Your First Full Conversations</h2>
+      <p>4 complete, annotated mini conversations covering all topics from this course — plus your own conversation templates to practise with.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~27 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Full Application</span>
+    </div>
+  </div>
+
+  <div class="sl">Mini Conversation 1 — Planning Lunch (All Verb Types)</div>
+  <div class="scn">
+    <div class="st2">🍽 Deciding what to eat for lunch — combining stem-changing + reflexive verbs + food vocab</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Tengo hambre! ¿Qué quieres comer hoy? <div class="tr">(I'm hungry! What do you want to eat today?) [querer = E→IE]</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Fatima</div>Pienso que podemos pedir comida o ir a un restaurante. ¿Qué prefieres? <div class="tr">(I think we can order food or go to a restaurant. What do you prefer?) [pensar E→IE, poder O→UE, preferir E→IE]</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Prefiero salir. No me siento con ganas de cocinar hoy. Me levanté muy tarde y me duché rápido. <div class="tr">(I prefer to go out. I don't feel like cooking today. I got up very late and showered quickly.) [preferir, reflexive sentirse, levantarse, ducharse]</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Fatima</div>¡Igual yo! ¿Recuerdas ese restaurante donde sirven pollo asado con frijoles? ¡Está buenísimo! <div class="tr">(Same! Do you remember that restaurant where they serve grilled chicken and beans? It's amazing!) [recordar O→UE, servir E→I]</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Sí! Volvemos ahí. Yo pido el pollo asado y tú pides la bandeja completa, ¿no? <div class="tr">(Yes! Let's go back there. I'll order the grilled chicken and you order the full platter, right?) [volver O→UE, pedir E→I]</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Fatima</div>Exactamente. Y pedimos un jugo de mango para cada una. Encuentro que los jugos de allá son los mejores. <div class="tr">(Exactly. And we'll order a mango juice for each of us. I find that their juices are the best.) [pedir E→I, encontrar O→UE]</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Me parece perfecto! Voy a maquillarme y me pongo algo cómodo. ¿Puedes esperarme diez minutos? <div class="tr">(Sounds perfect to me! I'm going to put on makeup and put on something comfortable. Can you wait ten minutes?) [reflexive maquillarse, ponerse, poder O→UE]</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Fatima</div>¡Claro! Te espero. No te preocupes, no hay prisa. <div class="tr">(Of course! I'll wait for you. Don't worry, there's no rush.) [reflexive preocuparse]</div></div>
+  </div>
+
+  <div class="sl">Mini Conversation 2 — Weekly Shopping List</div>
+  <div class="scn">
+    <div class="st2">🛒 Making and following a shopping list at the supermarket</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Necesito hacer la compra. ¿Me acompañas al supermercado? <div class="tr">(I need to do the shopping. Will you come with me to the supermarket?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Keyla</div>¡Con gusto! ¿Tienes lista? ¿Qué nos falta? <div class="tr">(Gladly! Do you have a list? What are we missing?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Necesito un kilo de arroz, dos litros de leche, una docena de huevos y verduras para la semana — zanahoria, brócoli, tomate y espinaca. <div class="tr">(I need a kilo of rice, two litres of milk, a dozen eggs and vegetables for the week — carrot, broccoli, tomato and spinach.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Keyla</div>Recuerdo que también se te acabó el aceite de oliva y el queso. <div class="tr">(I remember you also ran out of olive oil and cheese.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Cierto! Ay, siempre se me olvida algo. ¿Encuentras el aceite o voy yo? <div class="tr">(Right! Oh, I always forget something. Can you find the oil or shall I go?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Keyla</div>Yo lo encuentro, tú ve buscando el queso. ¿Qué queso quieres? <div class="tr">(I'll find it, you go look for the cheese. What cheese do you want?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Queso blanco o manchego, lo que encuentres más barato. ¿Cuánto crees que cuesta todo esto? <div class="tr">(White cheese or manchego, whichever you find cheaper. How much do you think all this costs?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Keyla</div>Depende. Si compramos las marcas del supermercado sale más económico. Pueden ser unos veinte euros todo. <div class="tr">(Depends. If we buy the supermarket brands it comes out cheaper. It could be about twenty euros for everything.)</div></div>
+  </div>
+
+  <div class="sl">Mini Conversation 3 — Cooking Together</div>
+  <div class="scn">
+    <div class="st2">👩‍🍳 Cooking a meal together — food vocab + verbs + instructions</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuelita</div>Amina, ¿quieres aprender a preparar este arroz con pollo? <div class="tr">(Amina, do you want to learn to prepare this chicken rice?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Claro que sí, abuelita! ¿Qué ingredientes necesitamos? <div class="tr">(Of course, grandma! What ingredients do we need?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuelita</div>Pollo, arroz, cebolla, ajo, tomate, zanahoria, pimiento verde y caldo de pollo. Primero, corta la cebolla y el ajo en trozos pequeños. <div class="tr">(Chicken, rice, onion, garlic, tomato, carrot, green pepper and chicken broth. First, cut the onion and garlic into small pieces.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Bien. ¿Los sofríes en aceite de oliva? <div class="tr">(Right. Do you sauté them in olive oil?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuelita</div>Exacto. Cuando la cebolla se pone transparente, añades el tomate y el pimiento. ¿Ves? Así. Luego se añade el pollo cortado en trozos. <div class="tr">(Exactly. When the onion becomes translucent, you add the tomato and pepper. See? Like this. Then add the chicken cut into pieces.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Qué rico huele! ¿Cuándo se pone el arroz? <div class="tr">(It smells so good! When does the rice go in?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuelita</div>Cuando el pollo esté dorado, se añade el arroz y se mezcla bien. Después el caldo — el doble de caldo que de arroz. <div class="tr">(When the chicken is golden, add the rice and mix well. Then the broth — double the amount of broth to rice.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Entiendo. ¿Y cuánto tiempo tarda en cocinarse? <div class="tr">(I understand. And how long does it take to cook?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuelita</div>Unos veinte minutos a fuego medio. Y el secreto: no lo destapes mientras se cocina. <div class="tr">(About twenty minutes on medium heat. And the secret: don't uncover it while it's cooking.)</div></div>
+  </div>
+
+  <div class="sl">Mini Conversation 4 — Online Shopping + Planning Outfit</div>
+  <div class="scn">
+    <div class="st2">📱 Shopping online + planning what to wear — full vocabulary integration</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Mira esta falda que encontré en línea. ¿Qué te parece? Cuesta treinta y dos euros y tiene buenas reseñas. <div class="tr">(Look at this skirt I found online. What do you think? It costs thirty-two euros and has good reviews.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vale</div>¡Qué bonita! El color crema le va a quedar muy bien con tu tez. ¿La pides en mediana? <div class="tr">(How beautiful! The cream colour is going to suit your skin tone very well. Are you ordering it in medium?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, prefiero la mediana. Ya tengo una blusa azul marino que quedaría perfecta con esta falda. ¿Recuerdas dónde compré mis zapatos beige? <div class="tr">(Yes, I prefer medium. I already have a navy blue blouse that would go perfectly with this skirt. Do you remember where I bought my beige shoes?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vale</div>¿Los que compraste en esa tienda del centro? Sí, me acuerdo. ¡Ese conjunto va a quedar increíble! <div class="tr">(The ones you bought at that store downtown? Yes, I remember. That outfit is going to look incredible!) [acuerdas = O→UE stem change]</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¿Crees que necesito un cinturón también? Quiero que todo coordine bien. <div class="tr">(Do you think I need a belt too? I want everything to coordinate well.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vale</div>Sí, un cinturón marrón o dorado quedaría ideal. ¿Por qué no buscas uno en esa misma tienda? Suelen tener buenas ofertas. <div class="tr">(Yes, a brown or gold belt would be ideal. Why not look for one at that same store? They tend to have good offers.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Buena idea! Lo busco ahora. Me quiero vestir bien para la cena del viernes. Me esmero cuando salgo con la familia. <div class="tr">(Good idea! I'll look for one now. I want to dress well for Friday's dinner. I make an effort when I go out with family.) [vestirse = reflexive, esmerarse]</div></div>
+  </div>
+
+  <div class="sl">Your Own Conversation Templates — Fill in & Practise</div>
+  <div class="card">
+    <h3>Template 1: Ordering at a Restaurant</h3>
+    <div class="scn" style="margin-top:.7rem;">
+      <div class="st2">🍽 Build your own restaurant order</div>
+      <p style="font-size:14px;color:var(--tx-m);line-height:2.3;">
+        <strong>You:</strong> Buenas tardes. <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">Quisiera / Me da</span> ___________.<br>
+        <strong>Waiter:</strong> ¿Y para tomar?<br>
+        <strong>You:</strong> Para mí, un/una <span style="background:var(--blu-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--blu-d);">[drink]</span>, por favor.<br>
+        <strong>You:</strong> <span style="background:var(--pnk-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--pnk-d);">Soy alérgica / Prefiero sin / ¿Lleva...?</span><br>
+        <strong>Later:</strong> La cuenta, por favor.
+      </p>
+    </div>
+    <h3 style="margin-top:1rem;">Template 2: At a Market or Shop</h3>
+    <div class="scn" style="margin-top:.7rem;">
+      <div class="st2">🛒 Build your own shopping interaction</div>
+      <p style="font-size:14px;color:var(--tx-m);line-height:2.3;">
+        <strong>You:</strong> Buenos días. ¿A cuánto está el/la <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">[item]</span>?<br>
+        <strong>Vendor:</strong> [price]<br>
+        <strong>You:</strong> Quisiera <span style="background:var(--blu-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--blu-d);">[quantity]</span> de <span style="background:var(--pnk-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--pnk-d);">[item]</span>, por favor.<br>
+        <strong>You:</strong> <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">¿Puede hacerme un descuento? / ¿Cuánto es todo?</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="sl">Complete Reference Table — Everything in This Course</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Module</th><th>Key Structure</th><th>Key Formal Phrase</th><th>Key Native Phrase</th></tr>
+        <tr><td>Stem-changing verbs</td><td>E→IE / O→UE / E→I in stressed forms</td><td>Quisiera, prefiero, puedo</td><td>¿Qué quieres? ¿Puedes venir?</td></tr>
+        <tr><td>Reflexive verbs</td><td>me/te/se + verb (daily routines)</td><td>Me levanto a las siete.</td><td>Me levanté tardísimo.</td></tr>
+        <tr><td>Food vocab</td><td>Nouns + cooking adjectives</td><td>Prefiero el pollo asado sin sal.</td><td>¡Está riquísimo! Pídelo.</td></tr>
+        <tr><td>Food ordering</td><td>Quisiera / Para mí / La cuenta</td><td>¿Qué recomienda usted?</td><td>¿Qué hay bueno hoy?</td></tr>
+        <tr><td>Shopping</td><td>¿Cuánto cuesta? + quantities</td><td>¿Podría hacerme un descuento?</td><td>¿Me lo deja más barato?</td></tr>
+        <tr><td>Clothes fit</td><td>Me queda + bien/mal/grande/pequeño</td><td>¿Tiene una talla más pequeña?</td><td>¿No tienes una más chica?</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Final Quiz — Three Challenges</div>
+  <div class="qc" id="q8a">
+    <div class="qhdr"><span class="qbdg">Final Quiz A</span></div>
+    <div class="qq">What is the correct stem-changing form: "Yo ___ (poder) ir al mercado mañana."</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8a',this,'w')">pode</button>
+      <button class="qopt" onclick="chk('q8a',this,'c')">puedo</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">podeo</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">podemos</button>
+    </div>
+    <div class="qfb" id="q8a-fb"></div>
+  </div>
+
+  <div class="qc" id="q8b" style="margin-top:1rem;">
+    <div class="qhdr"><span class="qbdg">Final Quiz B</span></div>
+    <div class="qq">You want 1.5 kilos of chicken at the market. How do you ask?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8b',this,'w')">Quiero pollo — bastante pollo, por favor.</button>
+      <button class="qopt" onclick="chk('q8b',this,'c')">Quisiera un kilo y medio de pollo, por favor.</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">Deme pollo asado con papas.</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">¿Cuánto cuesta un pollo entero?</button>
+    </div>
+    <div class="qfb" id="q8b-fb"></div>
+  </div>
+
+  <div class="qc" id="q8c" style="margin-top:1rem;">
+    <div class="qhdr"><span class="qbdg">Final Quiz C</span></div>
+    <div class="qq">Which option correctly uses a reflexive verb in a daily routine sentence?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8c',this,'w')">Yo ducho cada mañana a las seis.</button>
+      <button class="qopt" onclick="chk('q8c',this,'w')">Ella levanta tarde los domingos.</button>
+      <button class="qopt" onclick="chk('q8c',this,'c')">Nos vestimos y nos vamos a trabajar.</button>
+      <button class="qopt" onclick="chk('q8c',this,'w')">Te vistirse rápido es importante.</button>
+    </div>
+    <div class="qfb" id="q8c-fb"></div>
+  </div>
+
+  <div id="endZone" style="margin-top:1.2rem;">
+    <button class="nb2" onclick="finish()" id="endBtn" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      🌸 Complete Course & Claim Badge!
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done">
+      <span class="tr2">🌸</span>
+      <h2>¡Increíble! ¡Lo hiciste!</h2>
+      <p>You've completed the full 4-hour ¡Español en Acción! course — covering stem-changing verbs, reflexive daily routines, comprehensive food vocabulary, restaurant and market language, shopping with quantities and clothing, a full review session, and four rich mini conversations using everything together.</p>
+      <div class="sring"><span id="snum">—</span><span>Score</span></div>
+      <p style="margin-top:1rem;"><strong>What's next:</strong> Start combining these verbs with past tense (pretérito) — "quise," "pude," "pedí" — and try narrating your last shopping trip or last restaurant visit entirely in Spanish. You're now past the beginner stage!</p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:700;color:var(--lil-d);">¡Ya hablas español de verdad! You speak real Spanish now! 💜</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const TOTAL=11;
+let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{
+    b.classList.remove('active');
+    if(i===n-1)b.classList.add('active');
+  });
+  document.getElementById('prog').style.width=((n-1)/8*100+12.5)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){
+    btn.classList.add('ok');
+    fb.textContent='✓ ¡Correcto! ¡Excelente!';
+    fb.className='qfb y';
+    scores[id]=1;
+  }else{
+    btn.classList.add('no');
+    sec.querySelectorAll('.qopt').forEach(o=>{
+      if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');
+    });
+    fb.textContent='✗ Not quite — the correct answer is highlighted above.';
+    fb.className='qfb n';
+    scores[id]=0;
+  }
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>

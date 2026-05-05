@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Español Vivo! — Greetings, Colours, Family & Body Parts</title>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#ede4f8;--lil-m:#a98fd4;--lil-d:#7c5fb5;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#c4607e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#4a8fc2;
+  --cream:#fdfaf6;--white:#fff;
+  --tx:#2d1f3d;--tx-m:#5c4a70;--tx-s:#9b8aac;
+  --bdr:rgba(200,180,227,.3);
+  --sh:0 4px 24px rgba(140,100,200,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--tx);}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#d4b8f0 0%,#f0c8d8 45%,#b0d4f0 100%);
+  padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero-orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.13);}
+.o1{width:260px;height:260px;top:-90px;left:-70px;}
+.o2{width:180px;height:180px;bottom:-50px;right:-40px;}
+.o3{width:100px;height:100px;top:30px;right:22%;}
+.hero-chip{
+  display:inline-block;background:rgba(255,255,255,.32);
+  border:1.5px solid rgba(255,255,255,.55);border-radius:100px;
+  padding:5px 20px;font-size:11px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:#fff;margin-bottom:1.1rem;
+}
+.hero h1{
+  font-family:'Gilda Display',serif;font-size:clamp(2rem,5vw,3rem);
+  color:#fff;text-shadow:0 2px 20px rgba(80,30,120,.18);
+  line-height:1.15;margin-bottom:.45rem;
+}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.9);margin-bottom:1.4rem;max-width:520px;margin-left:auto;margin-right:auto;}
+.stats{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:1.3rem;}
+.spill{
+  background:rgba(255,255,255,.27);border:1px solid rgba(255,255,255,.45);
+  border-radius:100px;padding:6px 15px;font-size:12.5px;font-weight:600;
+  color:#fff;display:flex;align-items:center;gap:5px;
+}
+.pw{background:rgba(255,255,255,.18);border-radius:100px;height:5px;max-width:600px;margin:0 auto;overflow:hidden;}
+.pf{height:100%;background:rgba(255,255,255,.82);border-radius:100px;transition:width .6s cubic-bezier(.4,0,.2,1);width:12.5%;}
+
+/* ── NAV ── */
+.tnav{
+  display:flex;gap:5px;padding:.85rem 1.4rem;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bdr);flex-wrap:wrap;
+  position:sticky;top:0;z-index:200;
+}
+.nb{
+  padding:6px 13px;border-radius:100px;
+  border:1.5px solid var(--lil-m);background:transparent;
+  color:var(--tx-m);font-family:'DM Sans',sans-serif;
+  font-size:11.5px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;border-color:var(--lil-m);}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+/* ── LAYOUT ── */
+.pg{padding:2rem 1.5rem;max-width:920px;margin:0 auto;}
+.mod{display:none;animation:fu .4s ease;}
+.mod.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── MOD HEADER ── */
+.mhd{
+  display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;
+  padding:1.4rem 1.6rem;background:var(--white);border-radius:20px;
+  border:1px solid var(--bdr);box-shadow:var(--sh);
+}
+.mnum{
+  width:52px;height:52px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Gilda Display',serif;font-size:1.4rem;font-weight:400;flex-shrink:0;
+}
+.minf h2{font-family:'Gilda Display',serif;font-size:1.55rem;color:var(--tx);line-height:1.2;}
+.minf p{font-size:13px;color:var(--tx-s);margin-top:3px;line-height:1.5;}
+.mmeta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ltag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+/* ── SECTION LABEL ── */
+.sl{
+  font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--tx-s);margin:2rem 0 .75rem;display:flex;align-items:center;gap:8px;
+}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* ── CARD ── */
+.card{
+  background:var(--white);border-radius:16px;border:1px solid var(--bdr);
+  padding:1.25rem 1.45rem;margin-bottom:1rem;box-shadow:var(--sh);
+}
+.card h3{font-family:'Gilda Display',serif;font-size:1.1rem;margin-bottom:.6rem;color:var(--tx);}
+.card p{font-size:14px;line-height:1.75;color:var(--tx-m);}
+
+/* ── PIC BOARD ── */
+.pb{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-radius:16px;padding:1.25rem;margin-bottom:1rem;border:1px solid rgba(184,216,240,.4);}
+.pt{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.9rem;}
+.pg2{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;}
+.pi{
+  background:var(--white);border-radius:11px;padding:.7rem .45rem;
+  text-align:center;border:1px solid rgba(200,180,227,.2);transition:transform .2s;
+}
+.pi:hover{transform:translateY(-3px);}
+.pe{font-size:1.85rem;display:block;margin-bottom:4px;line-height:1;}
+.ps{font-size:12px;font-weight:700;color:var(--tx);display:block;}
+.pn{font-size:10.5px;color:var(--tx-s);display:block;margin-top:1px;}
+.pp{font-size:10px;color:var(--blu-d);display:block;font-style:italic;margin-top:1px;}
+
+/* ── VOCAB GRID ── */
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin-top:.5rem;}
+.vc{
+  background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));
+  border-radius:12px;padding:.88rem 1rem;border:1px solid rgba(200,180,227,.22);transition:transform .2s;
+}
+.vc:hover{transform:translateY(-2px);}
+.ve{font-size:10px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.vs{font-size:1rem;font-weight:700;color:var(--tx);margin-top:2px;display:block;}
+.vp{font-size:11px;color:var(--blu-d);font-style:italic;margin-top:2px;display:block;}
+.vn{font-size:11px;color:var(--pnk-d);margin-top:4px;font-weight:600;display:block;}
+
+/* ── COMPARE ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.5rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.3);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.3);}
+.cl h4{color:var(--lil-d);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.55rem;}
+.cr h4{color:var(--pnk-d);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.55rem;}
+.cl p,.cr p{font-size:13.5px;color:var(--tx-m);line-height:1.7;}
+
+/* ── PHRASE ROW ── */
+.pr{display:flex;justify-content:space-between;align-items:flex-start;padding:9px 0;border-bottom:1px dashed rgba(200,180,227,.3);gap:10px;}
+.pr:last-child{border-bottom:none;}
+.pe2{font-weight:700;color:var(--tx);font-size:13.5px;}
+.pg3{color:var(--tx-s);font-size:12px;text-align:right;}
+.ppr{color:var(--blu-d);font-size:11px;font-style:italic;margin-top:1px;display:block;}
+
+/* ── HIGHLIGHT ── */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 13px 13px 0;padding:1rem 1.2rem;margin:.75rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+
+/* ── PRON BOX ── */
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1.1rem 1.3rem;margin:.75rem 0;border:1px solid rgba(122,160,220,.3);}
+.plbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:6px;}
+.plbl::before{content:'🔊';}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:var(--white);border:1px solid var(--blu-l);border-radius:5px;padding:1px 7px;font-size:12.5px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.st{color:var(--lil-d);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+/* ── CULTURE ── */
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.75rem 0;border:1px solid rgba(240,190,80,.25);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 Cultura: ';font-weight:700;color:#b07020;}
+
+/* ── CONJ TABLE ── */
+.tw{overflow-x:auto;margin-top:.5rem;}
+.ct{width:100%;border-collapse:collapse;font-size:13.5px;}
+.ct th{background:var(--lil-l);color:var(--lil-d);padding:9px 13px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.ct td{padding:9px 13px;border-bottom:1px solid rgba(200,180,227,.18);color:var(--tx);}
+.ct td.pc{color:var(--blu-d);font-style:italic;font-size:12px;}
+.ct tr:nth-child(even) td{background:rgba(240,230,255,.3);}
+.ct tr:last-child td{border-bottom:none;}
+
+/* ── SCENARIO ── */
+.scn{background:var(--blu-l);border-radius:14px;padding:1.1rem 1.3rem;margin:.8rem 0;border:1px solid rgba(184,216,240,.5);}
+.st2{font-size:10px;font-weight:700;color:var(--blu-d);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.8rem;}
+.bbl{background:var(--white);border-radius:12px;padding:9px 13px;margin:6px 0;font-size:13.5px;border:1px solid rgba(200,180,227,.22);}
+.bbl .sp{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.bbl .tr{font-size:11.5px;color:var(--tx-s);font-style:italic;margin-top:2px;}
+.bbl.r{margin-left:22px;}
+
+/* ── COLOUR SWATCHES ── */
+.csw{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:.5rem 0;}
+.csw-item{border-radius:13px;overflow:hidden;border:1px solid rgba(200,180,227,.25);}
+.csw-colour{height:64px;width:100%;}
+.csw-info{background:var(--white);padding:.5rem .6rem;}
+.csw-esp{font-size:12.5px;font-weight:700;color:var(--tx);display:block;}
+.csw-eng{font-size:11px;color:var(--tx-s);display:block;}
+.csw-pron{font-size:10.5px;color:var(--blu-d);font-style:italic;display:block;}
+
+/* ── BODY DIAGRAM ── */
+.body-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.5rem 0;}
+.body-list{background:var(--white);border-radius:14px;padding:1.1rem;border:1px solid var(--bdr);}
+.body-list h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.7rem;}
+.bl{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(200,180,227,.25);}
+.bl:last-child{border-bottom:none;}
+.bl-esp{font-weight:700;color:var(--tx);font-size:13.5px;}
+.bl-eng{color:var(--tx-s);font-size:12px;text-align:right;}
+.bl-pron{color:var(--blu-d);font-size:10.5px;font-style:italic;display:block;}
+
+/* ── FAMILY TREE ── */
+.ftree{background:var(--white);border-radius:16px;border:1px solid var(--bdr);padding:1.3rem;margin-bottom:1rem;}
+.ftree h4{font-family:'Gilda Display',serif;font-size:1rem;color:var(--tx);margin-bottom:.8rem;}
+.frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
+.fcard{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:11px;padding:.8rem;text-align:center;border:1px solid rgba(200,180,227,.22);}
+.fc-emoji{font-size:1.6rem;display:block;margin-bottom:4px;}
+.fc-esp{font-size:13px;font-weight:700;color:var(--tx);display:block;}
+.fc-eng{font-size:11px;color:var(--tx-s);display:block;}
+.fc-pron{font-size:10.5px;color:var(--blu-d);font-style:italic;display:block;margin-top:2px;}
+.fc-dim{font-size:10px;color:var(--pnk-d);font-weight:600;display:block;margin-top:3px;}
+
+/* ── RULE BOX ── */
+.rb{background:var(--white);border-radius:14px;border:2px solid var(--lil-l);padding:1.2rem 1.4rem;margin:.8rem 0;}
+.rb h4{font-family:'Gilda Display',serif;font-size:1.05rem;color:var(--lil-d);margin-bottom:.6rem;}
+.rl{list-style:none;}
+.rl li{padding:7px 0;border-bottom:1px solid rgba(200,180,227,.18);font-size:13.5px;color:var(--tx-m);display:flex;gap:8px;align-items:flex-start;line-height:1.6;}
+.rl li:last-child{border-bottom:none;}
+.rl li::before{content:'→';color:var(--lil-m);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* ── EXAMPLE ROW ── */
+.ex{background:var(--lil-l);border-radius:10px;padding:10px 14px;margin:5px 0;font-size:13.5px;display:flex;flex-direction:column;gap:3px;}
+.ex .es{font-weight:700;color:var(--tx);}
+.ex .en{color:var(--tx-s);font-size:12.5px;}
+.ex .pr{color:var(--blu-d);font-style:italic;font-size:11.5px;}
+
+/* ── QUIZ ── */
+.qc{background:var(--white);border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.2rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.qhdr{display:flex;align-items:center;gap:8px;margin-bottom:1rem;}
+.qbdg{background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:700;}
+.qq{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a6b3c;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#a03355;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:600;min-height:22px;}
+.qfb.y{color:#1a6b3c;}.qfb.n{color:#a03355;}
+
+/* ── NEXT BTN ── */
+.nb2{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--blu-m),var(--lil-m));
+  color:#fff;border:none;border-radius:100px;padding:12px 28px;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;margin-top:1.8rem;transition:all .25s;
+  box-shadow:0 4px 16px rgba(140,100,200,.2);
+}
+.nb2:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(140,100,200,.3);}
+
+/* ── MODULE NUM COLORS ── */
+.m1 .mnum{background:var(--lil-l);color:var(--lil-d);}
+.m2 .mnum{background:var(--pnk-l);color:var(--pnk-d);}
+.m3 .mnum{background:var(--blu-l);color:var(--blu-d);}
+.m4 .mnum{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);}
+.m5 .mnum{background:linear-gradient(135deg,var(--pnk-l),var(--blu-l));color:var(--pnk-d);}
+.m6 .mnum{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));color:var(--blu-d);}
+.m7 .mnum{background:var(--lil-l);color:var(--lil-d);}
+.m8 .mnum{background:var(--pnk-l);color:var(--pnk-d);}
+
+/* ── COMPLETION ── */
+.done{text-align:center;padding:3rem 2rem 2rem;animation:fu .5s ease;}
+.done .tr2{font-size:4rem;display:block;margin-bottom:.5rem;}
+.done h2{font-family:'Gilda Display',serif;font-size:2.1rem;color:var(--tx);margin:.5rem 0;}
+.done p{font-size:15px;color:var(--tx-m);line-height:1.7;max-width:500px;margin:0 auto;}
+.sring{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:#fff;margin:1.5rem auto;box-shadow:0 8px 30px rgba(169,143,212,.4);}
+.sring span{font-size:11px;font-weight:500;opacity:.85;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .cmp,.body-wrap,.qo{grid-template-columns:1fr;}
+  .mhd{flex-wrap:wrap;}
+  .mmeta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+
+/* ── TAGS ── */
+.tg-f{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;}
+.tg-n{display:inline-block;background:var(--pnk-l);color:var(--pnk-d);border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;}
+.tg-t{display:inline-block;background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;}
+
+/* ── DIALOGUE ANNOTATION ── */
+.ann{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;margin:0 2px;}
+.ann.ser{background:#e8ddf8;color:var(--lil-d);}
+.ann.est{background:#fce0e8;color:var(--pnk-d);}
+.ann.ar{background:#ddf0ff;color:var(--blu-d);}
+.ann.art{background:#fff0dd;color:#b07020;}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-chip">✨ 4-Hour Vocabulary Deep Dive</div>
+  <h1>¡Español Vivo!<br>Words That Connect You</h1>
+  <p class="hero-sub">Greetings & Polite Phrases · Colours · Family · Body Parts · Pronunciation · Formal & Native Spanish · Real Conversations</p>
+  <div class="stats">
+    <span class="spill">📚 8 Modules</span>
+    <span class="spill">⏱ ~4 Hours</span>
+    <span class="spill">🔊 Full Pronunciation</span>
+    <span class="spill">💬 Formal + Native</span>
+    <span class="spill">🗣 Contextual Dialogues</span>
+  </div>
+  <div class="pw"><div class="pf" id="prog"></div></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · Hello & Goodbye</button>
+  <button class="nb" onclick="go(2)">2 · Polite Phrases</button>
+  <button class="nb" onclick="go(3)">3 · Greetings Conversations</button>
+  <button class="nb" onclick="go(4)">4 · Colours</button>
+  <button class="nb" onclick="go(5)">5 · Family</button>
+  <button class="nb" onclick="go(6)">6 · Body Parts</button>
+  <button class="nb" onclick="go(7)">7 · Body & Family Convos</button>
+  <button class="nb" onclick="go(8)">8 · Full Mixed Conversations</button>
+</div>
+
+<div class="pg">
+
+<!-- ══════════════ MODULE 1 ══════════════ -->
+<div class="mod m1 active" id="mod1">
+  <div class="mhd">
+    <div class="mnum">1</div>
+    <div class="minf">
+      <h2>Hello & Goodbye — More Than Just Hola</h2>
+      <p>Deep-dive into every greeting and farewell — from ultra-formal to street-level native. Context, tone, and when to use each.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Foundation</span>
+    </div>
+  </div>
+
+  <div class="sl">Greetings — Full Spectrum from Formal to Street</div>
+  <div class="card">
+    <p>In Spanish, the same word can be too stiff in one country and the only acceptable form in another. Your choice of greeting signals your social register — formal, friendly, or native-casual. Let's master all levels.</p>
+    <div class="hl b" style="margin-top:.8rem;"><strong>Key insight:</strong> Spanish greetings are deeply tied to time of day, relationship, and country. A greeting that's perfect in Mexico City might sound odd in Buenos Aires. We'll cover the differences as we go!</div>
+  </div>
+
+  <div class="sl">Time-Based Greetings — The Full Picture</div>
+  <div class="pb">
+    <div class="pt">🕐 Greeting by Time of Day</div>
+    <div class="pg2">
+      <div class="pi"><span class="pe">🌅</span><span class="ps">Buenos días</span><span class="pn">Good morning</span><span class="pp">BWE-nos DEE-as</span></div>
+      <div class="pi"><span class="pe">☀️</span><span class="ps">Buenas tardes</span><span class="pn">Good afternoon</span><span class="pp">BWE-nas TAR-des</span></div>
+      <div class="pi"><span class="pe">🌙</span><span class="ps">Buenas noches</span><span class="pn">Good evening/night</span><span class="pp">BWE-nas NO-ches</span></div>
+      <div class="pi"><span class="pe">👋</span><span class="ps">¡Hola!</span><span class="pn">Hi! (anytime)</span><span class="pp">OH-lah</span></div>
+      <div class="pi"><span class="pe">✨</span><span class="ps">¡Buenas!</span><span class="pn">Hey! (any hour)</span><span class="pp">BWE-nas</span></div>
+      <div class="pi"><span class="pe">🌞</span><span class="ps">¡Buen día!</span><span class="pn">Good day! (formal)</span><span class="pp">bwen DEE-ah</span></div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Pronouncing Greetings — Key Sounds</div>
+    <div class="ptxt">
+      <em>Buenos días</em> → <span class="ipa">BWE-nos</span> <span class="ipa">DEE-as</span> — the UE in "buenos" is a diphthong, say "bweh" not "boo-EH-nos"<br>
+      <em>Buenas tardes</em> → <span class="ipa">BWE-nas</span> <span class="ipa">TAR-des</span> — "tardes" stresses the first syllable<br>
+      <em>Buenas noches</em> → <span class="ipa">BWE-nas</span> <span class="ipa">NO-ches</span> — "noches" = NO + ches, CH like "church"<br>
+      <em>¡Hola!</em> → <span class="ipa">OH-lah</span> — H is SILENT! Never say the H!
+    </div>
+  </div>
+
+  <div class="sl">Formal Greetings — Professional & Respectful</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Context</th></tr>
+        <tr><td><strong>Buenos días, señor/señora</strong></td><td>Good morning, sir/ma'am</td><td class="pc">se-NYOR / se-NYO-rah</td><td>Formal address to adults</td></tr>
+        <tr><td><strong>¿Cómo está usted?</strong></td><td>How are you? (formal)</td><td class="pc">KO-mo es-TA oos-TED</td><td>Any formal encounter</td></tr>
+        <tr><td><strong>¿Cómo se encuentra?</strong></td><td>How are you feeling?</td><td class="pc">se en-KWEN-trah</td><td>Very polite/elderly</td></tr>
+        <tr><td><strong>Es un placer conocerle</strong></td><td>It is a pleasure to meet you</td><td class="pc">pla-SER ko-no-SER-le</td><td>Business/professional</td></tr>
+        <tr><td><strong>¿En qué le puedo ayudar?</strong></td><td>How may I help you?</td><td class="pc">le PWE-do ah-yoo-DAR</td><td>Service, shops, offices</td></tr>
+        <tr><td><strong>Con mucho gusto</strong></td><td>With great pleasure / Pleased to meet you</td><td class="pc">kon MOO-cho GOOS-to</td><td>Formal first meeting</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Native / Informal Greetings — What People Actually Say</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Country/Region</th></tr>
+        <tr><td><strong>¿Qué tal?</strong></td><td>How's it going?</td><td class="pc">ke TAL</td><td>Universal</td></tr>
+        <tr><td><strong>¿Cómo estás?</strong></td><td>How are you? (casual)</td><td class="pc">KO-mo es-TAS</td><td>Universal</td></tr>
+        <tr><td><strong>¿Qué hay?</strong></td><td>What's up?</td><td class="pc">ke AY (H silent)</td><td>Spain</td></tr>
+        <tr><td><strong>¿Qué onda?</strong></td><td>What's the vibe?</td><td class="pc">ke ON-dah</td><td>Mexico, Central America</td></tr>
+        <tr><td><strong>¿Qué más?</strong></td><td>What's new?</td><td class="pc">ke MAS</td><td>Colombia, Venezuela</td></tr>
+        <tr><td><strong>¿Cómo andas?</strong></td><td>How are you doing?</td><td class="pc">KO-mo AN-das</td><td>Argentina, Uruguay</td></tr>
+        <tr><td><strong>¿Qué pasa?</strong></td><td>What's happening?</td><td class="pc">ke PA-sah</td><td>Universal</td></tr>
+        <tr><td><strong>¿Todo bien?</strong></td><td>All good?</td><td class="pc">TO-do BYEN</td><td>Universal</td></tr>
+        <tr><td><strong>¡Epa! / ¡Ey!</strong></td><td>Hey!</td><td class="pc">EH-pah / EY</td><td>Venezuela/universal</td></tr>
+      </table>
+    </div>
+    <div class="cul">In Latin America, <strong>¿Qué onda?</strong> literally means "what wave/vibe?" — it's a completely normal "what's up?" In Spain, <strong>¿Qué hay?</strong> (what is there?) is used the same way. These expressions tell you which country your friend is from!</div>
+  </div>
+
+  <div class="sl">Responding to Greetings — What to Say Back</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>They say</th><th>You reply (formal)</th><th>You reply (native)</th><th>Meaning</th></tr>
+        <tr><td>¿Cómo está usted?</td><td>Muy bien, gracias. ¿Y usted?</td><td>Bien, ¿y tú? / ¡Genial!</td><td>Very well, thanks. And you?</td></tr>
+        <tr><td>¿Qué tal?</td><td>Bastante bien, gracias.</td><td>¡Todo bien! / Ahí va.</td><td>Quite well / Getting by</td></tr>
+        <tr><td>¿Cómo estás?</td><td>Estoy muy bien, gracias.</td><td>Aquí, paseando. / Más o menos.</td><td>Just here / So-so</td></tr>
+        <tr><td>¿Todo bien?</td><td>Sí, todo bien, gracias.</td><td>¡Todo bien! / Ahí.</td><td>Yes, all good!</td></tr>
+      </table>
+    </div>
+    <div class="hl"><strong>Native reality:</strong> When someone asks <em>¿Cómo estás?</em>, they rarely expect a detailed answer. The most natural native reply is <strong>"Bien, ¿y tú?"</strong> — it's a social ritual, not a health check! Only close friends expect the real story.</div>
+  </div>
+
+  <div class="sl">Farewells — Saying Goodbye at Every Level</div>
+  <div class="pb">
+    <div class="pt">👋 Goodbye Phrases — From Formal to Super Casual</div>
+    <div class="pg2">
+      <div class="pi"><span class="pe">🕊️</span><span class="ps">Adiós</span><span class="pn">Goodbye (formal)</span><span class="pp">ah-DYOS</span></div>
+      <div class="pi"><span class="pe">🔜</span><span class="ps">Hasta luego</span><span class="pn">See you later</span><span class="pp">AS-ta LWEH-go</span></div>
+      <div class="pi"><span class="pe">📅</span><span class="ps">Hasta mañana</span><span class="pn">See you tomorrow</span><span class="pp">AS-ta ma-NYA-na</span></div>
+      <div class="pi"><span class="pe">⚡</span><span class="ps">Hasta pronto</span><span class="pn">See you soon</span><span class="pp">AS-ta PRON-to</span></div>
+      <div class="pi"><span class="pe">🌊</span><span class="ps">¡Chao!</span><span class="pn">Bye! (casual)</span><span class="pp">CHOW</span></div>
+      <div class="pi"><span class="pe">👀</span><span class="ps">¡Nos vemos!</span><span class="pn">See you!</span><span class="pp">nos VEH-mos</span></div>
+      <div class="pi"><span class="pe">🤝</span><span class="ps">Que te vaya bien</span><span class="pn">Take care / Go well</span><span class="pp">ke te VA-ya BYEN</span></div>
+      <div class="pi"><span class="pe">💛</span><span class="ps">Cuídate mucho</span><span class="pn">Take good care</span><span class="pp">KWEE-da-te MOO-cho</span></div>
+      <div class="pi"><span class="pe">🌙</span><span class="ps">Que descanses</span><span class="pn">Rest well / Good night</span><span class="pp">ke des-KAN-ses</span></div>
+      <div class="pi"><span class="pe">😘</span><span class="ps">¡Un abrazo!</span><span class="pn">A hug! (closing)</span><span class="pp">oon ah-BRA-so</span></div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Farewell Pronunciation — Linking & Rhythm</div>
+    <div class="ptxt">
+      <em>Hasta luego</em> → <span class="ipa">AS-ta-LWEH-go</span> — native speakers run it as one breath: "astalwego"<br>
+      <em>Hasta mañana</em> → <span class="ipa">AS-ta-ma-NYA-na</span> — the Ñ is key: "NYA" not "NA"<br>
+      <em>Nos vemos</em> → <span class="ipa">nos-VEH-mos</span> — V sounds like B in Spanish: "nos BEEH-mos"<br>
+      <em>¡Chao!</em> → <span class="ipa">CHOW</span> — borrowed from Italian "ciao", rhymes with "wow"
+    </div>
+  </div>
+
+  <div class="sl">Formal vs Native — Side by Side</div>
+  <div class="cmp">
+    <div class="cl">
+      <h4>📖 Formal Register</h4>
+      <p>Use with: bosses, elders, strangers, customers, professors, doctors<br><br>
+      <em>"Buenos días, señora García. ¿Cómo está usted?"</em><br>
+      <em>"Hasta luego. Que tenga un buen día."</em><br>
+      <em>"Ha sido un placer hablar con usted."</em><br><br>
+      Use <strong>usted</strong> (not tú), full greetings, and complete sentences. Avoid slang completely.</p>
+    </div>
+    <div class="cr">
+      <h4>💬 Native Register</h4>
+      <p>Use with: friends, classmates, peers, younger people<br><br>
+      <em>"¡Ey! ¿Qué tal? ¿Cómo has estado?"</em><br>
+      <em>"¡Chao! ¡Nos vemos! ¡Cuídate!"</em><br>
+      <em>"¡Saluda a tu familia!"</em> (Say hi to your family!)<br><br>
+      Drop pronouns, use short phrases, stack closings: <em>"¡Chao, cuídate, un besito!"</em></p>
+    </div>
+  </div>
+
+  <div class="sl">Quick Quiz — Module 1</div>
+  <div class="qc" id="q1">
+    <div class="qhdr"><span class="qbdg">Module 1 Quiz</span></div>
+    <div class="qq">You arrive at work at 9am and greet your boss formally. What do you say?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">¡Ey! ¿Qué onda, jefe?</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">Buenos días, señor. ¿Cómo está usted?</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">¡Buenas! ¿Todo bien?</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">¡Chao! Hasta mañana.</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(2)">Next: Polite Phrases →</button>
+</div>
+
+<!-- ══════════════ MODULE 2 ══════════════ -->
+<div class="mod m2" id="mod2">
+  <div class="mhd">
+    <div class="mnum">2</div>
+    <div class="minf">
+      <h2>Polite Phrases — Manners That Open Doors</h2>
+      <p>Please, thank you, sorry, excuse me — and every nuanced native version. The phrases that make you sound genuinely cultured.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Social Skills</span>
+    </div>
+  </div>
+
+  <div class="sl">Please & Thank You — The Basics and Beyond</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Register</th></tr>
+        <tr><td><strong>Por favor</strong></td><td>Please</td><td class="pc">por fa-VOR</td><td>Universal — always safe</td></tr>
+        <tr><td><strong>Gracias</strong></td><td>Thank you</td><td class="pc">GRA-syas</td><td>Universal</td></tr>
+        <tr><td><strong>Muchas gracias</strong></td><td>Thank you very much</td><td class="pc">MOO-chas GRA-syas</td><td>Warm and genuine</td></tr>
+        <tr><td><strong>Muchísimas gracias</strong></td><td>Thank you SO much</td><td class="pc">moo-CHEE-see-mas</td><td>Very emphatic gratitude</td></tr>
+        <tr><td><strong>Te lo agradezco</strong></td><td>I appreciate it (informal)</td><td class="pc">te lo ah-gra-DES-ko</td><td>Casual but heartfelt</td></tr>
+        <tr><td><strong>Se lo agradezco</strong></td><td>I appreciate it (formal)</td><td class="pc">se lo ah-gra-DES-ko</td><td>Formal, with usted</td></tr>
+        <tr><td><strong>Gracias de todo corazón</strong></td><td>Thank you from the heart</td><td class="pc">ko-ra-SON</td><td>Very warm/emotional</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Responses to "Thank You" — Don't Just Say De Nada</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Feel</th></tr>
+        <tr><td><strong>De nada</strong></td><td>You're welcome (basic)</td><td class="pc">de NA-dah</td><td>Standard, a little flat</td></tr>
+        <tr><td><strong>Con mucho gusto</strong></td><td>With great pleasure</td><td class="pc">kon MOO-cho GOOS-to</td><td>Warm, professional</td></tr>
+        <tr><td><strong>Para servirle</strong></td><td>At your service</td><td class="pc">pa-ra ser-VEER-le</td><td>Very formal/service</td></tr>
+        <tr><td><strong>No hay de qué</strong></td><td>Don't mention it</td><td class="pc">no AY de ke</td><td>Warm and casual</td></tr>
+        <tr><td><strong>Es un placer</strong></td><td>It's a pleasure</td><td class="pc">es oon pla-SER</td><td>Elegant and sincere</td></tr>
+        <tr><td><strong>¡Claro que sí!</strong></td><td>Of course!</td><td class="pc">KLA-ro ke SEE</td><td>Enthusiastic, native</td></tr>
+        <tr><td><strong>Fue un placer ayudarte</strong></td><td>It was a pleasure helping you</td><td class="pc">fwe oon pla-SER</td><td>Genuinely warm</td></tr>
+      </table>
+    </div>
+    <div class="cul">In Colombia and many Latin American countries, <strong>"Con mucho gusto"</strong> is the standard warm response — much more common than "de nada" which can sound dismissive. In Spain, <strong>"De nada"</strong> is perfectly fine. Matching the local culture earns you instant warmth!</div>
+  </div>
+
+  <div class="sl">Apologies & Excuse Me — Multiple Levels</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>When to Use</th></tr>
+        <tr><td><strong>Perdón</strong></td><td>Sorry / Pardon me</td><td class="pc">per-DON</td><td>Bumping into someone, interrupting</td></tr>
+        <tr><td><strong>Disculpe</strong></td><td>Excuse me (formal)</td><td class="pc">dees-KOOL-pe</td><td>Getting attention of stranger/official</td></tr>
+        <tr><td><strong>Disculpa</strong></td><td>Excuse me (casual)</td><td class="pc">dees-KOOL-pah</td><td>Getting attention of friend/peer</td></tr>
+        <tr><td><strong>Con permiso</strong></td><td>Excuse me (passing through)</td><td class="pc">kon per-MEE-so</td><td>Passing by someone in a crowd</td></tr>
+        <tr><td><strong>Lo siento</strong></td><td>I'm sorry (genuine)</td><td class="pc">lo SYEN-to</td><td>Genuine apology</td></tr>
+        <tr><td><strong>Lo siento mucho</strong></td><td>I'm very sorry</td><td class="pc">lo SYEN-to MOO-cho</td><td>Deeper apology</td></tr>
+        <tr><td><strong>Lo siento muchísimo</strong></td><td>I'm deeply sorry</td><td class="pc">moo-CHEE-see-mo</td><td>Serious apology</td></tr>
+        <tr><td><strong>Fue sin querer</strong></td><td>It was unintentional</td><td class="pc">fwe seen ke-RER</td><td>Explaining an accident</td></tr>
+        <tr><td><strong>Perdona la molestia</strong></td><td>Sorry to bother you</td><td class="pc">mo-LES-tya</td><td>Polite interruption</td></tr>
+      </table>
+    </div>
+    <div class="hl p"><strong>Key distinction!</strong> <em>Perdón</em> = quick "oops sorry" for minor incidents. <em>Lo siento</em> = genuine heartfelt apology — you actually feel bad. <em>Disculpe</em> = excuse me to get someone's attention. <em>Con permiso</em> = physical excuse me when moving past people.</div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Pronunciation Guide — Polite Phrases</div>
+    <div class="ptxt">
+      <em>Por favor</em> → <span class="ipa">por</span> <span class="ipa">fa-VOR</span> — stress on the last syllable of favor<br>
+      <em>Gracias</em> → <span class="ipa">GRA-syas</span> — two syllables! GRA + syas (not gra-SY-as). The CI makes a "sy" sound<br>
+      <em>Lo siento</em> → <span class="ipa">lo-SYEN-to</span> — SYEN is a diphthong (si + en blend): "lo SYEHN-to"<br>
+      <em>Disculpe</em> → <span class="ipa">dees-KOOL-pe</span> — DIS sounds like "dees", stress on middle syllable<br>
+      <em>Con permiso</em> → <span class="ipa">kon-per-MEE-so</span> — stress on MEE: "con per-MEE-so"
+    </div>
+  </div>
+
+  <div class="sl">More Essential Polite Phrases</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th><th>Context</th></tr>
+        <tr><td><strong>¿Me puede ayudar?</strong></td><td>Can you help me? (formal)</td><td class="pc">me PWE-de ah-yoo-DAR</td><td>Asking for help formally</td></tr>
+        <tr><td><strong>¿Me puedes ayudar?</strong></td><td>Can you help me? (casual)</td><td class="pc">me PWE-des</td><td>Asking friend for help</td></tr>
+        <tr><td><strong>¿Podría...?</strong></td><td>Could you...? (very polite)</td><td class="pc">po-DREE-ah</td><td>Formal requests</td></tr>
+        <tr><td><strong>¿Sería tan amable de...?</strong></td><td>Would you be so kind as to...?</td><td class="pc">se-REE-ah tan ah-MA-ble</td><td>Extremely formal</td></tr>
+        <tr><td><strong>Con su permiso</strong></td><td>With your permission (very formal)</td><td class="pc">kon soo per-MEE-so</td><td>Formal situations</td></tr>
+        <tr><td><strong>¿Le molesta si...?</strong></td><td>Do you mind if...? (formal)</td><td class="pc">le mo-LES-tah see</td><td>Formal request/permission</td></tr>
+        <tr><td><strong>¿Te importa si...?</strong></td><td>Do you mind if...? (casual)</td><td class="pc">te eem-POR-tah see</td><td>Casual request</td></tr>
+        <tr><td><strong>Bienvenido/a</strong></td><td>Welcome</td><td class="pc">byen-ve-NEE-do/ah</td><td>Welcoming someone</td></tr>
+        <tr><td><strong>¡Buen provecho!</strong></td><td>Bon appétit! Enjoy your meal!</td><td class="pc">bwen pro-VE-cho</td><td>Before/during eating</td></tr>
+        <tr><td><strong>¡Salud!</strong></td><td>Cheers! / Bless you!</td><td class="pc">sa-LOOD</td><td>Toasting OR after a sneeze</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Formal vs Native Polite Phrases</div>
+  <div class="cmp">
+    <div class="cl">
+      <h4>📖 Formal Politeness</h4>
+      <p><em>"¿Podría usted indicarme dónde está la salida, por favor?"</em><br>
+      (Could you indicate to me where the exit is, please?)<br><br>
+      <em>"Le agradezco infinitamente su ayuda, señora."</em><br>
+      (I am infinitely grateful for your help, ma'am.)<br><br>
+      Full sentences, <strong>usted</strong>, subjunctive mood, no shortcuts.</p>
+    </div>
+    <div class="cr">
+      <h4>💬 Native Politeness</h4>
+      <p><em>"Oye, ¿sabes dónde queda la salida?"</em><br>
+      (Hey, you know where the exit is?)<br><br>
+      <em>"¡Mil gracias, en serio!"</em><br>
+      (A thousand thanks, for real!)<br><br>
+      <strong>Mil gracias</strong> (a thousand thanks) is a favourite native intensifier. Also <strong>¡Te lo juro, muchas gracias!</strong> (I swear, thanks so much!)</p>
+    </div>
+  </div>
+
+  <div class="sl">Wishes & Blessings — Native Spanish Culture</div>
+  <div class="vg">
+    <div class="vc"><span class="ve">Morning wish</span><span class="vs">¡Que tengas un buen día!</span><span class="vp">ke TEN-gas oon bwen DEE-ah</span><span class="vn">Have a great day!</span></div>
+    <div class="vc"><span class="ve">Good luck</span><span class="vs">¡Buena suerte!</span><span class="vp">BWE-nah SWER-te</span><span class="vn">Good luck!</span></div>
+    <div class="vc"><span class="ve">Enjoy the meal</span><span class="vs">¡Buen provecho!</span><span class="vp">bwen pro-VE-cho</span><span class="vn">Bon appétit!</span></div>
+    <div class="vc"><span class="ve">Get well soon</span><span class="vs">¡Que te mejores!</span><span class="vp">ke te me-HO-res</span><span class="vn">Feel better!</span></div>
+    <div class="vc"><span class="ve">Congratulations</span><span class="vs">¡Felicidades!</span><span class="vp">fe-lee-see-DA-des</span><span class="vn">Congrats!</span></div>
+    <div class="vc"><span class="ve">Happy birthday</span><span class="vs">¡Feliz cumpleaños!</span><span class="vp">fe-LEES koom-ple-A-nyos</span><span class="vn">Happy Birthday!</span></div>
+    <div class="vc"><span class="ve">Safe travels</span><span class="vs">¡Buen viaje!</span><span class="vp">bwen VYA-he</span><span class="vn">Have a good trip!</span></div>
+    <div class="vc"><span class="ve">Sleep well</span><span class="vs">¡Que descanses!</span><span class="vp">ke des-KAN-ses</span><span class="vn">Rest well!</span></div>
+    <div class="vc"><span class="ve">God bless</span><span class="vs">¡Que Dios te bendiga!</span><span class="vp">ke DYOS te ben-DEE-gah</span><span class="vn">God bless you!</span></div>
+    <div class="vc"><span class="ve">After a sneeze</span><span class="vs">¡Salud! / ¡Jesús!</span><span class="vp">sa-LOOD / he-SOOS</span><span class="vn">Bless you!</span></div>
+  </div>
+
+  <div class="sl">Quiz — Module 2</div>
+  <div class="qc" id="q2">
+    <div class="qhdr"><span class="qbdg">Module 2 Quiz</span></div>
+    <div class="qq">Someone says "Muchas gracias" to you in a professional context in Colombia. What's the warmest, most culturally appropriate response?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">De nada — it's always correct</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">Con mucho gusto — warm and culturally fitting</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Lo siento mucho</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">¡Buen provecho!</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(3)">Next: Greetings Conversations →</button>
+</div>
+
+<!-- ══════════════ MODULE 3 ══════════════ -->
+<div class="mod m3" id="mod3">
+  <div class="mhd">
+    <div class="mnum">3</div>
+    <div class="minf">
+      <h2>Greetings & Politeness in Real Conversations</h2>
+      <p>Full dialogues across 6 different real-life contexts — from business meetings to street encounters. See every phrase in natural action.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Applied Practice</span>
+    </div>
+  </div>
+
+  <div class="sl">Context 1 — Business Meeting (Formal)</div>
+  <div class="scn">
+    <div class="st2">🏢 Scene: First day meeting a senior colleague at work</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Buenos días, señora Martínez. Soy Amina Osei, la nueva analista. Es un honor conocerla. <div class="tr">(Good morning, Mrs. Martínez. I am Amina Osei, the new analyst. It is an honour to meet you.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Sra. Martínez</div>Buenos días, Amina. El placer es mío. Bienvenida al equipo. ¿Cómo está usted? <div class="tr">(Good morning, Amina. The pleasure is mine. Welcome to the team. How are you?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Estoy muy bien, gracias. Un poco nerviosa, la verdad, pero muy emocionada de estar aquí. <div class="tr">(I am very well, thank you. A little nervous, honestly, but very excited to be here.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Sra. Martínez</div>Es completamente normal. ¿Le puedo ofrecer un café o agua? <div class="tr">(It is completely normal. May I offer you a coffee or water?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sería maravilloso, muchas gracias. Un café, por favor, si no es molestia. <div class="tr">(That would be wonderful, thank you very much. A coffee, please, if it's no trouble.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Sra. Martínez</div>¡Claro que sí! En absoluto. Aquí nos cuidamos mucho. <div class="tr">(Of course! Not at all. Here we take great care of each other.)</div></div>
+  </div>
+  <div class="hl p"><strong>Key grammar notes:</strong> <em>El placer es mío</em> = "The pleasure is mine" — SER for identity. <em>¿Le puedo ofrecer?</em> = very formal "may I offer you?" using the formal pronoun <em>le</em>. <em>Si no es molestia</em> = "if it's no trouble" — a beautiful polite softener!</div>
+
+  <div class="sl">Context 2 — Meeting a Friend on the Street (Native Casual)</div>
+  <div class="scn">
+    <div class="st2">🛍 Scene: Running into a friend at the market — native speech</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Keyla</div>¡Ey, Amina! ¡Cuánto tiempo! ¿Cómo andas, chica? <div class="tr">(Hey, Amina! Long time! How have you been, girl?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Amina</div>¡Keyla! ¡Qué alegría verte! Aquí, paseando. Todo bien. ¿Y tú, qué tal? <div class="tr">(Keyla! How wonderful to see you! Just hanging around. All good. And you, how's it going?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Keyla</div>Bien, bien, ahí voy. Oye, ¿tienes un momento? Me muero de hambre. ¿Comemos algo? <div class="tr">(Fine, fine, getting by. Hey, do you have a moment? I'm starving. Shall we eat something?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Amina</div>¡Claro que sí! ¡Me parece genial! Hay un café aquí cerca que está buenísimo. <div class="tr">(Of course! Sounds great! There's a café nearby that is amazing.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Keyla</div>¡Perfecto! Oye, y saluda a tu familia de mi parte, ¿eh? <div class="tr">(Perfect! Hey, and say hi to your family from me, okay?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Amina</div>¡Se los digo! Igualmente, un abrazo para los tuyos. <div class="tr">(I'll tell them! Same to yours, a hug for your family.)</div></div>
+  </div>
+  <div class="cul"><strong>"¡Cuánto tiempo!"</strong> (How long it's been!) is a universal expression of happy surprise at seeing someone after a long time. <strong>"¡Me muero de hambre!"</strong> literally means "I'm dying of hunger" — totally normal! Native Spanish loves dramatic expressions.</div>
+
+  <div class="sl">Context 3 — At a Restaurant (Mixed Formal & Casual)</div>
+  <div class="scn">
+    <div class="st2">🍽 Scene: Arriving at a restaurant — polite customer interaction</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mesero/Waiter</div>¡Buenas tardes! Bienvenidas. ¿Tienen reservación? <div class="tr">(Good afternoon! Welcome. Do you have a reservation?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Buenas tardes. No, lamentablemente no. ¿Habría una mesa disponible para dos personas, por favor? <div class="tr">(Good afternoon. No, unfortunately not. Would there be a table available for two people, please?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mesero</div>Sí, con mucho gusto. Por aquí, señoritas. ¿Desean algo de tomar mientras revisan el menú? <div class="tr">(Yes, with great pleasure. This way, ladies. Would you like something to drink while you look at the menu?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, gracias. Para mí, agua con limón, por favor. <div class="tr">(Yes, thank you. For me, water with lemon, please.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Keyla</div>Y para mí un jugo de naranja, si tienen. <div class="tr">(And for me an orange juice, if you have it.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mesero</div>¡Perfecto! Ahora se los traigo. ¡Buen provecho! <div class="tr">(Perfect! I'll bring it right away. Enjoy your meal!)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Gracias, muy amable. <div class="tr">(Thank you, very kind.)</div></div>
+  </div>
+
+  <div class="sl">Context 4 — Asking for Directions (Street Politeness)</div>
+  <div class="scn">
+    <div class="st2">📍 Scene: You're lost — stopping a stranger respectfully</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Disculpe, señora. Perdone la molestia. ¿Me podría indicar cómo llegar al museo, por favor? <div class="tr">(Excuse me, ma'am. Sorry to bother you. Could you tell me how to get to the museum, please?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Señora</div>¡Claro, con gusto! Siga todo recto dos cuadras, gire a la derecha, y el museo está a su izquierda. <div class="tr">(Of course, with pleasure! Go straight two blocks, turn right, and the museum is on your left.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¿Me podría repetir eso más despacio? Es que estoy aprendiendo español. <div class="tr">(Could you repeat that more slowly? It's just that I am learning Spanish.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Señora</div>¡Ay, qué bien! ¡Con gusto! Dos cuadras recto, luego derecha, luego izquierda. <div class="tr">(Oh, how nice! With pleasure! Two blocks straight, then right, then left.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Mil gracias, señora. Es usted muy amable. ¡Que tenga un lindo día! <div class="tr">(A thousand thanks, ma'am. You are very kind. Have a lovely day!)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Señora</div>¡Igualmente, mi amor! ¡Y suerte con el español! <div class="tr">(Likewise, my dear! And good luck with the Spanish!)</div></div>
+  </div>
+  <div class="cul"><strong>"Mi amor"</strong> (my love) used by a stranger is completely normal in Spanish-speaking countries — it's not romantic, it's affectionate and kind. Similarly <strong>"mi cielo"</strong> (my sky), <strong>"mi vida"</strong> (my life), and <strong>"cariño"</strong> (darling) are used between strangers as warm terms of address, especially from older women to younger people.</div>
+
+  <div class="sl">Module 3 Quiz</div>
+  <div class="qc" id="q3">
+    <div class="qhdr"><span class="qbdg">Module 3 Quiz</span></div>
+    <div class="qq">A stranger helps you with your heavy bag. What's the most natural and culturally warm thing to say?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">Lo siento mucho.</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">Mil gracias, es usted muy amable. ¡Que tenga un buen día!</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">¡Hasta luego!</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">¡Buen provecho!</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(4)">Next: Colours →</button>
+</div>
+
+<!-- ══════════════ MODULE 4 ══════════════ -->
+<div class="mod m4" id="mod4">
+  <div class="mhd">
+    <div class="mnum">4</div>
+    <div class="minf">
+      <h2>Los Colores — The Full World of Colour</h2>
+      <p>All colours with pronunciation, gender agreement rules, shade vocabulary, and how colours appear in everyday native speech.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Vocabulary</span>
+    </div>
+  </div>
+
+  <div class="sl">Core Colours — The Essential Twelve</div>
+  <div class="csw">
+    <div class="csw-item"><div class="csw-colour" style="background:#e74c3c;"></div><div class="csw-info"><span class="csw-esp">rojo / roja</span><span class="csw-eng">red</span><span class="csw-pron">ROH-ho</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#3498db;"></div><div class="csw-info"><span class="csw-esp">azul</span><span class="csw-eng">blue</span><span class="csw-pron">ah-SOOL</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#2ecc71;"></div><div class="csw-info"><span class="csw-esp">verde</span><span class="csw-eng">green</span><span class="csw-pron">VER-de</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#f1c40f;"></div><div class="csw-info"><span class="csw-esp">amarillo / amarilla</span><span class="csw-eng">yellow</span><span class="csw-pron">ah-ma-REE-yo</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#e67e22;"></div><div class="csw-info"><span class="csw-esp">naranja</span><span class="csw-eng">orange</span><span class="csw-pron">na-RAN-ha</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#9b59b6;"></div><div class="csw-info"><span class="csw-esp">morado / morada</span><span class="csw-eng">purple</span><span class="csw-pron">mo-RA-do</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#1a1a1a;"></div><div class="csw-info"><span class="csw-esp">negro / negra</span><span class="csw-eng">black</span><span class="csw-pron">NEH-gro</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#f0f0f0;border:1px solid #ddd;"></div><div class="csw-info"><span class="csw-esp">blanco / blanca</span><span class="csw-eng">white</span><span class="csw-pron">BLAN-ko</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#808080;"></div><div class="csw-info"><span class="csw-esp">gris</span><span class="csw-eng">grey</span><span class="csw-pron">grees</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#ff69b4;"></div><div class="csw-info"><span class="csw-esp">rosado / rosa</span><span class="csw-eng">pink</span><span class="csw-pron">ro-SA-do</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#8B4513;"></div><div class="csw-info"><span class="csw-esp">marrón / café</span><span class="csw-eng">brown</span><span class="csw-pron">ma-RRON / ka-FEH</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#ffffcc;border:1px solid #ddd;"></div><div class="csw-info"><span class="csw-esp">crema / beige</span><span class="csw-eng">cream/beige</span><span class="csw-pron">KREH-ma / beige</span></div></div>
+  </div>
+
+  <div class="sl">Extended Colour Vocabulary</div>
+  <div class="csw">
+    <div class="csw-item"><div class="csw-colour" style="background:#c8b4e3;"></div><div class="csw-info"><span class="csw-esp">lila / lavanda</span><span class="csw-eng">lilac/lavender</span><span class="csw-pron">LEE-la</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#40E0D0;"></div><div class="csw-info"><span class="csw-esp">turquesa</span><span class="csw-eng">turquoise</span><span class="csw-pron">toor-KEH-sa</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#C0A020;"></div><div class="csw-info"><span class="csw-esp">dorado / dorada</span><span class="csw-eng">golden</span><span class="csw-pron">do-RA-do</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#C0C0C0;"></div><div class="csw-info"><span class="csw-esp">plateado</span><span class="csw-eng">silver</span><span class="csw-pron">pla-te-A-do</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#FF7F50;"></div><div class="csw-info"><span class="csw-esp">salmón / coral</span><span class="csw-eng">salmon/coral</span><span class="csw-pron">sal-MON</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#800000;"></div><div class="csw-info"><span class="csw-esp">granate / burdeos</span><span class="csw-eng">maroon/burgundy</span><span class="csw-pron">gra-NA-te</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#006400;"></div><div class="csw-info"><span class="csw-esp">verde oscuro</span><span class="csw-eng">dark green</span><span class="csw-pron">VER-de os-KOO-ro</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#87CEEB;"></div><div class="csw-info"><span class="csw-esp">celeste / azul claro</span><span class="csw-eng">sky blue</span><span class="csw-pron">se-LES-te</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#FF1493;"></div><div class="csw-info"><span class="csw-esp">fucsia / magenta</span><span class="csw-eng">fuchsia/magenta</span><span class="csw-pron">FOOK-sya</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#FF4500;"></div><div class="csw-info"><span class="csw-esp">anaranjado</span><span class="csw-eng">orange (adj.)</span><span class="csw-pron">a-na-ran-HA-do</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#191970;"></div><div class="csw-info"><span class="csw-esp">azul marino</span><span class="csw-eng">navy blue</span><span class="csw-pron">a-SOOL ma-REE-no</span></div></div>
+    <div class="csw-item"><div class="csw-colour" style="background:#98FF98;"></div><div class="csw-info"><span class="csw-esp">verde menta</span><span class="csw-eng">mint green</span><span class="csw-pron">VER-de MEN-ta</span></div></div>
+  </div>
+
+  <div class="sl">Shade & Intensity Modifiers</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Modifier</th><th>Meaning</th><th>Pronunciation</th><th>Example</th></tr>
+        <tr><td><strong>claro/clara</strong></td><td>light (shade)</td><td class="pc">KLA-ro</td><td>azul claro = light blue</td></tr>
+        <tr><td><strong>oscuro/oscura</strong></td><td>dark (shade)</td><td class="pc">os-KOO-ro</td><td>verde oscuro = dark green</td></tr>
+        <tr><td><strong>brillante</strong></td><td>bright/shiny</td><td class="pc">bree-YAN-te</td><td>amarillo brillante = bright yellow</td></tr>
+        <tr><td><strong>pálido/pálida</strong></td><td>pale</td><td class="pc">PA-lee-do</td><td>rosa pálido = pale pink</td></tr>
+        <tr><td><strong>vivo/viva</strong></td><td>vivid/vibrant</td><td class="pc">VEE-vo</td><td>rojo vivo = vivid red</td></tr>
+        <tr><td><strong>apagado</strong></td><td>dull/muted</td><td class="pc">a-pa-GA-do</td><td>gris apagado = muted grey</td></tr>
+      </table>
+    </div>
+    <div class="hl b"><strong>Formula:</strong> colour + claro/oscuro → azul claro (light blue), verde oscuro (dark green). Always put the modifier AFTER the colour. In English we say "light blue" — in Spanish it's "azul claro" (blue light).</div>
+  </div>
+
+  <div class="sl">Gender Agreement with Colours — The Full Rules</div>
+  <div class="card">
+    <div class="rb">
+      <h4>Colour Agreement Rules</h4>
+      <ul class="rl">
+        <li><strong>Colours ending in -o:</strong> change to -a for feminine → el bolso <em>rojo</em> / la bolsa <em>roja</em> · negro/negra · blanco/blanca · amarillo/amarilla</li>
+        <li><strong>Colours ending in -e or consonant:</strong> NO change for gender → el vestido <em>verde</em> / la falda <em>verde</em> · un gato <em>gris</em> / una gata <em>gris</em> · azul stays azul</li>
+        <li><strong>Noun colours (naranja, rosa, café, lila):</strong> NEVER change — they're nouns used as colours → el carro <em>naranja</em> / la camisa <em>naranja</em> (no change!)</li>
+        <li><strong>Plural:</strong> add -s to vowel endings, -es to consonant endings → rojos/rojas · verdes · grises · azules</li>
+        <li><strong>Compound colours (azul marino, verde menta):</strong> the whole phrase is invariable → las paredes azul marino (not azul marinos)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Colour Pronunciation — Common Mistakes Fixed</div>
+    <div class="ptxt">
+      <em>rojo</em> → <span class="ipa">ROH-ho</span> — J in Spanish = deep H sound, NOT English J<br>
+      <em>amarillo</em> → <span class="ipa">ah-ma-REE-yo</span> — LL = Y sound: "ah-ma-REE-yo" (not "ah-ma-REE-loh")<br>
+      <em>naranja</em> → <span class="ipa">na-RAN-ha</span> — J again = deep H, and stress on RAN<br>
+      <em>azul</em> → <span class="ipa">ah-SOOL</span> — Z in Latin America = S sound, stress on last syllable<br>
+      <em>gris</em> → <span class="ipa">grees</span> — I sounds like "ee", single syllable: "grees" not "gri-es"<br>
+      <em>marrón</em> → <span class="ipa">ma-RRON</span> — double R rolled! And stress on last syllable
+    </div>
+  </div>
+
+  <div class="sl">Colours in Sentences — Examples Across Contexts</div>
+  <div class="card">
+    <div class="ex"><span class="es">Tengo una falda azul marino y una blusa blanca.</span><span class="en">I have a navy blue skirt and a white blouse.</span><span class="pr">TEN-go OO-na FAL-da ah-SOOL ma-REE-no</span></div>
+    <div class="ex"><span class="es">El cielo está azul claro hoy — me encanta.</span><span class="en">The sky is light blue today — I love it.</span><span class="pr">el SYEH-lo es-TA ah-SOOL KLA-ro OY</span></div>
+    <div class="ex"><span class="es">¿De qué color es tu casa? Es de color crema con ventanas verdes.</span><span class="en">What colour is your house? It is cream-coloured with green windows.</span></div>
+    <div class="ex"><span class="es">Me gustan los vestidos rojos porque son muy elegantes.</span><span class="en">I like red dresses because they are very elegant.</span></div>
+    <div class="ex"><span class="es">Su cabello es negro azabache — absolutamente hermoso.</span><span class="en">Her hair is jet black — absolutely beautiful.</span><span class="pr">a-za-BA-che</span></div>
+    <div class="ex"><span class="es">Las flores del jardín son rosas, amarillas y moradas.</span><span class="en">The flowers in the garden are pink, yellow and purple.</span></div>
+  </div>
+
+  <div class="sl">Native Colour Expressions & Idioms</div>
+  <div class="vg">
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Verlo todo de color rosa</span><span class="vp">ver-LO TO-do de ko-LOR RO-sa</span><span class="vn">To see everything through rose-tinted glasses (be overly optimistic)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Estar en blanco</span><span class="vp">es-TAR en BLAN-ko</span><span class="vn">To go blank / have nothing to say (mind empty)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Ponerse rojo/roja</span><span class="vp">po-NER-se ROH-ho</span><span class="vn">To turn red (from embarrassment)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Tener el pelo de otro color</span><span class="vp">tener el PEH-lo de O-tro ko-LOR</span><span class="vn">To have different standards (lit: to have hair of another colour)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Ver negro</span><span class="vp">ver NEH-gro</span><span class="vn">To see things darkly / feel hopeless</span></div>
+    <div class="vc"><span class="ve">Expression</span><span class="vs">¡Qué colores tan bonitos!</span><span class="vp">ke ko-LO-res tan bo-NEE-tos</span><span class="vn">What beautiful colours!</span></div>
+  </div>
+
+  <div class="sl">Conversation — Shopping for Clothes (Colours in Action)</div>
+  <div class="scn">
+    <div class="st2">👗 Scene: In a clothing store — asking about colours</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora/Sales assistant</div>Buenas tardes. ¿Le puedo ayudar en algo? <div class="tr">(Good afternoon. Can I help you with anything?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, gracias. Estoy buscando un vestido para una boda. ¿Lo tienen en azul marino o verde esmeralda? <div class="tr">(Yes, thank you. I'm looking for a dress for a wedding. Do you have it in navy blue or emerald green?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>Sí, claro. Tenemos este modelo en azul marino, verde botella y también en burdeos. ¿Cuál le gusta más? <div class="tr">(Yes, of course. We have this style in navy blue, bottle green and also burgundy. Which do you like most?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Hmm, me encanta el azul marino. ¿Tienen mi talla? Soy la treinta y ocho. <div class="tr">(Hmm, I love the navy blue. Do you have my size? I'm a 38.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Vendedora</div>Déjeme revisar… Sí, tenemos la treinta y ocho en azul marino. ¿Desea probárselo? <div class="tr">(Let me check… Yes, we have a 38 in navy blue. Would you like to try it on?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, por favor. ¡Qué bonito el color! Me recuerda al mar. <div class="tr">(Yes, please. What a beautiful colour! It reminds me of the sea.)</div></div>
+  </div>
+
+  <div class="sl">Module 4 Quiz</div>
+  <div class="qc" id="q4">
+    <div class="qhdr"><span class="qbdg">Module 4 Quiz</span></div>
+    <div class="qq">How do you say "a white shirt" — which form is correct? (camisa = feminine noun)</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">una camisa blanco</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">una camisa blanca</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">un camisa blanca</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">una camisa blanc</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(5)">Next: Family →</button>
+</div>
+
+<!-- ══════════════ MODULE 5 ══════════════ -->
+<div class="mod m5" id="mod5">
+  <div class="mhd">
+    <div class="mnum">5</div>
+    <div class="minf">
+      <h2>La Familia — Family Vocabulary, Deep & Wide</h2>
+      <p>Immediate and extended family, relationships, affectionate terms, and how Spanish-speaking families actually talk about each other.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~32 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Vocabulary</span>
+    </div>
+  </div>
+
+  <div class="sl">Immediate Family — La Familia Nuclear</div>
+  <div class="ftree">
+    <h4>👨‍👩‍👧‍👦 Immediate Family Members</h4>
+    <div class="frow">
+      <div class="fcard"><span class="fc-emoji">👨</span><span class="fc-esp">el padre</span><span class="fc-eng">father</span><span class="fc-pron">el PA-dre</span><span class="fc-dim">papá / papi</span></div>
+      <div class="fcard"><span class="fc-emoji">👩</span><span class="fc-esp">la madre</span><span class="fc-eng">mother</span><span class="fc-pron">la MA-dre</span><span class="fc-dim">mamá / mami</span></div>
+      <div class="fcard"><span class="fc-emoji">👦</span><span class="fc-esp">el hermano</span><span class="fc-eng">brother</span><span class="fc-pron">el er-MA-no</span><span class="fc-dim">hermanito</span></div>
+      <div class="fcard"><span class="fc-emoji">👧</span><span class="fc-esp">la hermana</span><span class="fc-eng">sister</span><span class="fc-pron">la er-MA-na</span><span class="fc-dim">hermanita</span></div>
+      <div class="fcard"><span class="fc-emoji">👶</span><span class="fc-esp">el bebé / la bebé</span><span class="fc-eng">baby</span><span class="fc-pron">el be-BEH</span><span class="fc-dim">bebito/a</span></div>
+      <div class="fcard"><span class="fc-emoji">🧒</span><span class="fc-esp">el hijo / la hija</span><span class="fc-eng">son / daughter</span><span class="fc-pron">el EE-ho / la EE-ha</span><span class="fc-dim">hijito/a</span></div>
+      <div class="fcard"><span class="fc-emoji">👫</span><span class="fc-esp">los padres</span><span class="fc-eng">parents</span><span class="fc-pron">los PA-dres</span><span class="fc-dim">—</span></div>
+      <div class="fcard"><span class="fc-emoji">👭</span><span class="fc-esp">los hermanos</span><span class="fc-eng">siblings</span><span class="fc-pron">los er-MA-nos</span><span class="fc-dim">—</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Extended Family — La Familia Extendida</div>
+  <div class="ftree">
+    <h4>👴👵 Grandparents, Aunts, Uncles & More</h4>
+    <div class="frow">
+      <div class="fcard"><span class="fc-emoji">👴</span><span class="fc-esp">el abuelo</span><span class="fc-eng">grandfather</span><span class="fc-pron">el ah-BWE-lo</span><span class="fc-dim">abuelito</span></div>
+      <div class="fcard"><span class="fc-emoji">👵</span><span class="fc-esp">la abuela</span><span class="fc-eng">grandmother</span><span class="fc-pron">la ah-BWE-la</span><span class="fc-dim">abuelita</span></div>
+      <div class="fcard"><span class="fc-emoji">👨‍💼</span><span class="fc-esp">el tío</span><span class="fc-eng">uncle</span><span class="fc-pron">el TEE-o</span><span class="fc-dim">tío</span></div>
+      <div class="fcard"><span class="fc-emoji">👩‍💼</span><span class="fc-esp">la tía</span><span class="fc-eng">aunt</span><span class="fc-pron">la TEE-a</span><span class="fc-dim">tía</span></div>
+      <div class="fcard"><span class="fc-emoji">🧒</span><span class="fc-esp">el primo</span><span class="fc-eng">cousin (m)</span><span class="fc-pron">el PREE-mo</span><span class="fc-dim">primito</span></div>
+      <div class="fcard"><span class="fc-emoji">👧</span><span class="fc-esp">la prima</span><span class="fc-eng">cousin (f)</span><span class="fc-pron">la PREE-ma</span><span class="fc-dim">primita</span></div>
+      <div class="fcard"><span class="fc-emoji">🧒</span><span class="fc-esp">el sobrino</span><span class="fc-eng">nephew</span><span class="fc-pron">el so-BREE-no</span><span class="fc-dim">—</span></div>
+      <div class="fcard"><span class="fc-emoji">👧</span><span class="fc-esp">la sobrina</span><span class="fc-eng">niece</span><span class="fc-pron">la so-BREE-na</span><span class="fc-dim">—</span></div>
+    </div>
+  </div>
+
+  <div class="sl">In-Laws & Step-Family</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th></tr>
+        <tr><td><strong>el suegro / la suegra</strong></td><td>father-in-law / mother-in-law</td><td class="pc">SWE-gro / SWE-gra</td></tr>
+        <tr><td><strong>el yerno</strong></td><td>son-in-law</td><td class="pc">YER-no</td></tr>
+        <tr><td><strong>la nuera</strong></td><td>daughter-in-law</td><td class="pc">NWE-ra</td></tr>
+        <tr><td><strong>el cuñado / la cuñada</strong></td><td>brother/sister-in-law</td><td class="pc">koo-NYA-do</td></tr>
+        <tr><td><strong>el padrastro / la madrastra</strong></td><td>stepfather / stepmother</td><td class="pc">pa-DRAS-tro / ma-DRAS-tra</td></tr>
+        <tr><td><strong>el hermanastro / la hermanastra</strong></td><td>stepbrother / stepsister</td><td class="pc">er-ma-NAS-tro</td></tr>
+        <tr><td><strong>el hijastro / la hijastra</strong></td><td>stepson / stepdaughter</td><td class="pc">ee-HAS-tro</td></tr>
+        <tr><td><strong>el medio hermano / la media hermana</strong></td><td>half-brother / half-sister</td><td class="pc">ME-dyo er-MA-no</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Relationship Vocabulary</div>
+  <div class="vg">
+    <div class="vc"><span class="ve">Spouse (m)</span><span class="vs">el esposo / el marido</span><span class="vp">es-PO-so / ma-REE-do</span><span class="vn">husband</span></div>
+    <div class="vc"><span class="ve">Spouse (f)</span><span class="vs">la esposa / la mujer</span><span class="vp">es-PO-sa</span><span class="vn">wife</span></div>
+    <div class="vc"><span class="ve">Boyfriend</span><span class="vs">el novio</span><span class="vp">NO-vyo</span><span class="vn">also = fiancé!</span></div>
+    <div class="vc"><span class="ve">Girlfriend</span><span class="vs">la novia</span><span class="vp">NO-vya</span><span class="vn">also = fiancée!</span></div>
+    <div class="vc"><span class="ve">Partner (m/f)</span><span class="vs">el/la pareja</span><span class="vp">pa-RE-ha</span><span class="vn">modern, neutral</span></div>
+    <div class="vc"><span class="ve">Best friend</span><span class="vs">el/la mejor amigo/a</span><span class="vp">me-HOR a-MEE-go</span><span class="vn">closest friend</span></div>
+    <div class="vc"><span class="ve">Godfather</span><span class="vs">el padrino</span><span class="vp">pa-DREE-no</span><span class="vn">also: wedding sponsor</span></div>
+    <div class="vc"><span class="ve">Godmother</span><span class="vs">la madrina</span><span class="vp">ma-DREE-na</span><span class="vn">very important role</span></div>
+    <div class="vc"><span class="ve">Godson/daughter</span><span class="vs">el ahijado / la ahijada</span><span class="vp">ah-ee-HA-do</span><span class="vn">godchild</span></div>
+    <div class="vc"><span class="ve">Single</span><span class="vs">soltero/soltera</span><span class="vp">sol-TE-ro</span><span class="vn">unmarried</span></div>
+    <div class="vc"><span class="ve">Married</span><span class="vs">casado/casada</span><span class="vp">ka-SA-do</span><span class="vn">married</span></div>
+    <div class="vc"><span class="ve">Divorced</span><span class="vs">divorciado/a</span><span class="vp">dee-vor-SYA-do</span><span class="vn">divorced</span></div>
+  </div>
+
+  <div class="sl">Affectionate & Diminutive Terms — How Families Really Talk</div>
+  <div class="card">
+    <p style="margin-bottom:.8rem;">Spanish families use <strong>diminutives</strong> (adding -ito/-ita) constantly to express affection. This is deeply cultural and makes your Spanish sound warm and natural!</p>
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Base word</th><th>Diminutive</th><th>Meaning / Feel</th><th>Usage</th></tr>
+        <tr><td>mamá</td><td><strong>mami / mamaíta</strong></td><td>mommy / dearest mom</td><td>Children → mothers always</td></tr>
+        <tr><td>papá</td><td><strong>papi / papaíto</strong></td><td>daddy / dearest dad</td><td>Children → fathers always</td></tr>
+        <tr><td>abuela</td><td><strong>abuelita</strong></td><td>grandma (beloved)</td><td>Very warm — standard in LatAm</td></tr>
+        <tr><td>abuelo</td><td><strong>abuelito</strong></td><td>grandpa (beloved)</td><td>Very warm — standard in LatAm</td></tr>
+        <tr><td>hermana</td><td><strong>hermanita</strong></td><td>little/dear sister</td><td>Among siblings, endearing</td></tr>
+        <tr><td>hermano</td><td><strong>hermanito</strong></td><td>little/dear brother</td><td>Among siblings</td></tr>
+        <tr><td>hijo/hija</td><td><strong>hijito/hijita</strong></td><td>dear little son/daughter</td><td>Parents to young children</td></tr>
+        <tr><td>tía</td><td><strong>tita / tití</strong></td><td>auntie (very warm)</td><td>Children to beloved aunts</td></tr>
+      </table>
+    </div>
+    <div class="cul">In Latin American culture, <strong>mija</strong> (from "mi hija" = my daughter) and <strong>mijo</strong> (from "mi hijo" = my son) are used as terms of endearment by older people to ANYONE younger — not just their own children. If a neighbour calls you "mija," it means they adore you!</div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Family Vocabulary Pronunciation Guide</div>
+    <div class="ptxt">
+      <em>familia</em> → <span class="ipa">fa-MEE-lya</span> — 4 syllables: fa-MI-lia, with LI+A blending into "lya"<br>
+      <em>abuelo/abuela</em> → <span class="ipa">ah-BWE-lo / ah-BWE-la</span> — the UE is a diphthong: "ah-BWEHlo"<br>
+      <em>hermano</em> → <span class="ipa">er-MA-no</span> — H is SILENT! Starts with ER sound<br>
+      <em>hijo/hija</em> → <span class="ipa">EE-ho / EE-ha</span> — H silent, J = deep H: "EE-ho" not "ee-JO"<br>
+      <em>tío/tía</em> → <span class="ipa">TEE-o / TEE-ah</span> — each vowel is separate: TEE-oh, TEE-ah (2 syllables each)
+    </div>
+  </div>
+
+  <div class="sl">Talking About Your Family — Key Sentences</div>
+  <div class="card">
+    <div class="ex"><span class="es">Tengo una familia grande. Somos siete en total.</span><span class="en">I have a big family. We are seven in total.</span><span class="pr">TE-ngo OO-na fa-MEE-lya GRAN-de</span></div>
+    <div class="ex"><span class="es">Mi madre se llama Rosa y mi padre se llama Carlos.</span><span class="en">My mother is named Rosa and my father is named Carlos.</span></div>
+    <div class="ex"><span class="es">Tengo dos hermanos mayores y una hermana menor.</span><span class="en">I have two older brothers and one younger sister.</span><span class="pr">ma-YO-res / me-NOR</span></div>
+    <div class="ex"><span class="es">Mis abuelos maternos viven en el campo.</span><span class="en">My maternal grandparents live in the countryside.</span><span class="pr">ma-TER-nos</span></div>
+    <div class="ex"><span class="es">Soy hija única — no tengo hermanos.</span><span class="en">I am an only child — I have no siblings.</span><span class="pr">EE-ha OO-nee-ka</span></div>
+    <div class="ex"><span class="es">Mi prima favorita vive en Madrid. La quiero muchísimo.</span><span class="en">My favourite cousin lives in Madrid. I love her so much.</span></div>
+  </div>
+
+  <div class="sl">Module 5 Quiz</div>
+  <div class="qc" id="q5">
+    <div class="qhdr"><span class="qbdg">Module 5 Quiz</span></div>
+    <div class="qq">An older woman at the market calls you "mija" — what does this mean?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">She thinks you are her biological daughter</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">It is an affectionate term of endearment — she likes you!</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">It is an insult in disguise</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">She is confused about who you are</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(6)">Next: Body Parts →</button>
+</div>
+
+<!-- ══════════════ MODULE 6 ══════════════ -->
+<div class="mod m6" id="mod6">
+  <div class="mhd">
+    <div class="mnum">6</div>
+    <div class="minf">
+      <h2>El Cuerpo Humano — The Human Body</h2>
+      <p>Head to toe: every body part with pronunciation, gender, useful expressions, and how body vocabulary appears in idioms and daily speech.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Vocabulary</span>
+    </div>
+  </div>
+
+  <div class="sl">The Head — La Cabeza</div>
+  <div class="pb">
+    <div class="pt">🧠 Head & Face Vocabulary</div>
+    <div class="pg2">
+      <div class="pi"><span class="pe">🧠</span><span class="ps">la cabeza</span><span class="pn">head</span><span class="pp">ka-BE-sa</span></div>
+      <div class="pi"><span class="pe">💆</span><span class="ps">el cerebro</span><span class="pn">brain</span><span class="pp">se-RE-bro</span></div>
+      <div class="pi"><span class="pe">😊</span><span class="ps">la cara</span><span class="pn">face</span><span class="pp">KA-ra</span></div>
+      <div class="pi"><span class="pe">👀</span><span class="ps">el ojo / los ojos</span><span class="pn">eye / eyes</span><span class="pp">O-ho</span></div>
+      <div class="pi"><span class="pe">👃</span><span class="ps">la nariz</span><span class="pn">nose</span><span class="pp">na-REES</span></div>
+      <div class="pi"><span class="pe">👂</span><span class="ps">la oreja / el oído</span><span class="pn">ear (outer/inner)</span><span class="pp">o-RE-ha</span></div>
+      <div class="pi"><span class="pe">👄</span><span class="ps">la boca</span><span class="pn">mouth</span><span class="pp">BO-ka</span></div>
+      <div class="pi"><span class="pe">😁</span><span class="ps">los dientes</span><span class="pn">teeth</span><span class="pp">DYEN-tes</span></div>
+      <div class="pi"><span class="pe">😛</span><span class="ps">la lengua</span><span class="pn">tongue</span><span class="pp">LEN-gwa</span></div>
+      <div class="pi"><span class="pe">🫦</span><span class="ps">los labios</span><span class="pn">lips</span><span class="pp">LA-byos</span></div>
+      <div class="pi"><span class="pe">😮</span><span class="ps">la barbilla / el mentón</span><span class="pn">chin</span><span class="pp">bar-BEE-ya</span></div>
+      <div class="pi"><span class="pe">🧔</span><span class="ps">el cabello / el pelo</span><span class="pn">hair (head)</span><span class="pp">ka-BE-yo / PE-lo</span></div>
+      <div class="pi"><span class="pe">🙈</span><span class="ps">la frente</span><span class="pn">forehead</span><span class="pp">FREN-te</span></div>
+      <div class="pi"><span class="pe">😶</span><span class="ps">la mejilla</span><span class="pn">cheek</span><span class="pp">me-HEE-ya</span></div>
+      <div class="pi"><span class="pe">🦷</span><span class="ps">la encía</span><span class="pn">gum (teeth)</span><span class="pp">en-SEE-a</span></div>
+      <div class="pi"><span class="pe">🧣</span><span class="ps">el cuello</span><span class="pn">neck</span><span class="pp">KWE-yo</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Torso & Core — El Torso</div>
+  <div class="body-wrap">
+    <div class="body-list">
+      <h4 style="color:var(--lil-d);">🫀 Front of Body</h4>
+      <div class="bl"><span class="bl-esp">el hombro<span class="bl-pron">OM-bro</span></span><span class="bl-eng">shoulder</span></div>
+      <div class="bl"><span class="bl-esp">el pecho<span class="bl-pron">PE-cho</span></span><span class="bl-eng">chest</span></div>
+      <div class="bl"><span class="bl-esp">el corazón<span class="bl-pron">ko-ra-SON</span></span><span class="bl-eng">heart</span></div>
+      <div class="bl"><span class="bl-esp">el estómago<span class="bl-pron">es-TO-ma-go</span></span><span class="bl-eng">stomach</span></div>
+      <div class="bl"><span class="bl-esp">el abdomen<span class="bl-pron">ab-DO-men</span></span><span class="bl-eng">abdomen</span></div>
+      <div class="bl"><span class="bl-esp">la cintura<span class="bl-pron">seen-TOO-ra</span></span><span class="bl-eng">waist</span></div>
+      <div class="bl"><span class="bl-esp">la cadera<span class="bl-pron">ka-DE-ra</span></span><span class="bl-eng">hip</span></div>
+      <div class="bl"><span class="bl-esp">el ombligo<span class="bl-pron">om-BLEE-go</span></span><span class="bl-eng">belly button</span></div>
+    </div>
+    <div class="body-list">
+      <h4 style="color:var(--pnk-d);">🫁 Internal & Back</h4>
+      <div class="bl"><span class="bl-esp">la espalda<span class="bl-pron">es-PAL-da</span></span><span class="bl-eng">back</span></div>
+      <div class="bl"><span class="bl-esp">el pulmón<span class="bl-pron">pool-MON</span></span><span class="bl-eng">lung</span></div>
+      <div class="bl"><span class="bl-esp">el hígado<span class="bl-pron">EE-ga-do</span></span><span class="bl-eng">liver</span></div>
+      <div class="bl"><span class="bl-esp">el riñón<span class="bl-pron">ree-NYON</span></span><span class="bl-eng">kidney</span></div>
+      <div class="bl"><span class="bl-esp">la columna<span class="bl-pron">ko-LOOM-na</span></span><span class="bl-eng">spine</span></div>
+      <div class="bl"><span class="bl-esp">el hueso<span class="bl-pron">WE-so</span></span><span class="bl-eng">bone</span></div>
+      <div class="bl"><span class="bl-esp">el músculo<span class="bl-pron">MOOS-koo-lo</span></span><span class="bl-eng">muscle</span></div>
+      <div class="bl"><span class="bl-esp">la piel<span class="bl-pron">PYEL</span></span><span class="bl-eng">skin</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Arms, Hands & Legs — Brazos, Manos y Piernas</div>
+  <div class="body-wrap">
+    <div class="body-list">
+      <h4 style="color:var(--blu-d);">💪 Arms & Hands</h4>
+      <div class="bl"><span class="bl-esp">el brazo<span class="bl-pron">BRA-so</span></span><span class="bl-eng">arm</span></div>
+      <div class="bl"><span class="bl-esp">el codo<span class="bl-pron">KO-do</span></span><span class="bl-eng">elbow</span></div>
+      <div class="bl"><span class="bl-esp">la muñeca<span class="bl-pron">moo-NYE-ka</span></span><span class="bl-eng">wrist (also = doll!)</span></div>
+      <div class="bl"><span class="bl-esp">la mano<span class="bl-pron">MA-no</span></span><span class="bl-eng">hand (feminine!)</span></div>
+      <div class="bl"><span class="bl-esp">el dedo<span class="bl-pron">DE-do</span></span><span class="bl-eng">finger</span></div>
+      <div class="bl"><span class="bl-esp">el pulgar<span class="bl-pron">pool-GAR</span></span><span class="bl-eng">thumb</span></div>
+      <div class="bl"><span class="bl-esp">la uña<span class="bl-pron">OO-nya</span></span><span class="bl-eng">fingernail</span></div>
+      <div class="bl"><span class="bl-esp">la palma<span class="bl-pron">PAL-ma</span></span><span class="bl-eng">palm of hand</span></div>
+    </div>
+    <div class="body-list">
+      <h4 style="color:var(--lil-d);">🦵 Legs & Feet</h4>
+      <div class="bl"><span class="bl-esp">la pierna<span class="bl-pron">PYER-na</span></span><span class="bl-eng">leg</span></div>
+      <div class="bl"><span class="bl-esp">la rodilla<span class="bl-pron">ro-DEE-ya</span></span><span class="bl-eng">knee</span></div>
+      <div class="bl"><span class="bl-esp">el muslo<span class="bl-pron">MOOS-lo</span></span><span class="bl-eng">thigh</span></div>
+      <div class="bl"><span class="bl-esp">la pantorrilla<span class="bl-pron">pan-to-RREE-ya</span></span><span class="bl-eng">calf</span></div>
+      <div class="bl"><span class="bl-esp">el tobillo<span class="bl-pron">to-BEE-yo</span></span><span class="bl-eng">ankle</span></div>
+      <div class="bl"><span class="bl-esp">el pie<span class="bl-pron">PYEH</span></span><span class="bl-eng">foot</span></div>
+      <div class="bl"><span class="bl-esp">el talón<span class="bl-pron">ta-LON</span></span><span class="bl-eng">heel</span></div>
+      <div class="bl"><span class="bl-esp">el dedo del pie<span class="bl-pron">DE-do del PYEH</span></span><span class="bl-eng">toe</span></div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Body Part Pronunciation — Tricky Ones</div>
+    <div class="ptxt">
+      <em>ojo/ojos</em> → <span class="ipa">O-ho / O-hos</span> — J = deep H, O is pure "oh"<br>
+      <em>oreja</em> → <span class="ipa">o-RE-ha</span> — 3 syllables, J = H: "o-REH-ha". Not "aw-REJ-ah"!<br>
+      <em>rodilla</em> → <span class="ipa">ro-DEE-ya</span> — LL = Y sound: "ro-DEE-ya" not "ro-DIL-ah"<br>
+      <em>muñeca</em> → <span class="ipa">moo-NYE-ka</span> — Ñ = "ny" sound: "moo-NYEH-ka"<br>
+      <em>hombro</em> → <span class="ipa">OM-bro</span> — H silent! Starts with OM. 2 syllables.<br>
+      <em>tobillo</em> → <span class="ipa">to-BEE-yo</span> — double LL = Y: "to-BEE-yo" not "to-BIL-oh"
+    </div>
+  </div>
+
+  <div class="sl">Saying You're in Pain — Tengo dolor de...</div>
+  <div class="card">
+    <p style="margin-bottom:.8rem;">The key structure: <strong>Me duele + body part (singular)</strong> or <strong>Me duelen + body part (plural)</strong></p>
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Spanish</th><th>English</th><th>Pronunciation</th></tr>
+        <tr><td><strong>Me duele la cabeza.</strong></td><td>My head hurts. / I have a headache.</td><td class="pc">me DWE-le la ka-BE-sa</td></tr>
+        <tr><td><strong>Me duele el estómago.</strong></td><td>My stomach hurts.</td><td class="pc">me DWE-le el es-TO-ma-go</td></tr>
+        <tr><td><strong>Me duelen los pies.</strong></td><td>My feet hurt. (plural → duelen)</td><td class="pc">me DWE-len los PYES</td></tr>
+        <tr><td><strong>Tengo dolor de garganta.</strong></td><td>I have a sore throat.</td><td class="pc">DOH-lor de gar-GAN-ta</td></tr>
+        <tr><td><strong>Me duele la espalda.</strong></td><td>My back hurts.</td><td class="pc">me DWE-le la es-PAL-da</td></tr>
+        <tr><td><strong>Tengo el tobillo torcido.</strong></td><td>I have a twisted ankle.</td><td class="pc">tor-SEE-do</td></tr>
+      </table>
+    </div>
+    <div class="hl"><strong>Grammar note:</strong> <em>Me duele</em> works like "gustar" — the BODY PART is the subject. Say "me duele <em>la cabeza</em>" (my head hurts me), NOT "duelo mi cabeza." Single body part = <strong>duele</strong>; multiple = <strong>duelen</strong>.</div>
+  </div>
+
+  <div class="sl">Body Part Idioms — Native Spanish Expressions</div>
+  <div class="vg">
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">¡Me duele la cabeza con tanto ruido!</span><span class="vp">KA-be-sa</span><span class="vn">This noise is giving me a headache!</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Tienes buen ojo para la moda.</span><span class="vp">bwen O-ho</span><span class="vn">You have a good eye for fashion.</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Hablar hasta por los codos</span><span class="vp">KO-dos</span><span class="vn">To talk non-stop (lit: talk through elbows)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Meter la pata</span><span class="vp">la PA-ta</span><span class="vn">To put your foot in it / make a blunder</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">No tener pelos en la lengua</span><span class="vp">PE-los en la LEN-gwa</span><span class="vn">To be very direct/blunt (lit: no hair on tongue)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Costó un ojo de la cara</span><span class="vp">OS-to oon O-ho</span><span class="vn">It cost an arm and a leg (lit: an eye of the face)</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Darle la espalda a alguien</span><span class="vp">es-PAL-da</span><span class="vn">To turn your back on someone</span></div>
+    <div class="vc"><span class="ve">Idiom</span><span class="vs">Estar en los huesos</span><span class="vp">WE-sos</span><span class="vn">To be skin and bones (very thin)</span></div>
+  </div>
+
+  <div class="sl">Module 6 Quiz</div>
+  <div class="qc" id="q6">
+    <div class="qhdr"><span class="qbdg">Module 6 Quiz</span></div>
+    <div class="qq">How do you say "My feet hurt" in Spanish? (feet = plural, los pies)</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">Me duele los pies.</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">Me duelen los pies.</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Mis pies duelen.</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Tengo duele los pies.</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(7)">Next: Body & Family Convos →</button>
+</div>
+
+<!-- ══════════════ MODULE 7 ══════════════ -->
+<div class="mod m7" id="mod7">
+  <div class="mhd">
+    <div class="mnum">7</div>
+    <div class="minf">
+      <h2>Body & Family in Real Conversations</h2>
+      <p>4 detailed dialogues using body parts and family vocabulary in medical, personal, beauty, and social contexts.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Applied Practice</span>
+    </div>
+  </div>
+
+  <div class="sl">Context 1 — At the Doctor's (Medical — Formal)</div>
+  <div class="scn">
+    <div class="st2">🏥 Scene: At a clinic — describing symptoms to the doctor</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Doctor/a</div>Buenos días. ¿Cómo está usted hoy? ¿Qué le trae por aquí? <div class="tr">(Good morning. How are you today? What brings you here?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Buenos días, doctor. No me siento muy bien. Me duele mucho la cabeza y tengo dolor de garganta desde hace tres días. <div class="tr">(Good morning, doctor. I don't feel very well. My head hurts a lot and I have had a sore throat for three days.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Doctor/a</div>Entiendo. ¿Tiene fiebre? ¿Le duelen los oídos también? <div class="tr">(I understand. Do you have a fever? Do your ears hurt too?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, creo que sí tengo un poco de fiebre. Y también me duelen los ojos y me duele la espalda. Me siento muy cansada. <div class="tr">(Yes, I think I do have a little fever. And also my eyes hurt and my back hurts. I feel very tired.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Doctor/a</div>Bien. Voy a revisarle la garganta. Abra la boca, por favor. Diga "ahhh". <div class="tr">(Good. I am going to check your throat. Open your mouth, please. Say "ahhh".)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Ahhh... ¿Qué tiene, doctor? ¿Es grave? <div class="tr">(Ahhh... What do I have, doctor? Is it serious?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Doctor/a</div>Tranquila, no es nada grave. Tiene una infección leve. Le voy a recetar antibióticos y necesita descansar mucho. Tome bastante agua. <div class="tr">(Don't worry, it's nothing serious. You have a mild infection. I am going to prescribe antibiotics and you need to rest a lot. Drink plenty of water.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Muchas gracias, doctor. ¿Cuánto tiempo debo tomar los medicamentos? <div class="tr">(Thank you very much, doctor. How long should I take the medication?)</div></div>
+  </div>
+  <div class="hl p"><strong>Key expressions:</strong> <em>desde hace tres días</em> = "for three days" (present perfect structure). <em>¿Es grave?</em> = "Is it serious?" — very useful at the doctor! <em>Tranquila</em> = "don't worry/calm down" — feminine form used because Amina is female.</div>
+
+  <div class="sl">Context 2 — At the Hair Salon (Beauty — Casual)</div>
+  <div class="scn">
+    <div class="st2">💇 Scene: At a hair salon — native casual conversation</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Estilista/Stylist</div>¡Hola, mi amor! ¿Qué vamos a hacer hoy con ese cabello tan lindo? <div class="tr">(Hi, my love! What are we going to do today with that beautiful hair?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Hola! Quiero cortarme el cabello — sólo las puntas, por favor. Y también quiero que me arreglen las cejas y las uñas. <div class="tr">(Hi! I want to cut my hair — just the tips, please. And I also want my eyebrows and nails done.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Estilista</div>¡Claro! Tienes el cabello muy grueso y sano. ¿De qué color son tus ojos? ¡Ay, son marrones preciosos! <div class="tr">(Of course! You have very thick and healthy hair. What colour are your eyes? Oh, they are beautiful brown!)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Gracias! Oye, ¿me podrías hacer también un tratamiento para que el cabello quede más suave? <div class="tr">(Thank you! Hey, could you also do a treatment for me to make my hair softer?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Estilista</div>Sí, tenemos una mascarilla de proteínas que está buenísima. ¿Te duele el cuero cabelludo? A veces con el cabello grueso puede doler. <div class="tr">(Yes, we have a protein mask that is amazing. Does your scalp hurt? Sometimes with thick hair it can hurt.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Un poco la verdad, especialmente en la parte de arriba de la cabeza. Pero puedes seguir, no me molesta mucho. <div class="tr">(A little honestly, especially on the top of the head. But you can continue, it doesn't bother me much.)</div></div>
+  </div>
+  <div class="cul"><strong>Body parts at the salon:</strong> <em>cuero cabelludo</em> = scalp · <em>las puntas</em> = hair tips · <em>las cejas</em> = eyebrows · <em>las pestañas</em> = eyelashes · <em>las uñas</em> = nails. These are essential vocabulary for any girl navigating beauty services in Spanish!</div>
+
+  <div class="sl">Context 3 — Talking About Family at Dinner</div>
+  <div class="scn">
+    <div class="st2">🍽 Scene: Family dinner conversation — mixed formal/casual</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuela Rosa</div>Amina, cuéntame de tu familia. ¿Cuántos hermanos tienes? <div class="tr">(Amina, tell me about your family. How many siblings do you have?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Bueno, abuelita, tengo una hermana mayor y un hermano menor. Mi hermana vive en Nairobi con su esposo y sus dos hijos. <div class="tr">(Well, grandma, I have one older sister and one younger brother. My sister lives in Nairobi with her husband and her two children.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Tía Carmen</div>¡Ay qué bonito! ¿Y cómo se llaman tus sobrinos? Deben ser tan tiernos. <div class="tr">(Oh how lovely! And what are your niece and nephew called? They must be so cute.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>La mayor se llama Zara — tiene cinco años. ¡Tiene los ojos enormes y el cabello rizado igual que mi hermana! El menor se llama Kojo, tiene dos años. <div class="tr">(The older one is called Zara — she is five years old. She has enormous eyes and curly hair just like my sister! The younger one is called Kojo, he is two years old.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Abuela Rosa</div>¿Y tus padres? ¿Están bien de salud? <div class="tr">(And your parents? Are they in good health?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, gracias a Dios. Mi mamá dice que le duelen las rodillas a veces, por la edad. Pero en general están muy bien. Mi papá todavía trabaja y mi mamá cuida el jardín. <div class="tr">(Yes, thank God. My mom says her knees hurt sometimes, with age. But in general they are very well. My dad still works and my mom takes care of the garden.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Tía Carmen</div>¡Qué lindo! Dios les dé mucha salud. Y a ti también, mija. <div class="tr">(How lovely! May God give them good health. And you too, dear.)</div></div>
+  </div>
+
+  <div class="sl">Context 4 — Describing a Person's Appearance (Colours + Body)</div>
+  <div class="scn">
+    <div class="st2">🔍 Scene: Describing someone to help find them at an airport</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Oficial/Officer</div>Señorita, ¿a quién busca usted? <div class="tr">(Miss, who are you looking for?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Busco a mi tía. Se llama Fatima. No la veo por ningún lado. <div class="tr">(I'm looking for my aunt. Her name is Fatima. I can't see her anywhere.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Oficial</div>¿Puede describirla? ¿Cómo es físicamente? <div class="tr">(Can you describe her? What does she look like physically?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí. Es alta y delgada. Tiene el cabello negro y muy rizado, que le llega a los hombros. Tiene los ojos oscuros y la piel morena. Hoy lleva una chaqueta azul marino y un bolso rojo grande. <div class="tr">(Yes. She is tall and slim. She has black, very curly hair that reaches her shoulders. She has dark eyes and brown skin. Today she is wearing a navy blue jacket and a large red bag.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Oficial</div>Muy bien. ¿Tiene usted el número de su teléfono? <div class="tr">(Very good. Do you have her phone number?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, aquí lo tiene. Muchas gracias por su ayuda, señor. <div class="tr">(Yes, here it is. Thank you very much for your help, sir.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Oficial</div>Con mucho gusto. En un momento la localizamos. <div class="tr">(With great pleasure. We will locate her in a moment.)</div></div>
+  </div>
+  <div class="hl b"><strong>Appearance vocabulary from this dialogue:</strong> alta/delgada (tall/slim) · cabello rizado (curly hair) · que le llega a los hombros (that reaches her shoulders) · piel morena (brown/dark skin) · ojos oscuros (dark eyes). These are golden phrases for describing people!</div>
+
+  <div class="sl">Module 7 Quiz</div>
+  <div class="qc" id="q7">
+    <div class="qhdr"><span class="qbdg">Module 7 Quiz</span></div>
+    <div class="qq">How do you say "My back has been hurting for two days" in Spanish?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q7',this,'w')">Mi espalda duele por dos días.</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">Me duele la espalda desde hace dos días.</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">Tengo mi espalda duele dos días.</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">La espalda me está duele.</button>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+  <button class="nb2" onclick="go(8)">Next: Full Mixed Conversations →</button>
+</div>
+
+<!-- ══════════════ MODULE 8 ══════════════ -->
+<div class="mod m8" id="mod8">
+  <div class="mhd">
+    <div class="mnum">8</div>
+    <div class="minf">
+      <h2>Full Mixed Conversations — Everything Together</h2>
+      <p>Long, rich dialogues combining greetings, polite phrases, colours, family and body — real life conversations that use it ALL.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~32 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Mastery</span>
+    </div>
+  </div>
+
+  <div class="sl">Mega Conversation 1 — Video Call with Family</div>
+  <div class="scn">
+    <div class="st2">📱 Scene: Amina video-calls her mother after a tough week — long natural conversation using ALL topics</div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mamá</div>¡Hija! ¡Qué alegría verte! Tenía días que no sabía nada de ti. ¿Cómo estás, mi amor? <div class="tr">(Daughter! What a joy to see you! It had been days since I had news from you. How are you, my love?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Mamá, qué bueno verte! Lo siento, ha sido una semana muy ocupada. Estoy bien, aunque me duele un poco la cabeza hoy. ¿Y tú, cómo estás? ¿Cómo están todos en casa? <div class="tr">(Mom, so good to see you! Sorry, it's been a very busy week. I'm fine, though my head hurts a little today. And you, how are you? How is everyone at home?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mamá</div>Todos bien, gracias a Dios. Tu papá tiene un poco de dolor de espalda — ya sabes, la edad. Y tu hermanito Kofi pregunta por ti todos los días. Dice que lo llames. <div class="tr">(Everyone is well, thank God. Your dad has a little back pain — you know, age. And your little brother Kofi asks about you every day. He says you should call him.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Ay, el consentido! Dile que esta noche lo llamo. Mamá, ¿y la abuelita? ¿Cómo sigue su rodilla? <div class="tr">(Oh, the spoiled one! Tell him I'll call him tonight. Mom, and grandma? How is her knee doing?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mamá</div>La abuelita está mejor, gracias. Dice que ya le duele menos. Fue al médico la semana pasada. Oye, ¿y cómo está tu apartamento? ¿Lo arreglaste? <div class="tr">(Grandma is better, thank you. She says it hurts less now. She went to the doctor last week. Hey, and how is your apartment? Did you fix it up?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Sí, mamá. Pinté la sala de color azul celeste — queda precioso. Y compré unas cortinas rosadas y una alfombra verde. Está quedando muy bonito. <div class="tr">(Yes, mom. I painted the living room sky blue — it looks gorgeous. And I bought some pink curtains and a green carpet. It's looking very beautiful.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mamá</div>¡Ay, qué lindo! Azul celeste con rosado — qué combinación tan elegante. ¿Cuándo nos mandas fotos? <div class="tr">(Oh, how lovely! Sky blue with pink — what an elegant combination. When will you send us photos?)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Ahora mismo! Espera. Mira mamá, aquí está la sala. ¿Ves el azul? <div class="tr">(Right now! Wait. Look mom, here is the living room. Do you see the blue?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Mamá</div>¡Hijita, qué hermoso! Tienes buen gusto, igual que yo. Anda, ve a descansar si te duele la cabeza. Toma mucha agua. Te quiero mucho. <div class="tr">(My dear daughter, how beautiful! You have good taste, just like me. Go on, go rest if your head hurts. Drink lots of water. I love you very much.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Yo también te quiero, mamá! Un besote enorme para todos. ¡Cuídense mucho! ¡Hasta pronto! <div class="tr">(I love you too, mom! A huge kiss for everyone. Take good care! Until soon!)</div></div>
+  </div>
+
+  <div class="sl">Mega Conversation 2 — New Student Orientation (Formal + Getting Friendly)</div>
+  <div class="scn">
+    <div class="st2">🎓 Scene: University orientation — Amina meets her roommate for the first time</div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Buenas tardes. ¿Eres tú mi nueva compañera de cuarto? Me llamo Amina. Encantada de conocerte. <div class="tr">(Good afternoon. Are you my new roommate? My name is Amina. Lovely to meet you.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Valentina</div>¡Hola! Sí, yo soy Valentina, pero todos me dicen Vale. ¡El gusto es mío! Por favor, entra. No seas tímida. <div class="tr">(Hi! Yes, I am Valentina, but everyone calls me Vale. The pleasure is mine! Please, come in. Don't be shy.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Muchas gracias, Vale. Qué bonita la habitación. Me encanta el color de las paredes — ¿es verde menta? <div class="tr">(Thank you very much, Vale. What a lovely room. I love the colour of the walls — is it mint green?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Valentina</div>¡Exacto! Verde menta con blanco. Lo pedí especialmente porque mi mamá dice que el verde es relajante. ¿Y de dónde eres tú? Tienes un acento muy lindo. <div class="tr">(Exactly! Mint green with white. I specifically requested it because my mom says green is relaxing. And where are you from? You have such a lovely accent.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>Soy de Tanzania, de Dar es Salaam. Vengo de una familia grande — somos cinco hermanos. ¿Y tú? <div class="tr">(I am from Tanzania, from Dar es Salaam. I come from a large family — we are five siblings. And you?)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Valentina</div>¡Qué chévere! Yo soy hija única. Mis padres viven aquí en la ciudad. Mi mamá es morena con los ojos negros — muy guapa. Dice que si necesitas algo, que la llames. <div class="tr">(How cool! I am an only child. My parents live here in the city. My mom has brown skin and black eyes — very beautiful. She says if you need anything, to call her.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Ay, qué amable! Dile muchas gracias de mi parte. Oye, ¿te duele algo? Te veo un poco pálida. <div class="tr">(Oh, how kind! Say many thanks to her from me. Hey, does anything hurt? You look a little pale.)</div></div>
+    <div class="bbl r"><div class="sp" style="color:var(--pnk-m);">Valentina</div>Sí, la verdad me duele un poco el estómago. Los nervios del primer día. Pero nada grave. ¡Bienvenida, compañera! Creo que vamos a ser muy buenas amigas. <div class="tr">(Yes, honestly my stomach hurts a little. First-day nerves. But nothing serious. Welcome, roommate! I think we are going to be very good friends.)</div></div>
+    <div class="bbl"><div class="sp" style="color:var(--lil-m);">Amina</div>¡Yo también lo creo! Buenas noches, Vale. ¡Que descanses y que se te pase el estómago! <div class="tr">(I think so too! Good night, Vale. Rest well and I hope your stomach feels better!)</div></div>
+  </div>
+
+  <div class="sl">Your Personal Template — Mix Everything!</div>
+  <div class="card">
+    <h3>Build Your Own Introduction Using All 4 Topics</h3>
+    <div class="scn" style="margin-top:.8rem;">
+      <div class="st2">🌸 Fill in the blanks — formal version for new situations</div>
+      <p style="font-size:14px;color:var(--tx-m);line-height:2.3;">
+        <strong>Buenos días / Buenas tardes.</strong> (greeting by time of day)<br>
+        <strong>Me llamo <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">___</span>. Es un placer conocerle/te.</strong><br>
+        <strong>Soy de <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">___</span>.</strong> (city/country)<br>
+        <strong>Tengo <span style="background:var(--pnk-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--pnk-d);">___</span> en mi familia.</strong> (family members)<br>
+        <strong>Mi color favorito es el/la <span style="background:var(--blu-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--blu-d);">___</span>.</strong> (favourite colour)<br>
+        <strong>Físicamente, tengo el cabello <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">___</span> y los ojos <span style="background:var(--lil-l);padding:2px 10px;border-radius:4px;font-weight:700;color:var(--lil-d);">___</span>.</strong><br>
+        <strong>Mucho gusto. ¡Que tenga un excelente día!</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="sl">Quick Reference — All Four Modules in One Place</div>
+  <div class="card">
+    <div class="tw">
+      <table class="ct">
+        <tr><th>Topic</th><th>Key Formal Phrase</th><th>Key Native Phrase</th></tr>
+        <tr><td><strong>Greeting (morning)</strong></td><td>Buenos días, señor/señora</td><td>¡Buenas! / ¡Ey!</td></tr>
+        <tr><td><strong>How are you?</strong></td><td>¿Cómo está usted?</td><td>¿Qué tal? / ¿Qué onda?</td></tr>
+        <tr><td><strong>Thank you</strong></td><td>Le agradezco mucho</td><td>¡Mil gracias! / ¡Chévere!</td></tr>
+        <tr><td><strong>Sorry</strong></td><td>Lo siento muchísimo</td><td>Fue sin querer / Perdona</td></tr>
+        <tr><td><strong>Colour description</strong></td><td>La camisa es de color azul marino.</td><td>La camisa es azul oscuro, ¿no?</td></tr>
+        <tr><td><strong>Talking about family</strong></td><td>Mis progenitores viven en…</td><td>Mis papás viven en…</td></tr>
+        <tr><td><strong>Pain / body</strong></td><td>Tengo dolor en la zona lumbar.</td><td>Me duele un montón la espalda.</td></tr>
+        <tr><td><strong>Farewell</strong></td><td>Ha sido un placer. Hasta luego.</td><td>¡Chao! ¡Cuídate! ¡Nos vemos!</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sl">Final Challenge Quiz — Mixed Topics</div>
+  <div class="qc" id="q8a">
+    <div class="qhdr"><span class="qbdg">Final Quiz A</span></div>
+    <div class="qq">You want to tell your new friend her jacket is a beautiful dark purple. What do you say?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8a',this,'w')">Tu chaqueta es morado oscura.</button>
+      <button class="qopt" onclick="chk('q8a',this,'c')">Tu chaqueta es morada oscura — ¡qué bonita!</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">Tu chaqueta es un morado oscuro.</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">Tu chaqueta es los morados oscuros.</button>
+    </div>
+    <div class="qfb" id="q8a-fb"></div>
+  </div>
+
+  <div class="qc" id="q8b" style="margin-top:1rem;">
+    <div class="qhdr"><span class="qbdg">Final Quiz B</span></div>
+    <div class="qq">Your aunt (tía) has arrived from a long trip. What's the warmest native greeting to welcome her?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8b',this,'w')">Buenos días, señora. ¿Cómo está usted?</button>
+      <button class="qopt" onclick="chk('q8b',this,'c')">¡Tita! ¡Cuánto tiempo! ¡Bienvenida! ¡Qué alegría verte!</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">Con permiso. ¿Puedo pasar?</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">Hasta luego, cuídate mucho.</button>
+    </div>
+    <div class="qfb" id="q8b-fb"></div>
+  </div>
+
+  <div class="qc" id="q8c" style="margin-top:1rem;">
+    <div class="qhdr"><span class="qbdg">Final Quiz C</span></div>
+    <div class="qq">How do you say "My cousin (m) has blue eyes and curly black hair"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8c',this,'w')">Mi primo tiene ojo azul y cabello negro rizado.</button>
+      <button class="qopt" onclick="chk('q8c',this,'c')">Mi primo tiene los ojos azules y el cabello negro rizado.</button>
+      <button class="qopt" onclick="chk('q8c',this,'w')">Mi primo es ojos azules y cabello negra rizada.</button>
+      <button class="qopt" onclick="chk('q8c',this,'w')">Mi primo tiene ojos la azul y pelo negro rizado.</button>
+    </div>
+    <div class="qfb" id="q8c-fb"></div>
+  </div>
+
+  <div id="endZone" style="margin-top:1.2rem;">
+    <button class="nb2" onclick="finish()" id="endBtn" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      🌸 Complete the Course & Celebrate!
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done">
+      <span class="tr2">🌸</span>
+      <h2>¡Bravo, chica! ¡Lo lograste!</h2>
+      <p>You have completed the full 4-hour vocabulary course! You now master greetings and polite phrases in formal and native registers, all colour vocabulary with gender agreement, complete family trees with affectionate terms, and the full human body — plus four topics' worth of real-life conversations.</p>
+      <div class="sring"><span id="snum">—</span><span>Score</span></div>
+      <p style="margin-top:1rem;"><strong>Your next step:</strong> Start combining this vocabulary with your verb conjugations from the previous course. Try describing your family members using SER (for traits) and ESTAR (for current states). Use colours to describe their clothes and features!</p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:700;color:var(--lil-d);">¡Tú puedes con todo! You can handle it all! 💜</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.pg -->
+
+<script>
+const TOTAL=11;
+let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{
+    b.classList.remove('active');
+    if(i===n-1)b.classList.add('active');
+  });
+  document.getElementById('prog').style.width=((n-1)/8*100+12.5)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){
+    btn.classList.add('ok');
+    fb.textContent='✓ ¡Correcto! ¡Muy bien!';
+    fb.className='qfb y';
+    scores[id]=1;
+  }else{
+    btn.classList.add('no');
+    sec.querySelectorAll('.qopt').forEach(o=>{
+      if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');
+    });
+    fb.textContent='✗ Not quite — the correct answer is highlighted above.';
+    fb.className='qfb n';
+    scores[id]=0;
+  }
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>

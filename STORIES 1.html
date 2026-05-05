@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Historia de Amina — Spanish Practice Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#ede4f8;--lil-m:#a98fd4;--lil-d:#6e48b8;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#b84d6e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#2f7ab8;
+  --cream:#fdfaf5;--white:#ffffff;
+  --tx:#1e1028;--tx-m:#4a3660;--tx-s:#8a7a9a;
+  --bdr:rgba(200,180,227,.25);
+  --sh:0 4px 28px rgba(120,80,180,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--tx);line-height:1.65;}
+
+/* ─── HERO ─── */
+.hero{
+  background:linear-gradient(145deg,#cbb5e8 0%,#f0c8d8 40%,#b0d4f0 100%);
+  padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.h-orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.1);}
+.h1{width:340px;height:340px;top:-120px;left:-100px;}
+.h2{width:220px;height:220px;bottom:-70px;right:-60px;}
+.h3{width:120px;height:120px;top:30px;right:22%;}
+.h4{width:70px;height:70px;top:50%;left:15%;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.55);border-radius:100px;padding:5px 20px;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:1.2rem;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2rem,5vw,3.2rem);color:#fff;text-shadow:0 2px 24px rgba(70,20,120,.2);line-height:1.1;margin-bottom:.6rem;}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.92);max-width:560px;margin:.5rem auto 1.5rem;line-height:1.6;}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:1.5rem;}
+.hpill{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.42);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;gap:5px;}
+.prog-wrap{background:rgba(255,255,255,.2);border-radius:100px;height:6px;max-width:640px;margin:0 auto;overflow:hidden;}
+.prog-fill{height:100%;background:rgba(255,255,255,.82);border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1);width:11.1%;}
+
+/* ─── NAV ─── */
+.tnav{display:flex;gap:5px;padding:.9rem 1.5rem;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);flex-wrap:wrap;position:sticky;top:0;z-index:300;}
+.nb{padding:6px 13px;border-radius:100px;border:1.5px solid var(--lil-m);background:transparent;color:var(--tx-m);font-family:'Outfit',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+/* ─── PAGE ─── */
+.pg{padding:2rem 1.5rem;max-width:960px;margin:0 auto;}
+.mod{display:none;animation:slideIn .4s ease;}
+.mod.active{display:block;}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── CHAPTER HEADER ─── */
+.chap-hd{
+  background:linear-gradient(135deg,var(--white) 0%,var(--lil-l) 100%);
+  border-radius:22px;border:1px solid var(--bdr);
+  padding:1.8rem 2rem;margin-bottom:2rem;
+  display:flex;align-items:flex-start;gap:1.2rem;
+  box-shadow:var(--sh);
+}
+.chap-icon{
+  width:60px;height:60px;border-radius:18px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;flex-shrink:0;
+}
+.chap-info h2{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--tx);line-height:1.2;}
+.chap-info .tagline{font-size:13.5px;color:var(--tx-s);margin-top:4px;line-height:1.5;}
+.chap-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ctag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+/* ─── SECTION LABEL ─── */
+.sl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx-s);margin:2.2rem 0 .8rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* ─── STORY BLOCK ─── */
+.story{
+  background:var(--white);
+  border-radius:18px;border:1px solid var(--bdr);
+  padding:1.6rem 1.8rem;margin-bottom:1.2rem;
+  box-shadow:var(--sh);
+  position:relative;
+}
+.story::before{
+  content:'📖';
+  position:absolute;top:-12px;left:20px;
+  background:var(--white);padding:0 6px;font-size:1.1rem;
+}
+.story-title{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--lil-d);margin-bottom:.9rem;font-style:italic;}
+.story-text{font-size:14.5px;line-height:1.9;color:var(--tx-m);}
+.story-text em{color:var(--lil-d);font-style:normal;font-weight:600;}
+.story-text .highlight{background:var(--lil-l);border-radius:4px;padding:1px 6px;}
+.story-text .pron{
+  display:inline-block;
+  color:var(--blu-d);font-size:11.5px;
+  font-style:italic;
+  background:var(--blu-l);
+  border-radius:4px;
+  padding:0 5px;margin:0 2px;
+}
+.story-note{
+  background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));
+  border-left:3px solid var(--lil-m);
+  border-radius:0 10px 10px 0;
+  padding:.75rem 1rem;
+  margin-top:.9rem;
+  font-size:13px;color:var(--tx-m);line-height:1.7;
+}
+.story-note strong{color:var(--tx);}
+
+/* ─── DIALOGUE ─── */
+.dialogue{
+  background:linear-gradient(145deg,var(--blu-l),rgba(220,238,250,.3));
+  border-radius:16px;padding:1.3rem;margin-bottom:1.2rem;
+  border:1px solid rgba(184,216,240,.45);
+}
+.dlg-scene{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.9rem;display:flex;align-items:center;gap:6px;}
+.dlg-scene::before{content:'🎬';font-size:.9rem;}
+.msg{margin:7px 0;display:flex;flex-direction:column;gap:2px;}
+.msg.right{margin-left:28px;}
+.msg-bubble{
+  background:var(--white);border-radius:12px;
+  padding:9px 13px;
+  border:1px solid rgba(200,180,227,.2);
+  font-size:13.5px;line-height:1.55;
+}
+.msg-bubble .esp{font-weight:700;color:var(--tx);}
+.msg-bubble .eng{font-size:11.5px;color:var(--tx-s);font-style:italic;margin-top:2px;}
+.msg-bubble .note{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:600;}
+.msg-speaker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+
+/* ─── VOCAB CARDS ─── */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:9px;margin:.5rem 0 1rem;}
+.vc{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:13px;padding:.9rem 1rem;border:1px solid rgba(200,180,227,.2);transition:transform .2s;}
+.vc:hover{transform:translateY(-2px);}
+.vc-en{font-size:10px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.vc-es{font-size:1rem;font-weight:700;color:var(--tx);margin-top:2px;display:block;}
+.vc-pr{font-size:11px;color:var(--blu-d);font-style:italic;margin-top:2px;display:block;}
+.vc-nt{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:600;display:block;}
+
+/* ─── PICTORIALS ─── */
+.pic-board{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-radius:16px;padding:1.3rem;margin:.8rem 0 1rem;border:1px solid rgba(184,216,240,.4);}
+.pic-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.9rem;}
+.pic-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;}
+.pc{background:var(--white);border-radius:11px;padding:.65rem .4rem;text-align:center;border:1px solid rgba(200,180,227,.18);transition:transform .2s;}
+.pc:hover{transform:translateY(-2px);}
+.pc-em{font-size:1.7rem;display:block;margin-bottom:3px;line-height:1;}
+.pc-es{font-size:11.5px;font-weight:700;color:var(--tx);display:block;}
+.pc-en{font-size:10px;color:var(--tx-s);display:block;margin-top:1px;}
+.pc-pr{font-size:9.5px;color:var(--blu-d);font-style:italic;display:block;margin-top:1px;}
+
+/* ─── GRAMMAR SPOTLIGHT ─── */
+.gram{background:var(--white);border-radius:16px;border:2px solid var(--lil-l);padding:1.3rem 1.5rem;margin:.8rem 0 1rem;box-shadow:var(--sh);}
+.gram h4{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--lil-d);margin-bottom:.7rem;display:flex;align-items:center;gap:8px;}
+.gram h4::before{content:'⚡';font-size:.9rem;}
+.gram-body{font-size:13.5px;color:var(--tx-m);line-height:1.8;}
+.gram-body strong{color:var(--tx);}
+.gram-table{width:100%;border-collapse:collapse;margin:.7rem 0;font-size:13.5px;}
+.gram-table th{background:var(--lil-l);color:var(--lil-d);padding:8px 12px;text-align:left;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.gram-table td{padding:8px 12px;border-bottom:1px solid rgba(200,180,227,.18);color:var(--tx);}
+.gram-table td.prc{color:var(--blu-d);font-style:italic;font-size:12px;}
+.gram-table td.hil{font-weight:700;color:var(--lil-d);}
+.gram-table tr:nth-child(even) td{background:rgba(237,228,248,.3);}
+.gram-table tr:last-child td{border-bottom:none;}
+
+/* ─── PRON BOX ─── */
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1rem 1.2rem;margin:.8rem 0;border:1px solid rgba(122,160,220,.25);}
+.plbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:5px;}
+.plbl::before{content:'🔊';font-size:.9rem;}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:var(--white);border:1px solid var(--blu-l);border-radius:4px;padding:1px 6px;font-size:12px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.stress{color:var(--lil-d);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+/* ─── CULTURE BOX ─── */
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.8rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 ';font-size:1rem;}
+
+/* ─── HIGHLIGHT BOX ─── */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 12px 12px 0;padding:.9rem 1.1rem;margin:.7rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+
+/* ─── COMPARE ─── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.28);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.28);}
+.cl h4,.cr h4{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cl h4{color:var(--lil-d);}
+.cr h4{color:var(--pnk-d);}
+.cl p,.cr p{font-size:13.5px;color:var(--tx-m);line-height:1.7;}
+
+/* ─── QUIZ ─── */
+.qc{background:var(--white);border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.3rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.q-badge{background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:700;display:inline-block;margin-bottom:.8rem;}
+.qq{font-size:15px;font-weight:600;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a5c38;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#9c2e4e;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:600;min-height:20px;}
+.qfb.y{color:#1a5c38;}.qfb.n{color:#9c2e4e;}
+
+/* ─── NEXT BTN ─── */
+.nxtbtn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blu-m),var(--lil-m));color:#fff;border:none;border-radius:100px;padding:12px 28px;font-family:'Outfit',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:2rem;transition:all .25s;box-shadow:0 4px 18px rgba(130,90,190,.22);}
+.nxtbtn:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(130,90,190,.32);}
+
+/* ─── PRACTICE PROMPTS ─── */
+.practice{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-radius:14px;padding:1.2rem 1.4rem;margin:.8rem 0;border:1px solid rgba(224,145,168,.25);}
+.prac-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--pnk-d);margin-bottom:.7rem;}
+.prac-item{padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.3);font-size:13.5px;color:var(--tx-m);display:flex;gap:8px;align-items:flex-start;}
+.prac-item:last-child{border-bottom:none;}
+.prac-item::before{content:'✏️';font-size:.8rem;flex-shrink:0;margin-top:2px;}
+
+/* ─── COMPLETION ─── */
+.done-wrap{text-align:center;padding:3rem 1.5rem 2rem;animation:slideIn .5s ease;}
+.done-wrap .medal{font-size:4.5rem;display:block;margin-bottom:.5rem;}
+.done-wrap h2{font-family:'Fraunces',serif;font-size:2.2rem;color:var(--tx);margin:.5rem 0;}
+.done-wrap p{font-size:15px;color:var(--tx-m);line-height:1.75;max-width:540px;margin:0 auto;}
+.score-ring{width:115px;height:115px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.9rem;font-weight:700;color:#fff;margin:1.5rem auto;box-shadow:0 8px 32px rgba(169,143,212,.45);}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+
+/* ─── MODULE NUM COLORS ─── */
+.m1 .chap-icon{background:var(--lil-l);color:var(--lil-d);}
+.m2 .chap-icon{background:var(--pnk-l);color:var(--pnk-d);}
+.m3 .chap-icon{background:var(--blu-l);color:var(--blu-d);}
+.m4 .chap-icon{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);}
+.m5 .chap-icon{background:linear-gradient(135deg,var(--pnk-l),var(--blu-l));color:var(--pnk-d);}
+.m6 .chap-icon{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));color:var(--blu-d);}
+.m7 .chap-icon{background:var(--lil-l);color:var(--lil-d);}
+.m8 .chap-icon{background:var(--pnk-l);color:var(--pnk-d);}
+.m9 .chap-icon{background:var(--blu-l);color:var(--blu-d);}
+
+/* ─── COLOUR SWATCHES ─── */
+.csw{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:9px;margin:.5rem 0 .9rem;}
+.csw-item{border-radius:12px;overflow:hidden;border:1px solid rgba(200,180,227,.2);}
+.csw-clr{height:58px;}
+.csw-info{background:var(--white);padding:.45rem .55rem;}
+.csw-es{font-size:12px;font-weight:700;color:var(--tx);display:block;}
+.csw-en{font-size:10.5px;color:var(--tx-s);display:block;}
+.csw-pr{font-size:10px;color:var(--blu-d);font-style:italic;display:block;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:640px){
+  .cmp,.qo{grid-template-columns:1fr;}
+  .chap-hd{flex-wrap:wrap;}
+  .chap-meta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+
+/* ─── STORY CHARACTER BUBBLE ─── */
+.char-intro{display:flex;align-items:center;gap:1rem;background:var(--white);border-radius:16px;padding:1.1rem 1.4rem;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.char-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.char-info h4{font-family:'Fraunces',serif;font-size:1rem;color:var(--tx);margin-bottom:2px;}
+.char-info p{font-size:13px;color:var(--tx-s);line-height:1.5;}
+
+/* ─── ALPHABT GRID ─── */
+.alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin:.5rem 0 1rem;}
+.alpha-card{background:var(--white);border-radius:10px;padding:.55rem .4rem;text-align:center;border:1px solid rgba(200,180,227,.2);}
+.alpha-letter{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:600;color:var(--lil-d);display:block;}
+.alpha-sound{font-size:10px;color:var(--tx-s);}
+
+/* ─── NUMBER CARDS ─── */
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin:.5rem 0 1rem;}
+.nc{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-radius:12px;padding:.7rem .5rem;text-align:center;border:1px solid rgba(200,180,227,.2);}
+.nc-num{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--lil-d);display:block;font-weight:600;}
+.nc-es{font-size:12px;font-weight:700;color:var(--tx);display:block;margin-top:2px;}
+.nc-pr{font-size:10px;color:var(--blu-d);font-style:italic;display:block;margin-top:1px;}
+
+/* ─── VERB TABLE ─── */
+.verb-conj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.5rem 0 .9rem;}
+.verb-side{background:var(--white);border-radius:12px;padding:1rem;border:1px solid var(--bdr);}
+.verb-side h5{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.6rem;}
+.verb-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(200,180,227,.25);font-size:13px;}
+.verb-row:last-child{border-bottom:none;}
+.verb-pro{color:var(--tx-s);}
+.verb-form{font-weight:700;color:var(--lil-d);}
+.verb-pron{font-size:10.5px;color:var(--blu-d);font-style:italic;display:block;}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="h-orb h1"></div><div class="h-orb h2"></div>
+  <div class="h-orb h3"></div><div class="h-orb h4"></div>
+  <div class="hero-badge">✨ Story-Based Practice — Level Complete Review</div>
+  <h1>La Historia de Amina<br><em style="font-size:.7em;opacity:.9;">The Story of Amina</em></h1>
+  <p class="hero-sub">A 4-hour immersive story and conversation practice course reviewing everything — told through the life of one girl, one journey, one beautiful language.</p>
+  <div class="hero-pills">
+    <span class="hpill">📚 9 Chapters</span>
+    <span class="hpill">⏱ ~4 Hours</span>
+    <span class="hpill">🗣 Story + Dialogue</span>
+    <span class="hpill">🔊 Full Pronunciation</span>
+    <span class="hpill">✏️ Practice Prompts</span>
+    <span class="hpill">🌍 Formal + Native</span>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+</div>
+
+<!-- ══ NAV ══ -->
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · El Principio</button>
+  <button class="nb" onclick="go(2)">2 · La Familia</button>
+  <button class="nb" onclick="go(3)">3 · La Ciudad</button>
+  <button class="nb" onclick="go(4)">4 · La Escuela</button>
+  <button class="nb" onclick="go(5)">5 · El Mercado</button>
+  <button class="nb" onclick="go(6)">6 · El Cuerpo</button>
+  <button class="nb" onclick="go(7)">7 · Los Amigos</button>
+  <button class="nb" onclick="go(8)">8 · La Revisión</button>
+  <button class="nb" onclick="go(9)">9 · Tu Historia</button>
+</div>
+
+<div class="pg">
+
+<!-- ══════════════ CHAPTER 1 ══════════════ -->
+<div class="mod m1 active" id="mod1">
+  <div class="chap-hd">
+    <div class="chap-icon">🌅</div>
+    <div class="chap-info">
+      <h2>Capítulo Uno: El Principio</h2>
+      <p class="tagline">Chapter One: The Beginning — Alphabet, vowels, greetings, numbers, colours & articles. Amina arrives in Madrid for the first time.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ctag" style="background:var(--lil-l);color:var(--lil-d);">Foundation Review</span>
+    </div>
+  </div>
+
+  <!-- Character intro -->
+  <div class="char-intro">
+    <div class="char-avatar">👩🏾</div>
+    <div class="char-info">
+      <h4>Meet Amina — Tu protagonista</h4>
+      <p>Amina is a 24-year-old from Dar es Salaam, Tanzania. She has just landed in Madrid, Spain to study Spanish for a year. She already knows the basics — now she's living them. Follow her story and practise everything you've learned.</p>
+    </div>
+  </div>
+
+  <div class="sl">La Llegada — The Arrival</div>
+  <div class="story">
+    <div class="story-title">Scene: Madrid Barajas Airport, 7am, Monday morning</div>
+    <div class="story-text">
+      <em>Son</em> <span class="pron">son</span> las <em>siete</em> <span class="pron">SYEH-teh</span> de la mañana. Amina baja del avión y respira profundo. <em>"¡Buenos días, España!"</em> <span class="pron">BWE-nos DEE-as es-PAH-nyah</span>, she whispers.<br><br>
+      The airport has signs everywhere. She reads them carefully. Each letter in Spanish makes <em>one</em> clear sound — a gift from this beautiful language.<br><br>
+      <em>"A-E-R-O-P-U-E-R-T-O"</em> she spells slowly. <span class="pron">ah-eh-ro-PWER-to</span>. Airport. The vowels sing: <em>A</em> like "ah", <em>E</em> like "eh", <em>I</em> like "ee", <em>O</em> like "oh", <em>U</em> like "oo". Always. Every time. No exceptions.<br><br>
+      A guard approaches. <em>"Buenos días, señorita. ¿En qué le puedo ayudar?"</em> <span class="pron">se-nyo-REE-ta... en-KEH-le-PWE-do-ah-yoo-DAR</span> — <em>Good morning, miss. How can I help you?</em><br><br>
+      Amina smiles. This is her moment. <em>"Buenos días. Busco la salida número cinco."</em> <span class="pron">BOO-sko-la-sa-LEE-da-NOO-meh-ro-SEEN-ko</span> — <em>I'm looking for exit number five.</em><br><br>
+      <em>"¡Perfecto español!"</em> the guard replies, beaming.
+    </div>
+    <div class="story-note"><strong>Grammar in action:</strong> <em>Son las siete</em> uses the verb <strong>ser</strong> (to be) for time. <em>Buenos días</em> = "Good days" literally — Spanish greets in the plural! <em>busco</em> = I look for (present tense -AR verb, yo form).</div>
+  </div>
+
+  <div class="sl">El Alfabeto en la Historia — The Alphabet in the Story</div>
+  <div class="pbox">
+    <div class="plbl">Spanish Vowels — The Foundation of Everything</div>
+    <div class="ptxt">
+      Every Spanish word sounds exactly as it's written. Five pure vowels, always consistent:<br><br>
+      <strong>A</strong> <span class="ipa">ah</span> — <em>avión</em> (plane), <em>aeropuerto</em> (airport), <em>Amina</em><br>
+      <strong>E</strong> <span class="ipa">eh</span> — <em>España</em> (Spain), <em>señorita</em> (miss), <em>enero</em> (January)<br>
+      <strong>I</strong> <span class="ipa">ee</span> — <em>idioma</em> (language), <em>isla</em> (island), <em>cinco</em> (five)<br>
+      <strong>O</strong> <span class="ipa">oh</span> — <em>ocho</em> (eight), <em>bonito</em> (beautiful)<br>
+      <strong>U</strong> <span class="ipa">oo</span> — <em>uno</em> (one), <em>usted</em> (you-formal)<br><br>
+      <strong>Special consonants to remember:</strong> <em>ñ</em> <span class="ipa">ny</span> · <em>ll/y</em> <span class="ipa">y</span> · <em>j/g(e,i)</em> <span class="ipa">h</span> · <em>rr</em> rolled · <em>h</em> = silent always
+    </div>
+  </div>
+
+  <div class="alpha-grid">
+    <div class="alpha-card"><span class="alpha-letter">A</span><span class="alpha-sound">"ah"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">B</span><span class="alpha-sound">"beh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">C</span><span class="alpha-sound">"seh/keh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">D</span><span class="alpha-sound">"deh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">E</span><span class="alpha-sound">"eh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">F</span><span class="alpha-sound">"eh-feh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">G</span><span class="alpha-sound">"heh/geh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">H</span><span class="alpha-sound">silent!</span></div>
+    <div class="alpha-card"><span class="alpha-letter">I</span><span class="alpha-sound">"ee"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">J</span><span class="alpha-sound">"HOH" (deep)</span></div>
+    <div class="alpha-card"><span class="alpha-letter">K</span><span class="alpha-sound">"kah"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">L</span><span class="alpha-sound">"eh-leh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">LL</span><span class="alpha-sound">"yeh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">M</span><span class="alpha-sound">"eh-meh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">N</span><span class="alpha-sound">"eh-neh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">Ñ</span><span class="alpha-sound">"nyeh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">O</span><span class="alpha-sound">"oh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">P</span><span class="alpha-sound">"peh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">Q</span><span class="alpha-sound">"koo"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">R</span><span class="alpha-sound">"eh-reh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">RR</span><span class="alpha-sound">rolled!</span></div>
+    <div class="alpha-card"><span class="alpha-letter">S</span><span class="alpha-sound">"eh-seh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">T</span><span class="alpha-sound">"teh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">U</span><span class="alpha-sound">"oo"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">V</span><span class="alpha-sound">like B!</span></div>
+    <div class="alpha-card"><span class="alpha-letter">W</span><span class="alpha-sound">"doh-bleh-veh"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">X</span><span class="alpha-sound">"ek-ees"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">Y</span><span class="alpha-sound">"yeh/ee"</span></div>
+    <div class="alpha-card"><span class="alpha-letter">Z</span><span class="alpha-sound">"seh" LatAm</span></div>
+  </div>
+
+  <div class="sl">Los Números que Amina Necesita — Numbers Amina Needs</div>
+  <div class="story">
+    <div class="story-title">At the taxi rank — Amina needs to tell the driver her address</div>
+    <div class="story-text">
+      The taxi driver asks: <em>"¿Cuál es su dirección?"</em> — <em>What is your address?</em><br><br>
+      Amina checks her phone: <em>Calle Gran Vía, número cuarenta y dos, piso tercero.</em> <span class="pron">KA-yeh gran VEE-a, NOO-meh-ro kwa-REN-ta ee dos, PEE-so ter-SEH-ro</span><br>
+      <em>Gran Vía Street, number forty-two, third floor.</em><br><br>
+      The driver nods: <em>"Son</em> <span class="pron">son</span> <em>diecisiete euros"</em> <span class="pron">dyeh-see-SYEH-teh EH-oo-ros</span> — <em>That's seventeen euros.</em><br><br>
+      Amina hands over a <em>veinte</em> <span class="pron">VEYN-teh</span> euro note. She gets <em>tres</em> <span class="pron">tres</span> euros back.
+    </div>
+  </div>
+
+  <div class="num-grid">
+    <div class="nc"><span class="nc-num">1</span><span class="nc-es">uno</span><span class="nc-pr">OO-no</span></div>
+    <div class="nc"><span class="nc-num">2</span><span class="nc-es">dos</span><span class="nc-pr">dos</span></div>
+    <div class="nc"><span class="nc-num">3</span><span class="nc-es">tres</span><span class="nc-pr">tres</span></div>
+    <div class="nc"><span class="nc-num">4</span><span class="nc-es">cuatro</span><span class="nc-pr">KWA-tro</span></div>
+    <div class="nc"><span class="nc-num">5</span><span class="nc-es">cinco</span><span class="nc-pr">SEEN-ko</span></div>
+    <div class="nc"><span class="nc-num">6</span><span class="nc-es">seis</span><span class="nc-pr">says</span></div>
+    <div class="nc"><span class="nc-num">7</span><span class="nc-es">siete</span><span class="nc-pr">SYEH-teh</span></div>
+    <div class="nc"><span class="nc-num">8</span><span class="nc-es">ocho</span><span class="nc-pr">O-cho</span></div>
+    <div class="nc"><span class="nc-num">9</span><span class="nc-es">nueve</span><span class="nc-pr">NWEH-veh</span></div>
+    <div class="nc"><span class="nc-num">10</span><span class="nc-es">diez</span><span class="nc-pr">dyez</span></div>
+    <div class="nc"><span class="nc-num">17</span><span class="nc-es">diecisiete</span><span class="nc-pr">dyeh-see-SYEH-teh</span></div>
+    <div class="nc"><span class="nc-num">20</span><span class="nc-es">veinte</span><span class="nc-pr">VEYN-teh</span></div>
+    <div class="nc"><span class="nc-num">30</span><span class="nc-es">treinta</span><span class="nc-pr">TREYN-ta</span></div>
+    <div class="nc"><span class="nc-num">42</span><span class="nc-es">cuarenta y dos</span><span class="nc-pr">kwa-REN-ta ee dos</span></div>
+    <div class="nc"><span class="nc-num">100</span><span class="nc-es">cien</span><span class="nc-pr">syen</span></div>
+  </div>
+
+  <div class="sl">Los Colores del Apartamento — The Apartment's Colours</div>
+  <div class="story">
+    <div class="story-title">Amina arrives at her new apartment — she describes what she sees</div>
+    <div class="story-text">
+      The apartment door is <em>azul</em> <span class="pron">ah-SOOL</span> — blue. Inside, <em>las paredes son blancas</em> <span class="pron">las pa-REH-des son BLAN-kas</span> — the walls are white. There's a <em>sofá verde</em> <span class="pron">so-FAH VER-deh</span> — a green sofa — and curtains that are <em>rosadas</em> <span class="pron">ro-SA-das</span> — pink. Through the window, the Madrid sky is a deep <em>azul marino</em> <span class="pron">ah-SOOL ma-REE-no</span>.<br><br>
+      She texts her mother: <em>"¡El apartamento es precioso! Las flores en la ventana son amarillas y moradas."</em> — <em>The apartment is beautiful! The flowers in the window are yellow and purple.</em>
+    </div>
+    <div class="story-note"><strong>Gender + articles in action:</strong> <em>las paredes</em> (the walls — fem plural) → <em>blancas</em>. <em>el sofá</em> (the sofa — masc) → <em>verde</em> doesn't change (ends in -e). <em>las flores</em> (the flowers — fem plural) → <em>amarillas y moradas</em>.</div>
+  </div>
+
+  <div class="csw">
+    <div class="csw-item"><div class="csw-clr" style="background:#e74c3c;"></div><div class="csw-info"><span class="csw-es">rojo/roja</span><span class="csw-en">red</span><span class="csw-pr">ROH-ho</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#3498db;"></div><div class="csw-info"><span class="csw-es">azul</span><span class="csw-en">blue</span><span class="csw-pr">ah-SOOL</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#2ecc71;"></div><div class="csw-info"><span class="csw-es">verde</span><span class="csw-en">green</span><span class="csw-pr">VER-deh</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#f1c40f;"></div><div class="csw-info"><span class="csw-es">amarillo/a</span><span class="csw-en">yellow</span><span class="csw-pr">ah-ma-REE-yo</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#9b59b6;"></div><div class="csw-info"><span class="csw-es">morado/a</span><span class="csw-en">purple</span><span class="csw-pr">mo-RA-do</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#f5f5f5;border:1px solid #ddd;"></div><div class="csw-info"><span class="csw-es">blanco/a</span><span class="csw-en">white</span><span class="csw-pr">BLAN-ko</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#1a1a1a;"></div><div class="csw-info"><span class="csw-es">negro/a</span><span class="csw-en">black</span><span class="csw-pr">NEH-gro</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#ff69b4;"></div><div class="csw-info"><span class="csw-es">rosado/rosa</span><span class="csw-en">pink</span><span class="csw-pr">ro-SA-do</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#808080;"></div><div class="csw-info"><span class="csw-es">gris</span><span class="csw-en">grey</span><span class="csw-pr">grees</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#191970;"></div><div class="csw-info"><span class="csw-es">azul marino</span><span class="csw-en">navy</span><span class="csw-pr">ma-REE-no</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#8B4513;"></div><div class="csw-info"><span class="csw-es">marrón/café</span><span class="csw-en">brown</span><span class="csw-pr">ma-RRON</span></div></div>
+    <div class="csw-item"><div class="csw-clr" style="background:#e67e22;"></div><div class="csw-info"><span class="csw-es">naranja</span><span class="csw-en">orange</span><span class="csw-pr">na-RAN-ha</span></div></div>
+  </div>
+
+  <div class="sl">Los Artículos — Articles in Amina's World</div>
+  <div class="gram">
+    <h4>El, La, Los, Las, Un, Una — in context</h4>
+    <div class="gram-body">
+      Every noun Amina encounters carries its article. Learn them together — always.<br><br>
+      <strong>Definite (the):</strong> <em>el avión</em> (the plane - masc) · <em>la puerta</em> (the door - fem) · <em>los taxis</em> (the taxis - masc pl) · <em>las flores</em> (the flowers - fem pl)<br><br>
+      <strong>Indefinite (a/an/some):</strong> <em>un taxi</em> (a taxi) · <em>una habitación</em> (a room) · <em>unos euros</em> (some euros) · <em>unas flores</em> (some flowers)
+    </div>
+    <table class="gram-table">
+      <tr><th></th><th>Masculine Singular</th><th>Feminine Singular</th><th>Masc. Plural</th><th>Fem. Plural</th></tr>
+      <tr><td><strong>Definite "the"</strong></td><td class="hil">el</td><td class="hil">la</td><td class="hil">los</td><td class="hil">las</td></tr>
+      <tr><td><strong>Indefinite "a/some"</strong></td><td class="hil">un</td><td class="hil">una</td><td class="hil">unos</td><td class="hil">unas</td></tr>
+      <tr><td><strong>Pronunciation</strong></td><td class="prc">el</td><td class="prc">lah</td><td class="prc">los</td><td class="prc">las</td></div></tr>
+    </table>
+    <div class="gram-body" style="margin-top:.5rem;"><strong>⚠️ Exception:</strong> el agua (water) — feminine noun, but takes EL in singular because it starts with stressed A-. In plural: <em>las aguas</em> ✓</div>
+  </div>
+
+  <div class="sl">Primera Conversación — First Conversation at the Airport</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: Amina at the tourist information desk — formal + native versions</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina (formal version)</div>
+      <div class="msg-bubble">
+        <span class="esp">Buenos días. Disculpe, ¿me puede decir dónde está la parada de taxi, por favor?</span>
+        <span class="eng">Good morning. Excuse me, can you tell me where the taxi stand is, please?</span>
+        <span class="note">🔊 BWE-nos DEE-as. dees-KOOL-peh, MEH-PWEH-deh deh-SEER DON-deh es-TA la pa-RA-da deh TAK-see</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨‍✈️ Oficial (formal reply)</div>
+      <div class="msg-bubble">
+        <span class="esp">Sí, señorita. La parada está en la planta baja, salida número tres. Son aproximadamente doscientos metros a la derecha.</span>
+        <span class="eng">Yes, miss. The taxi stand is on the ground floor, exit number three. It's approximately two hundred metres to the right.</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Muchas gracias. ¿Y hay cajero automático cerca?</span>
+        <span class="eng">Thank you very much. And is there an ATM nearby?</span>
+        <span class="note">🔊 MOO-chas GRA-syahs. ee AY ka-HEH-ro ow-to-MA-tee-ko SEH-ka</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨‍✈️ Oficial</div>
+      <div class="msg-bubble">
+        <span class="esp">Sí, hay uno justo antes de la salida. Es el de color azul, no puede perdérselo.</span>
+        <span class="eng">Yes, there is one right before the exit. It's the blue one, you can't miss it.</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina (native casual version — same scenario)</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Oye! ¿Los taxis por dónde son?</span>
+        <span class="eng">Hey! Where are the taxis?</span>
+        <span class="note">💬 Native: drops formality, uses ¡Oye! (hey!), inverts question naturally</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Práctica — Produce it Yourself</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Your Turn — Say these out loud or write them</div>
+    <div class="prac-item">Spell your first name in Spanish, saying each letter aloud using Spanish phonics.</div>
+    <div class="prac-item">Your taxi costs €23. Say the price in Spanish: "Son veintitrés euros."</div>
+    <div class="prac-item">Describe your bedroom: What colour are the walls? The bed? Use: "Las paredes son ___ y la cama es ___."</div>
+    <div class="prac-item">Ask where the bathroom is — formal: "¿Me puede decir dónde está el baño?" · native: "¿Dónde está el baño?"</div>
+  </div>
+
+  <div class="sl">Capítulo 1 — Prueba Rápida</div>
+  <div class="qc" id="q1">
+    <div class="q-badge">Chapter 1 Quiz</div>
+    <div class="qq">Amina sees a sign: "Salida <u>número</u> cuatro." What does this mean, and what is the article for "salida" (exit — feminine)?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">Exit fourteen — el salida</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">Exit number four — la salida</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Four exits — los salidas</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Number exit — una salidas</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(2)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 2 ══════════════ -->
+<div class="mod m2" id="mod2">
+  <div class="chap-hd">
+    <div class="chap-icon">👨‍👩‍👧</div>
+    <div class="chap-info">
+      <h2>Capítulo Dos: La Familia</h2>
+      <p class="tagline">Chapter Two: The Family — SER vs ESTAR, family vocabulary, descriptions. Amina video-calls home and meets her host family.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ctag" style="background:var(--pnk-l);color:var(--pnk-d);">SER/ESTAR + Family</span>
+    </div>
+  </div>
+
+  <div class="sl">La Llamada a Casa — The Call Home</div>
+  <div class="story">
+    <div class="story-title">Amina video-calls her mother from her new Madrid apartment</div>
+    <div class="story-text">
+      Amina presses video call. Her mother's face fills the screen — <em>su cara llena la pantalla</em>.<br><br>
+      <em>"¡Hija! ¿Cómo estás?"</em> her mother asks, voice full of love. <span class="pron">ee-ha! KO-mo es-TAS</span> — <em>Daughter! How are you?</em><br><br>
+      <em>"¡Estoy bien, mamá! Estoy cansada pero muy feliz."</em> <span class="pron">es-TOY BYEN ma-MA. es-TOY kan-SA-da PEH-ro mwee feh-LEES</span> — <em>I'm well, mom! I'm tired but very happy.</em><br><br>
+      <em>"¿Y el apartamento? ¿Cómo es?"</em> — <em>And the apartment? What is it like?</em><br><br>
+      <em>"Es pequeño pero es perfecto. Es mi hogar ahora."</em> <span class="pron">es peh-KE-nyo PEH-ro es per-FEK-to</span> — <em>It's small but it's perfect. It's my home now.</em><br><br>
+      Her mother smiles. <em>"¿Tu familia de acogida, cómo son?"</em> — <em>Your host family, what are they like?</em><br><br>
+      <em>"Son muy amables. La señora García es profesora y su marido es médico. Tienen dos hijos — un niño y una niña. ¡Son preciosos!"</em>
+    </div>
+    <div class="story-note"><strong>SER vs ESTAR mastery moment:</strong> <em>¿Cómo estás?</em> = temporary state (right now). <em>¿Cómo es?</em> = permanent characteristic (what it's like). <em>Estoy cansada</em> = I'm tired (right now, temporary). <em>Es pequeño</em> = It is small (permanent trait). <em>Son amables</em> = They are kind (defining character).</div>
+  </div>
+
+  <div class="gram">
+    <h4>SER vs ESTAR — The Living Grammar</h4>
+    <div class="gram-body">In the call, every "is/are" had a reason. SER = identity & essence. ESTAR = state & location.</div>
+    <table class="gram-table">
+      <tr><th>From the Story</th><th>Verb Used</th><th>Why</th></tr>
+      <tr><td><em>Es pequeño</em> (It is small)</td><td class="hil">SER</td><td>Permanent physical trait of apartment</td></tr>
+      <tr><td><em>Es mi hogar</em> (It is my home)</td><td class="hil">SER</td><td>Classification — what something IS</td></tr>
+      <tr><td><em>Es profesora</em> (She is a teacher)</td><td class="hil">SER</td><td>Profession / defining identity</td></tr>
+      <tr><td><em>Son amables</em> (They are kind)</td><td class="hil">SER</td><td>Personality trait — essential character</td></tr>
+      <tr><td><em>Estoy cansada</em> (I am tired)</td><td class="hil">ESTAR</td><td>Temporary state — will change after rest</td></tr>
+      <tr><td><em>Estoy bien</em> (I am well)</td><td class="hil">ESTAR</td><td>Current condition</td></tr>
+      <tr><td><em>Estoy en Madrid</em> (I am in Madrid)</td><td class="hil">ESTAR</td><td>Location</td></tr>
+    </table>
+  </div>
+
+  <div class="cmp">
+    <div class="cl">
+      <h4>SER — Conjugation (ser)</h4>
+      <p>
+        soy <span style="color:var(--blu-d);font-size:11px;">(SOY)</span> · eres <span style="color:var(--blu-d);font-size:11px;">(EH-res)</span><br>
+        es <span style="color:var(--blu-d);font-size:11px;">(es)</span> · somos <span style="color:var(--blu-d);font-size:11px;">(SO-mos)</span><br>
+        sois <span style="color:var(--blu-d);font-size:11px;">(soys)</span> · son <span style="color:var(--blu-d);font-size:11px;">(son)</span><br><br>
+        <em>Use for: identity, origin, material, profession, time, character, relationships, events</em>
+      </p>
+    </div>
+    <div class="cr">
+      <h4>ESTAR — Conjugation (estar)</h4>
+      <p>
+        estoy <span style="color:var(--blu-d);font-size:11px;">(es-TOY)</span> · estás <span style="color:var(--blu-d);font-size:11px;">(es-TAS)</span><br>
+        está <span style="color:var(--blu-d);font-size:11px;">(es-TA)</span> · estamos <span style="color:var(--blu-d);font-size:11px;">(es-TA-mos)</span><br>
+        estáis · están <span style="color:var(--blu-d);font-size:11px;">(es-TAN)</span><br><br>
+        <em>Use for: location, temporary state, emotion, health, progressive actions (-ndo)</em>
+      </p>
+    </div>
+  </div>
+
+  <div class="sl">Conociendo a la Familia García — Meeting the Host Family</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: Dinner table — Amina meets her host family properly for the first time</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩 Señora García</div>
+      <div class="msg-bubble">
+        <span class="esp">Amina, te presento a mi familia. Él es mi marido, Carlos. Es médico en el hospital central.</span>
+        <span class="eng">Amina, let me introduce you to my family. This is my husband, Carlos. He is a doctor at the central hospital.</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Mucho gusto, Carlos. ¿Y estos son sus hijos?</span>
+        <span class="eng">Nice to meet you, Carlos. And are these your children?</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨 Carlos</div>
+      <div class="msg-bubble">
+        <span class="esp">Sí, esta es Lucía — tiene ocho años y es muy artística. Y este es Pablo — tiene doce años y es futbolista nato.</span>
+        <span class="eng">Yes, this is Lucía — she is eight and is very artistic. And this is Pablo — he is twelve and is a natural footballer.</span>
+        <span class="note">🔊 SER used for ages (tiene X años) and personality traits. "Artística" agrees with Lucía (feminine).</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Qué familia tan bonita! ¿Y usted, señora García, de dónde es?</span>
+        <span class="eng">What a beautiful family! And you, Mrs García, where are you from?</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩 Señora García</div>
+      <div class="msg-bubble">
+        <span class="esp">Soy de Sevilla, pero estamos en Madrid desde hace quince años. ¡Ya somos madrileños de corazón!</span>
+        <span class="eng">I am from Seville, but we have been in Madrid for fifteen years. We are already Madrileños at heart!</span>
+        <span class="note">💬 Note: SER for origin (soy de Sevilla) but ESTAR for location (estamos en Madrid). This contrast in ONE sentence is golden!</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">La Familia — Vocabulary in Context</div>
+  <div class="pic-board">
+    <div class="pic-title">👨‍👩‍👧‍👦 La Familia García</div>
+    <div class="pic-row">
+      <div class="pc"><span class="pc-em">👴</span><span class="pc-es">el abuelo</span><span class="pc-en">grandfather</span><span class="pc-pr">ah-BWE-lo</span></div>
+      <div class="pc"><span class="pc-em">👵</span><span class="pc-es">la abuela</span><span class="pc-en">grandmother</span><span class="pc-pr">ah-BWE-la</span></div>
+      <div class="pc"><span class="pc-em">👨</span><span class="pc-es">el padre/papá</span><span class="pc-en">father/dad</span><span class="pc-pr">PA-dre</span></div>
+      <div class="pc"><span class="pc-em">👩</span><span class="pc-es">la madre/mamá</span><span class="pc-en">mother/mom</span><span class="pc-pr">MA-dre</span></div>
+      <div class="pc"><span class="pc-em">🧒</span><span class="pc-es">el hijo</span><span class="pc-en">son</span><span class="pc-pr">EE-ho</span></div>
+      <div class="pc"><span class="pc-em">👧</span><span class="pc-es">la hija</span><span class="pc-en">daughter</span><span class="pc-pr">EE-ha</span></div>
+      <div class="pc"><span class="pc-em">👦</span><span class="pc-es">el hermano</span><span class="pc-en">brother</span><span class="pc-pr">er-MA-no</span></div>
+      <div class="pc"><span class="pc-em">👧</span><span class="pc-es">la hermana</span><span class="pc-en">sister</span><span class="pc-pr">er-MA-na</span></div>
+      <div class="pc"><span class="pc-em">👨‍💼</span><span class="pc-es">el tío</span><span class="pc-en">uncle</span><span class="pc-pr">TEE-o</span></div>
+      <div class="pc"><span class="pc-em">👩‍💼</span><span class="pc-es">la tía</span><span class="pc-en">aunt</span><span class="pc-pr">TEE-a</span></div>
+      <div class="pc"><span class="pc-em">🧑</span><span class="pc-es">el primo</span><span class="pc-en">cousin (m)</span><span class="pc-pr">PREE-mo</span></div>
+      <div class="pc"><span class="pc-em">🤝</span><span class="pc-es">el marido</span><span class="pc-en">husband</span><span class="pc-pr">ma-REE-do</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Describing Family with SER + Colours + Adjectives</div>
+  <div class="story">
+    <div class="story-title">Amina writes in her journal about the García family</div>
+    <div class="story-text">
+      <em>"La señora García es alta y tiene el pelo negro y rizado. Sus ojos son marrones y cálidos. Es muy elegante — hoy lleva una blusa azul marino con pantalones negros.</em><br><br>
+      <em>Carlos es moreno y tiene barba gris. Es serio pero amable.</em><br><br>
+      <em>Lucía es pequeña con pelo rubio y rizado. Es energética y curiosa. Pablo es alto para su edad — tiene el pelo castaño y ojos verdes."</em><br><br>
+      <span class="pron">No direct translation — read and understand from context! Key words: alta=tall · rizado=curly · cálidos=warm · rubio=blonde · castaño=brown (hair) · energética=energetic</span>
+    </div>
+    <div class="story-note"><strong>Pronunciation focus:</strong> <em>rizado</em> → <span style="color:var(--blu-d);">ree-SA-do</span> · <em>moreno</em> → <span style="color:var(--blu-d);">mo-REH-no</span> · <em>castaño</em> → <span style="color:var(--blu-d);">kas-TA-nyo</span> (the Ñ!)</div>
+  </div>
+
+  <div class="sl">Práctica</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Practise — SER vs ESTAR with family</div>
+    <div class="prac-item">Describe someone in your family using SER: "Mi _____ es _____ (trait). Tiene _____ (physical feature)."</div>
+    <div class="prac-item">Say where each family member is RIGHT NOW using ESTAR: "Mi padre está en _____. Mi madre está _____."</div>
+    <div class="prac-item">Say someone's age and profession: "Mi _____ tiene _____ años y es _____."</div>
+    <div class="prac-item">Formal introduction practice: Introduce two family members as if to a new acquaintance.</div>
+  </div>
+
+  <div class="qc" id="q2">
+    <div class="q-badge">Chapter 2 Quiz</div>
+    <div class="qq">Señora García says: "Soy de Sevilla pero estoy en Madrid." Why are TWO different verbs used in one sentence?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">Random variation — both mean the same thing</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">SER for permanent origin; ESTAR for current location — different uses of "to be"</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">SER is formal, ESTAR is casual in this sentence</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">ESTAR is used before 'en' and SER before cities</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(3)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 3 ══════════════ -->
+<div class="mod m3" id="mod3">
+  <div class="chap-hd">
+    <div class="chap-icon">🏙️</div>
+    <div class="chap-info">
+      <h2>Capítulo Tres: La Ciudad</h2>
+      <p class="tagline">Chapter Three: The City — Present tense regular -AR/-ER/-IR verbs. Amina explores Madrid, runs errands, and starts to feel at home.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ctag" style="background:var(--blu-l);color:var(--blu-d);">Present Tense Verbs</span>
+    </div>
+  </div>
+
+  <div class="sl">El Primer Paseo — The First Walk</div>
+  <div class="story">
+    <div class="story-title">Monday morning — Amina's first day exploring Madrid on her own</div>
+    <div class="story-text">
+      Amina <em>abre</em> <span class="pron">A-breh</span> the apartment door and <em>sale</em> <span class="pron">SA-leh</span> to the street. She <em>respira</em> <span class="pron">res-PEE-ra</span> the Madrid morning air. People <em>caminan</em> <span class="pron">ka-MEE-nan</span> quickly, <em>hablan</em> <span class="pron">A-blan</span> on phones, <em>beben</em> <span class="pron">BEH-ben</span> café at standing bars.<br><br>
+      She <em>escribe</em> <span class="pron">es-KREE-beh</span> in her journal: <em>"Hoy camino sola por primera vez. Observo todo. Aprendo algo nuevo cada minuto."</em><br>
+      <em>Today I walk alone for the first time. I observe everything. I learn something new every minute.</em><br><br>
+      She passes a bakery. The smell is incredible. She <em>entra</em> <span class="pron">EN-tra</span> and <em>pide</em> <span class="pron">PEE-deh</span> a croissant. The baker <em>sonríe</em> <span class="pron">son-REE-eh</span> and <em>pregunta</em> <span class="pron">preh-GOON-ta</span>: <em>"¿De dónde eres?"</em>
+    </div>
+    <div class="story-note"><strong>Verb harvest from the story:</strong> abre (opens), sale (leaves), respira (breathes), caminan (they walk), hablan (they talk), beben (they drink), escribe (writes), camino (I walk), observo (I observe), aprendo (I learn), entra (enters), pide (orders), sonríe (smiles), pregunta (asks). Each is a present tense form — spot the pattern!</div>
+  </div>
+
+  <div class="sl">Los Verbos Regulares — Regular Verb Conjugation Review</div>
+  <div class="gram">
+    <h4>Three Verb Families — Present Tense Endings</h4>
+    <table class="gram-table">
+      <tr><th>Pronoun</th><th>-AR (hablar)</th><th>-ER (beber)</th><th>-IR (vivir)</th></tr>
+      <tr><td>yo</td><td class="hil">hablo <span style="color:var(--blu-d);font-size:11px;">A-blo</span></td><td class="hil">bebo <span style="color:var(--blu-d);font-size:11px;">BEH-bo</span></td><td class="hil">vivo <span style="color:var(--blu-d);font-size:11px;">VEE-vo</span></td></tr>
+      <tr><td>tú</td><td>hablas</td><td>bebes</td><td>vives</td></tr>
+      <tr><td>él/ella</td><td>habla</td><td>bebe</td><td>vive</td></tr>
+      <tr><td>nosotros</td><td>hablamos</td><td>bebemos</td><td>vivimos</td></tr>
+      <tr><td>ellos/uds.</td><td>hablan</td><td>beben</td><td>viven</td></tr>
+    </table>
+    <div class="gram-body" style="margin-top:.6rem;"><strong>Key rule:</strong> -ER and -IR are almost identical — only nosotros differs (-emos vs -imos). Yo ALWAYS ends in -o for all three families. The verb ending tells you WHO — you rarely need the subject pronoun!</div>
+  </div>
+
+  <div class="sl">Una Mañana de Verbos — A Morning of Verbs</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: Amina meets her new friend Sara at a café — lots of verbs in natural action</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩 Sara</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Hola! ¿Tú eres Amina? Yo soy Sara. Estudio español con extranjeros en la universidad. ¿Qué tomas?</span>
+        <span class="eng">Hi! Are you Amina? I'm Sara. I study Spanish with foreigners at the university. What are you having?</span>
+        <span class="note">🔊 Verbs: soy (SER), estudio (estudiar -AR), tomas (tomar -AR)</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Pido un café con leche, por favor. Y como una tostada. ¿Tú qué comes?</span>
+        <span class="eng">I'm ordering a coffee with milk, please. And I'm eating a toast. What are you eating?</span>
+        <span class="note">🔊 pido (pedir -IR), como (comer -ER), comes (comer -ER tú form)</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩 Sara</div>
+      <div class="msg-bubble">
+        <span class="esp">Como churros siempre aquí — son increíbles. Oye, ¿aprendes rápido el español? ¿Cuándo llegaste?</span>
+        <span class="eng">I always eat churros here — they're incredible. Hey, are you learning Spanish fast? When did you arrive?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Aprendo rápido, sí. Leo libros en español, escucho música española y escribo en mi diario cada noche. Llegué ayer.</span>
+        <span class="eng">I learn quickly, yes. I read books in Spanish, listen to Spanish music and write in my diary every night. I arrived yesterday.</span>
+        <span class="note">🔊 aprendo (aprender -ER), leo (leer), escucho (escuchar -AR), escribo (escribir -IR), llegué = past tense!</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩 Sara</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Impresionante! Y, ¿dónde vives? ¿Con familia de acogida?</span>
+        <span class="eng">Impressive! And where do you live? With a host family?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Sí, vivo con la familia García en el centro. Son muy simpáticos. ¿Tú dónde vives?</span>
+        <span class="eng">Yes, I live with the García family in the centre. They are very friendly. Where do you live?</span>
+        <span class="note">💬 vivo (vivir -IR) · simpáticos = friendly/nice (masculine plural because a group)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Verbos Esenciales en Esta Historia — Essential Verbs</div>
+  <div class="vocab-grid">
+    <div class="vc"><span class="vc-en">-AR Verbs</span><span class="vc-es">caminar · hablar · tomar · escuchar · preguntar · llegar · cocinar</span><span class="vc-pr">ka-mee-NAR · a-BLAR · to-MAR</span><span class="vc-nt">to walk · to speak · to take/drink</span></div>
+    <div class="vc"><span class="vc-en">-ER Verbs</span><span class="vc-es">comer · beber · leer · comprender · responder · ver</span><span class="vc-pr">ko-MER · beh-BER · leh-ER</span><span class="vc-nt">to eat · to drink · to read</span></div>
+    <div class="vc"><span class="vc-en">-IR Verbs</span><span class="vc-es">vivir · escribir · abrir · recibir · decidir · compartir</span><span class="vc-pr">vee-VEER · es-kree-BEER · a-BREER</span><span class="vc-nt">to live · to write · to open</span></div>
+    <div class="vc"><span class="vc-en">High frequency -AR</span><span class="vc-es">estudiar · trabajar · buscar · necesitar · usar · mirar</span><span class="vc-pr">es-too-DYAR · tra-ba-HAR</span><span class="vc-nt">to study · to work · to search</span></div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Verb Pronunciation Patterns</div>
+    <div class="ptxt">
+      <strong>Yo form always ends in -o (unstressed):</strong> hablo <span class="ipa">A-blo</span> · como <span class="ipa">KO-mo</span> · vivo <span class="ipa">VEE-vo</span><br>
+      <strong>Ellos/ellas/ustedes always ends in -n:</strong> hablan <span class="ipa">A-blan</span> · comen <span class="ipa">KO-men</span> · viven <span class="ipa">VEE-ven</span><br>
+      <strong>Stress pattern:</strong> In most verb forms, stress falls on the STEM (root), not the ending → <span class="stress">HA</span>-blo · <span class="stress">CO</span>-mo · <span class="stress">VI</span>-vo. Exception: nosotros → habl<span class="stress">A</span>-mos (stress shifts to ending)
+    </div>
+  </div>
+
+  <div class="sl">Negation & Questions — In Amina's Voice</div>
+  <div class="story">
+    <div class="story-title">Amina practises making questions and negatives — her inner monologue</div>
+    <div class="story-text">
+      <em>"¿Hablo bien el español?"</em> — <em>Do I speak Spanish well?</em> No helper verb needed — just raise your voice!<br>
+      <em>"No hablo perfecto todavía, pero aprendo cada día."</em> — <em>I don't speak perfectly yet, but I learn every day.</em><br>
+      <em>"¿Entienden mi acento?"</em> — <em>Do they understand my accent?</em><br>
+      <em>"No como carne — soy vegetariana."</em> — <em>I don't eat meat — I'm vegetarian.</em><br>
+      <em>"¿Vives lejos de aquí?"</em> she asks Sara — <em>Do you live far from here?</em><br><br>
+      Simple. Elegant. No "do/does/don't/doesn't" — just NO before the verb for negation, or question intonation for questions!
+    </div>
+  </div>
+
+  <div class="sl">Práctica</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Practise — Present Tense in Action</div>
+    <div class="prac-item">Describe your morning using 5 verbs: "Me levanto... como... bebo... camino... llego..."</div>
+    <div class="prac-item">Ask Sara three questions about her daily life: ¿Dónde...? ¿Qué...? ¿Cuándo...?</div>
+    <div class="prac-item">Negate three things: "No como ___. No bebo ___. No trabajo en ___."</div>
+    <div class="prac-item">Describe what people around you are doing right now: "La gente camina... habla... bebe..."</div>
+  </div>
+
+  <div class="qc" id="q3">
+    <div class="q-badge">Chapter 3 Quiz</div>
+    <div class="qq">Amina wants to say "She reads books in Spanish every day" — which is correct?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">Ella lees libros en español cada día.</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">Ella lee libros en español cada día.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Ella leo libros en español cada día.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Ella leen libros en español cada día.</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(4)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 4 ══════════════ -->
+<div class="mod m4" id="mod4">
+  <div class="chap-hd">
+    <div class="chap-icon">📚</div>
+    <div class="chap-info">
+      <h2>Capítulo Cuatro: La Escuela</h2>
+      <p class="tagline">Chapter Four: School — All greetings revisited in formal and native registers, classroom conversations, and polite phrases in action.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~25 min</span>
+      <span class="ctag" style="background:var(--lil-l);color:var(--lil-d);">Greetings Practice</span>
+    </div>
+  </div>
+
+  <div class="sl">El Primer Día en la Escuela de Idiomas</div>
+  <div class="story">
+    <div class="story-title">Amina's first day at the language school — greetings come alive</div>
+    <div class="story-text">
+      The language school doors open at <em>las nueve en punto</em> — nine o'clock sharp. Amina arrives early. A teacher greets her at the door:<br><br>
+      <em>"Buenos días, señorita. Bienvenida a la Escuela Internacional de Idiomas. ¿Es usted Amina Osei?"</em> <span class="pron">BWE-nos DEE-as, se-nyo-REE-ta. BYEN-ve-NEE-da</span><br>
+      <em>Good morning, miss. Welcome to the International Language School. Are you Amina Osei?</em><br><br>
+      <em>"Sí, soy yo. Es un placer. ¿Con quién tengo el placer de hablar?"</em> — <em>Yes, that's me. It's a pleasure. Whom do I have the pleasure of speaking with?</em><br><br>
+      <em>"Soy la profesora Vega. Su sala es la número seis."</em><br><br>
+      She enters the classroom. Students from six countries. Someone calls from across the room: <em>"¡Ey! ¿Eres nueva? ¡Ven, siéntate aquí!"</em> — <em>Hey! Are you new? Come, sit here!</em>
+    </div>
+    <div class="story-note"><strong>Greetings register shift:</strong> Teacher uses FORMAL register — usted, señorita, full sentences. Student uses NATIVE/CASUAL — ¡Ey!, ¡Ven! (command), siéntate (reflexive command). Both are correct — context decides.</div>
+  </div>
+
+  <div class="sl">Greetings Master Table — Every Level, Every Context</div>
+  <div class="gram">
+    <h4>Formal ↔ Native — The Full Spectrum</h4>
+    <table class="gram-table">
+      <tr><th>Context</th><th>📖 Formal</th><th>💬 Native/Casual</th><th>Pronunciation Key</th></tr>
+      <tr><td>Morning</td><td>Buenos días, señor/señora</td><td>¡Buenas! / ¡Ey!</td><td class="prc">BWE-nos DEE-as</td></tr>
+      <tr><td>Afternoon</td><td>Buenas tardes</td><td>¡Buenas! / ¡Hola!</td><td class="prc">BWE-nas TAR-des</td></tr>
+      <tr><td>How are you?</td><td>¿Cómo está usted?</td><td>¿Qué tal? / ¿Qué onda?</td><td class="prc">KO-mo es-TA / ke TAL</td></tr>
+      <tr><td>I'm well</td><td>Estoy muy bien, gracias.</td><td>¡Bien! / ¡Todo bien!</td><td class="prc">es-TOY mwee BYEN</td></tr>
+      <tr><td>Nice to meet you</td><td>Es un placer conocerle/la.</td><td>¡Mucho gusto! / ¡Encantado/a!</td><td class="prc">en-kan-TA-do</td></tr>
+      <tr><td>Goodbye</td><td>Hasta luego. Que tenga buen día.</td><td>¡Chao! / ¡Nos vemos!</td><td class="prc">AS-ta LWEH-go / CHOW</td></tr>
+      <tr><td>Thank you</td><td>Muchas gracias. Le agradezco.</td><td>¡Mil gracias! / ¡Gracias!</td><td class="prc">GRA-syahs</td></tr>
+      <tr><td>Sorry</td><td>Lo siento mucho. Disculpe.</td><td>Perdona. / Fue sin querer.</td><td class="prc">lo SYEN-to / per-DO-na</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">En el Aula — In the Classroom</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: Spanish class begins — Amina and her classmates interact with the teacher</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩‍🏫 Profesora Vega</div>
+      <div class="msg-bubble">
+        <span class="esp">Buenos días a todos. Empezamos. Presentense, por favor — nombre, país de origen y por qué estudian español.</span>
+        <span class="eng">Good morning everyone. Let's begin. Introduce yourselves, please — name, country of origin and why you study Spanish.</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Me llamo Amina. Soy de Tanzania, de Dar es Salaam. Estudio español porque me encanta la cultura y quiero trabajar en América Latina en el futuro.</span>
+        <span class="eng">My name is Amina. I am from Tanzania, from Dar es Salaam. I study Spanish because I love the culture and I want to work in Latin America in the future.</span>
+        <span class="note">🔊 me-YA-mo a-MEE-na. SOY de tan-SA-nya. me en-KAN-ta la kool-TOO-ra</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩‍🏫 Profesora Vega</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Excelente presentación, Amina! ¿Hablas otros idiomas?</span>
+        <span class="eng">Excellent presentation, Amina! Do you speak other languages?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Sí, hablo swahili, inglés y un poco de francés. El español es mi cuarto idioma.</span>
+        <span class="eng">Yes, I speak Swahili, English and a little French. Spanish is my fourth language.</span>
+        <span class="note">💬 cuarto = fourth. Note: no article before languages after "hablo" — "hablo español" not "hablo el español"</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩‍🏫 Profesora Vega (to the class)</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Increíble! Amina es un ejemplo perfecto. Cuando no entienden algo, ¿cómo lo piden en clase?</span>
+        <span class="eng">Incredible! Amina is a perfect example. When you don't understand something, how do you ask in class?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¿Puede repetir eso más despacio, por favor? / No entiendo. ¿Me lo explica de nuevo?</span>
+        <span class="eng">Can you repeat that more slowly, please? / I don't understand. Can you explain it again?</span>
+        <span class="note">🔊 PWE-de reh-peh-TEER... des-PA-syo · no en-TYEN-do</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cul">In Spain, <strong>tú</strong> is used almost universally among students, even with professors who are fairly young. In Latin American countries, <strong>usted</strong> to teachers is the norm — even in some countries, between friends! When in doubt in a new Spanish-speaking context: start formal, follow the other person's lead.</div>
+
+  <div class="sl">Práctica</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Practise — Greetings at Every Level</div>
+    <div class="prac-item">Give Amina's class introduction in your own words — your name, where you're from, why you learn Spanish.</div>
+    <div class="prac-item">Greet the same person twice: once formally (professor), once casually (friend). Feel the register shift.</div>
+    <div class="prac-item">Respond to ¿Cómo estás? in 3 different ways: enthusiastic · neutral · tired.</div>
+    <div class="prac-item">Practise classroom survival phrases: "No entiendo. ¿Puede repetir? ¿Cómo se dice ___ en español?"</div>
+  </div>
+
+  <div class="qc" id="q4">
+    <div class="q-badge">Chapter 4 Quiz</div>
+    <div class="qq">A student says to Amina: "¿Qué onda? ¿Eres de aquí?" What register is this and what does it mean?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">Formal Spanish — "How formal are you? Are you from here?"</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">Native/casual Mexican Spanish — "What's up? Are you from here?"</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">Spanish slang for goodbye</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">A question about a wave (onda = wave)</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(5)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 5 ══════════════ -->
+<div class="mod m5" id="mod5">
+  <div class="chap-hd">
+    <div class="chap-icon">🛒</div>
+    <div class="chap-info">
+      <h2>Capítulo Cinco: El Mercado</h2>
+      <p class="tagline">Chapter Five: The Market — Food vocabulary, shopping language, numbers in prices, quantities. Amina cooks for the García family.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ctag" style="background:var(--pnk-l);color:var(--pnk-d);">Food + Shopping</span>
+    </div>
+  </div>
+
+  <div class="sl">El Sábado en el Mercado — Saturday at the Market</div>
+  <div class="story">
+    <div class="story-title">Amina decides to cook an African-Spanish fusion dinner for the García family</div>
+    <div class="story-text">
+      It's Saturday morning. The Mercado de la Paz is magnificent — stalls full of colour and life. Amina has a list. She <em>necesita</em> <span class="pron">neh-seh-SEE-ta</span> ingredients for her special rice dish.<br><br>
+      She passes <em>el puesto de frutas</em> — the fruit stall. <em>Manzanas rojas, plátanos amarillos, mangos anaranjados</em> — red apples, yellow bananas, orange mangoes. She breathes in. This is close to home.<br><br>
+      At the vegetable stall: <em>"Buenos días. Quisiera un kilo de tomates, dos cebollas grandes y medio kilo de zanahorias, por favor."</em> <span class="pron">kee-SYEH-ra oon KEE-lo de to-MA-tes</span><br><br>
+      <em>"¿Algo más?"</em> — <em>Anything else?</em> asks the vendor.<br><br>
+      <em>"Sí, ¿tiene aguacates? Los quiero maduros."</em> — <em>Yes, do you have avocados? I want ripe ones.</em><br><br>
+      <em>"¡Claro! Los de hoy están perfectos. Son tres euros el kilo."</em> <span class="pron">KLAR-o! los de OY es-TAN per-FEK-tos</span>
+    </div>
+    <div class="story-note"><strong>Vocabulary web from this story:</strong> puesto (stall) · frutas (fruits) · manzanas/plátanos/mangos · cebollas (onions) · zanahorias (carrots) · aguacates (avocados) · maduros (ripe) · kilo (kilogram) · medio kilo (half kilo)</div>
+  </div>
+
+  <div class="sl">La Despensa — The Pantry</div>
+  <div class="pic-board">
+    <div class="pic-title">🍎 Food Amina Buys — With Articles & Pronunciation</div>
+    <div class="pic-row">
+      <div class="pc"><span class="pc-em">🍅</span><span class="pc-es">el tomate</span><span class="pc-en">tomato</span><span class="pc-pr">to-MA-te</span></div>
+      <div class="pc"><span class="pc-em">🧅</span><span class="pc-es">la cebolla</span><span class="pc-en">onion</span><span class="pc-pr">seh-BO-ya</span></div>
+      <div class="pc"><span class="pc-em">🥕</span><span class="pc-es">la zanahoria</span><span class="pc-en">carrot</span><span class="pc-pr">sa-na-O-rya</span></div>
+      <div class="pc"><span class="pc-em">🥑</span><span class="pc-es">el aguacate</span><span class="pc-en">avocado</span><span class="pc-pr">a-gwa-KA-te</span></div>
+      <div class="pc"><span class="pc-em">🍚</span><span class="pc-es">el arroz</span><span class="pc-en">rice</span><span class="pc-pr">a-RROS</span></div>
+      <div class="pc"><span class="pc-em">🐔</span><span class="pc-es">el pollo</span><span class="pc-en">chicken</span><span class="pc-pr">PO-yo</span></div>
+      <div class="pc"><span class="pc-em">🧀</span><span class="pc-es">el queso</span><span class="pc-en">cheese</span><span class="pc-pr">KE-so</span></div>
+      <div class="pc"><span class="pc-em">🥚</span><span class="pc-es">el huevo</span><span class="pc-en">egg</span><span class="pc-pr">WEH-vo</span></div>
+      <div class="pc"><span class="pc-em">🍞</span><span class="pc-es">el pan</span><span class="pc-en">bread</span><span class="pc-pr">pan</span></div>
+      <div class="pc"><span class="pc-em">🥛</span><span class="pc-es">la leche</span><span class="pc-en">milk</span><span class="pc-pr">LE-che</span></div>
+      <div class="pc"><span class="pc-em">🧄</span><span class="pc-es">el ajo</span><span class="pc-en">garlic</span><span class="pc-pr">A-ho</span></div>
+      <div class="pc"><span class="pc-em">🌿</span><span class="pc-es">el cilantro</span><span class="pc-en">cilantro</span><span class="pc-pr">see-LAN-tro</span></div>
+    </div>
+  </div>
+
+  <div class="sl">La Conversación del Mercado — Full Market Dialogue</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: Amina at the fish counter — numbers, prices, negotiation</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Disculpe, ¿a cuánto está el salmón hoy?</span>
+        <span class="eng">Excuse me, how much is the salmon today?</span>
+        <span class="note">🔊 a KWAN-to es-TA el sal-MON OY</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">🐟 Pescadero</div>
+      <div class="msg-bubble">
+        <span class="esp">A dieciocho euros el kilo, señorita. Es noruego, llegó esta mañana.</span>
+        <span class="eng">Eighteen euros a kilo, miss. It's Norwegian, it arrived this morning.</span>
+        <span class="note">🔊 dyeh-SYOH-cho EH-oo-ros</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¿Y el bacalao? ¿Cuánto cuesta?</span>
+        <span class="eng">And the cod? How much does it cost?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">🐟 Pescadero</div>
+      <div class="msg-bubble">
+        <span class="esp">El bacalao está a doce euros el kilo. Para recetas, le recomiendo este — está fresco y es perfecto para hacer al horno.</span>
+        <span class="eng">The cod is twelve euros a kilo. For recipes, I recommend this one — it's fresh and perfect for baking.</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina (native style)</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Dale! Póngame trescientos gramos de bacalao y doscientos de salmón. Y si puede, córtelos en filetes, por fa.</span>
+        <span class="eng">Deal! Give me 300 grams of cod and 200 of salmon. And if you can, cut them into fillets, please.</span>
+        <span class="note">💬 ¡Dale! = Deal!/Go for it! (very native). "por fa" = "por favor" shortened. Grams: trescientos=300, doscientos=200</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Cocinando con la Familia — Cooking with the Family</div>
+  <div class="story">
+    <div class="story-title">That evening — Amina teaches the García family her mother's rice recipe</div>
+    <div class="story-text">
+      The kitchen fills with fragrance. Lucía watches, eyes wide. Pablo helps wash vegetables.<br><br>
+      <em>"¿Qué cocinas?"</em> asks Señora García. — <em>What are you cooking?</em><br>
+      <em>"Cocino arroz con pollo al estilo tanzano. Mi madre me enseñó la receta."</em> — <em>I'm cooking Tanzanian-style chicken rice. My mother taught me the recipe.</em><br><br>
+      Lucía pulls on Amina's sleeve: <em>"¿Pica mucho?"</em> — <em>Is it very spicy?</em><br>
+      Amina laughs. <em>"Un poco. ¿Te gusta la comida picante?"</em> — <em>A little. Do you like spicy food?</em><br><br>
+      <em>"¡Sí! ¡Me encanta!"</em> shouts Pablo. <em>Me encanta la comida de todo el mundo."</em> — <em>I love food from all over the world.</em><br><br>
+      Carlos opens a bottle of wine. <em>"Esta noche comemos todos juntos como una familia."</em> — <em>Tonight we all eat together as a family.</em>
+    </div>
+  </div>
+
+  <div class="sl">Práctica</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Practise — Food, Shopping & Numbers</div>
+    <div class="prac-item">Write your shopping list for one week in Spanish — use "necesito" and "quisiera" to vary your requests.</div>
+    <div class="prac-item">Practice prices aloud: your favourite meal costs €___. Say it: "Cuesta ___ euros."</div>
+    <div class="prac-item">Describe your favourite food using: sabe a (tastes like), huele a (smells like), es + adjective.</div>
+    <div class="prac-item">Roleplay: You're at the market. Ask for 1 kilo of something, the price, and whether it's fresh.</div>
+  </div>
+
+  <div class="qc" id="q5">
+    <div class="q-badge">Chapter 5 Quiz</div>
+    <div class="qq">Amina says "¡Dale! Póngame trescientos gramos." What does ¡Dale! mean and how many grams?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">Give it! — thirteen grams</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">Deal!/Go for it! — three hundred grams</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">Expensive! — thirty grams</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">Perfect! — three kilos</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(6)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 6 ══════════════ -->
+<div class="mod m6" id="mod6">
+  <div class="chap-hd">
+    <div class="chap-icon">🏥</div>
+    <div class="chap-info">
+      <h2>Capítulo Seis: El Cuerpo</h2>
+      <p class="tagline">Chapter Six: The Body — Body vocabulary in context, describing pain, health conversations. Amina visits the clinic after a cold.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~25 min</span>
+      <span class="ctag" style="background:var(--blu-l);color:var(--blu-d);">Body Vocab</span>
+    </div>
+  </div>
+
+  <div class="sl">La Gripe de Amina — Amina's Cold</div>
+  <div class="story">
+    <div class="story-title">Three weeks in Madrid — Amina catches a cold. She must visit the doctor.</div>
+    <div class="story-text">
+      Amina wakes up feeling terrible. <em>La cabeza le duele</em> <span class="pron">la ka-BE-sa le DWE-le</span> — her head hurts. <em>La garganta está inflamada</em> — her throat is inflamed. She <em>tiene fiebre</em> — she has a fever.<br><br>
+      She writes in her journal: <em>"Hoy me siento fatal. Me duelen los ojos y tengo la nariz congestionada. Los huesos me duelen también. Creo que tengo gripe."</em><br>
+      <em>Today I feel terrible. My eyes hurt and I have a stuffy nose. My bones hurt too. I think I have the flu.</em><br><br>
+      Señora García sees her face and says immediately: <em>"Amina, estás pálida. Tienes los ojos rojos. ¡Tienes que ir al médico hoy mismo!"</em><br>
+      <em>Amina, you're pale. Your eyes are red. You have to go to the doctor today!</em>
+    </div>
+    <div class="story-note"><strong>Body-language connection:</strong> <em>Me duele + singular body part</em> · <em>Me duelen + plural body parts</em>. The body part is the subject — it "hurts me." This is how GUSTAR works too: the thing does the action TO you.</div>
+  </div>
+
+  <div class="sl">El Cuerpo de Amina — Amina's Body</div>
+  <div class="pic-board">
+    <div class="pic-title">👩🏾 Body Parts — Used in This Chapter's Story</div>
+    <div class="pic-row">
+      <div class="pc"><span class="pc-em">🧠</span><span class="pc-es">la cabeza</span><span class="pc-en">head</span><span class="pc-pr">ka-BE-sa</span></div>
+      <div class="pc"><span class="pc-em">👁️</span><span class="pc-es">el ojo/los ojos</span><span class="pc-en">eye/eyes</span><span class="pc-pr">O-ho</span></div>
+      <div class="pc"><span class="pc-em">👃</span><span class="pc-es">la nariz</span><span class="pc-en">nose</span><span class="pc-pr">na-REES</span></div>
+      <div class="pc"><span class="pc-em">👄</span><span class="pc-es">la boca</span><span class="pc-en">mouth</span><span class="pc-pr">BO-ka</span></div>
+      <div class="pc"><span class="pc-em">👂</span><span class="pc-es">la oreja</span><span class="pc-en">ear</span><span class="pc-pr">o-RE-ha</span></div>
+      <div class="pc"><span class="pc-em">🫁</span><span class="pc-es">el pulmón</span><span class="pc-en">lung</span><span class="pc-pr">pool-MON</span></div>
+      <div class="pc"><span class="pc-em">🫀</span><span class="pc-es">el corazón</span><span class="pc-en">heart</span><span class="pc-pr">ko-ra-SON</span></div>
+      <div class="pc"><span class="pc-em">🦴</span><span class="pc-es">el hueso</span><span class="pc-en">bone</span><span class="pc-pr">WEH-so</span></div>
+      <div class="pc"><span class="pc-em">🦵</span><span class="pc-es">la pierna</span><span class="pc-en">leg</span><span class="pc-pr">PYER-na</span></div>
+      <div class="pc"><span class="pc-em">🤲</span><span class="pc-es">la mano</span><span class="pc-en">hand (fem!)</span><span class="pc-pr">MA-no</span></div>
+      <div class="pc"><span class="pc-em">🦶</span><span class="pc-es">el pie</span><span class="pc-en">foot</span><span class="pc-pr">PYEH</span></div>
+      <div class="pc"><span class="pc-em">💪</span><span class="pc-es">el brazo</span><span class="pc-en">arm</span><span class="pc-pr">BRA-so</span></div>
+    </div>
+  </div>
+
+  <div class="sl">En el Consultorio — At the Doctor's Office</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: Amina at the médico de guardia — formal and thorough</div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨‍⚕️ Doctor Ruiz</div>
+      <div class="msg-bubble">
+        <span class="esp">Buenos días, señorita. ¿Qué le trae por aquí hoy? ¿Cómo se encuentra?</span>
+        <span class="eng">Good morning, miss. What brings you here today? How are you feeling?</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Buenos días, doctor. Me encuentro bastante mal. Me duele mucho la cabeza, tengo la garganta muy inflamada y llevo dos días con fiebre.</span>
+        <span class="eng">Good morning, doctor. I feel quite bad. My head hurts a lot, my throat is very inflamed and I've had fever for two days.</span>
+        <span class="note">🔊 me en-KWEN-tro. me DWE-le la ka-BE-sa. YEH-vo dos DEE-as kon FYEH-breh</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨‍⚕️ Doctor Ruiz</div>
+      <div class="msg-bubble">
+        <span class="esp">Entiendo. ¿Le duelen también los oídos o los ojos?</span>
+        <span class="eng">I see. Do your ears or eyes hurt too?</span>
+        <span class="note">🔊 oídos = inner ear (o-EE-dos) vs orejas = outer ear (o-RE-has)</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Sí, los ojos me pican y tengo la nariz tapada. También me duelen los huesos y los músculos del cuello.</span>
+        <span class="eng">Yes, my eyes itch and I have a blocked nose. My bones and neck muscles also hurt.</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨‍⚕️ Doctor Ruiz</div>
+      <div class="msg-bubble">
+        <span class="esp">Abra la boca, por favor. Diga "ahhh". Bien. Es una gripe viral. Descanse mucho, beba líquidos y tome este jarabe tres veces al día.</span>
+        <span class="eng">Open your mouth, please. Say "ahhh". Good. It's a viral flu. Rest a lot, drink liquids and take this syrup three times a day.</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Gracias, doctor. ¿Cuántos días necesito descansar? Tengo clase mañana.</span>
+        <span class="eng">Thank you, doctor. How many days do I need to rest? I have class tomorrow.</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👨‍⚕️ Doctor Ruiz</div>
+      <div class="msg-bubble">
+        <span class="esp">Mínimo dos días en casa. El idioma puede esperar — la salud primero, señorita.</span>
+        <span class="eng">At least two days at home. The language can wait — health first, miss.</span>
+        <span class="note">💬 "La salud primero" = Health first — a classic Spanish phrase! Mínimo = minimum/at least.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Práctica</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Practise — Body + Health Language</div>
+    <div class="prac-item">Tell the doctor what hurts: use "Me duele ___" (singular) and "Me duelen ___" (plural) for 5 body parts.</div>
+    <div class="prac-item">Describe how someone looks: "Estás pálida. Tienes los ojos rojos. Tienes la cara ___."</div>
+    <div class="prac-item">Native health chat: text a friend about being sick — emoji allowed! "Oye, estoy malísima, me duele todo..."</div>
+    <div class="prac-item">Roleplay the doctor scene with yourself — ask AND answer both sides.</div>
+  </div>
+
+  <div class="qc" id="q6">
+    <div class="q-badge">Chapter 6 Quiz</div>
+    <div class="qq">"Me duelen los ojos." Why is it "duelen" not "duele"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">Because eyes are feminine gender</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">Because "ojos" (eyes) is plural — the verb agrees with the body part, not the person</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Duelen is more formal than duele</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">It's an irregular verb exception</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(7)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 7 ══════════════ -->
+<div class="mod m7" id="mod7">
+  <div class="chap-hd">
+    <div class="chap-icon">🌟</div>
+    <div class="chap-info">
+      <h2>Capítulo Siete: Los Amigos</h2>
+      <p class="tagline">Chapter Seven: The Friends — Everything combined. Amina's friend group covers all topics in natural, mixed conversations.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~25 min</span>
+      <span class="ctag" style="background:var(--lil-l);color:var(--lil-d);">Mixed Integration</span>
+    </div>
+  </div>
+
+  <div class="sl">Un Sábado Con Los Amigos — A Saturday with Friends</div>
+  <div class="story">
+    <div class="story-title">Amina, recovered, spends Saturday with her new friend group — all vocabularies collide naturally</div>
+    <div class="story-text">
+      Three weeks after arriving, Amina has a group. There's <em>Sara</em> from Madrid — she speaks fast and uses lots of slang. <em>Jin</em> from Korea — quiet, brilliant, loves food. <em>Marco</em> from Italy — funny, uses lots of hand gestures. <em>Fatou</em> from Senegal — they bond instantly over African food memories.<br><br>
+      They meet at Retiro Park at <em>las doce del mediodía</em> — noon. The sun is yellow. The lake is blue. <em>El cielo está azul brillante</em> and <em>los árboles son verdes y altos</em>. Nature speaks Spanish too.<br><br>
+      <em>"¡Qué día tan bonito!"</em> says Marco. <em>"Hace sol, no hace frío, estamos todos aquí..."</em> — <em>What a beautiful day! It's sunny, it's not cold, we're all here...</em><br><br>
+      <em>"Treinta y dos años tengo y nunca me sentí tan libre como hoy"</em>, says Sara quietly. <em>I am thirty-two years old and I've never felt as free as today.</em>
+    </div>
+  </div>
+
+  <div class="sl">La Gran Conversación — The Big Conversation</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Scene: The friend group at a café table — everything mixes naturally</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">😄 Marco</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Oye Amina! ¿Ya estás mejor? Nos preocupaste con tu gripe. ¡Tenías la cara tan pálida!</span>
+        <span class="eng">Hey Amina! Are you better now? You worried us with your flu. Your face was so pale!</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Ja! Sí, ya estoy bien. Me dolía todo — la cabeza, los huesos, la garganta. El médico me dijo que descansara tres días.</span>
+        <span class="eng">Ha! Yes, I'm fine now. Everything hurt — head, bones, throat. The doctor told me to rest three days.</span>
+        <span class="note">🔊 me do-LEE-a TO-do. MEEH-di-ko</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">🇸🇳 Fatou</div>
+      <div class="msg-bubble">
+        <span class="esp">Mi madre siempre dice: cuando te duele el cuerpo, comes bien y duermes mucho. ¿Qué comiste?</span>
+        <span class="eng">My mother always says: when your body hurts, you eat well and sleep a lot. What did you eat?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">La señora García me preparó sopa de pollo con zanahoria, cebolla y ajo. ¡Estaba riquísima! El caldo amarillo, la carne blanca, las verduras verdes...</span>
+        <span class="eng">Mrs García made me chicken soup with carrot, onion and garlic. It was delicious! The yellow broth, the white meat, the green vegetables...</span>
+        <span class="note">💬 Colours agreeing with nouns: caldo (m) amarillo · carne (f) blanca · verduras (f pl) verdes</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">🇰🇷 Jin</div>
+      <div class="msg-bubble">
+        <span class="esp">La señora García es muy amable. ¿Cuántos años tiene? ¿Y su marido, el médico?</span>
+        <span class="eng">Mrs García is very kind. How old is she? And her husband, the doctor?</span>
+      </div>
+    </div>
+    <div class="msg right">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Ella tiene unos cuarenta y cinco años, creo. Él tiene cincuenta y uno. Son muy distintos — ella es extrovertida y él es más serio — pero se complementan perfectamente.</span>
+        <span class="eng">She's about forty-five, I think. He's fifty-one. They're very different — she's extroverted and he's more serious — but they complement each other perfectly.</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--pnk-m);">👩 Sara</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Oye! ¡Hablo yo de mi familia también! Mi madre es enfermera — tiene los ojos azules y el pelo negro. Trabaja doce horas al día y siempre llega a casa sonriendo.</span>
+        <span class="eng">Hey! Let me talk about my family too! My mother is a nurse — she has blue eyes and black hair. She works twelve hours a day and always arrives home smiling.</span>
+        <span class="note">💬 SER for profession (es enfermera), TENER for features (tiene los ojos azules), present tense -AR verbs (trabaja, llega)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">¿Cuál es tu historia? — What's your story?</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Big Practice — Tell YOUR story using all 6 topics</div>
+    <div class="prac-item">Use NUMBERS: your age, your address, how long you've studied Spanish.</div>
+    <div class="prac-item">Use COLOURS: describe something in your life — your room, your outfit, your favourite thing.</div>
+    <div class="prac-item">Use SER/ESTAR: describe yourself (permanent traits with SER) and how you feel right now (ESTAR).</div>
+    <div class="prac-item">Use FAMILY: introduce your family in 3-4 sentences — use "es", "tiene", "vive en".</div>
+    <div class="prac-item">Use VERBS: say 5 things you do every day — camino, como, trabajo, estudio, leo...</div>
+    <div class="prac-item">Use FOOD/BODY: say what you ate today and if anything hurts right now.</div>
+  </div>
+
+  <div class="qc" id="q7">
+    <div class="q-badge">Chapter 7 Quiz</div>
+    <div class="qq">Sara says: "Trabaja doce horas al día y siempre llega a casa sonriendo." What are the two -AR verbs and who do they refer to?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q7',this,'w')">trabaja and llegar — referring to Sara</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">trabaja and llega — both ella forms, referring to Sara's mother</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">trabajar and llegar — infinitive forms</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">trabajamos and llegamos — nosotros forms</button>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(8)">Siguiente capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 8 ══════════════ -->
+<div class="mod m8" id="mod8">
+  <div class="chap-hd">
+    <div class="chap-icon">🔁</div>
+    <div class="chap-info">
+      <h2>Capítulo Ocho: La Revisión</h2>
+      <p class="tagline">Chapter Eight: The Review — Full consolidation of ALL topics through Amina's letters, journal entries, and pronunciation drills.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~25 min</span>
+      <span class="ctag" style="background:var(--blu-l);color:var(--blu-d);">Full Review</span>
+    </div>
+  </div>
+
+  <div class="sl">La Carta a Casa — Amina's Letter Home</div>
+  <div class="story">
+    <div class="story-title">One month in — Amina writes a full letter to her mother. Every grammar topic appears.</div>
+    <div class="story-text">
+      <em>Querida mamá:</em><br><br>
+      <em>Hoy es el diecisiete de octubre.</em> [NUMBERS — date] <em>Estoy en Madrid desde hace un mes.</em> [ESTAR — location/duration]<br><br>
+      <em>La familia García es perfecta.</em> [SER — permanent character] <em>Carlos es médico y Elena es profesora.</em> [SER — profession] <em>Sus hijos son adorables.</em> [SER — character]<br><br>
+      <em>El apartamento es pequeño pero está limpio y ordenado.</em> [SER for size, ESTAR for state] <em>Las paredes son blancas y las cortinas son azules.</em> [COLOURS + SER]<br><br>
+      <em>Cada mañana me despierto a las siete, me ducho, me visto y como con la familia.</em> [VERBS: despertar, duchar, vestir, comer] <em>Después camino a la escuela — son treinta minutos a pie.</em> [VERBS + NUMBERS]<br><br>
+      <em>En el mercado compro frutas, verduras, arroz y pollo.</em> [FOOD] <em>El fin de semana cocino platos africanos para la familia — les encanta.</em> [VERBS]<br><br>
+      <em>La semana pasada estuve enferma. Me dolía la cabeza y la garganta.</em> [BODY] <em>Fui al médico y me recetó jarabe. Ya estoy bien.</em> [HEALTH]<br><br>
+      <em>Te quiero muchísimo. Cuídate.</em><br>
+      <em>Tu hija que te adora, Amina.</em>
+    </div>
+    <div class="story-note"><strong>Total coverage in one letter:</strong> Date (numbers) · ESTAR for location · SER for identity/traits · SER for professions · Colours · Reflexive daily routine · Present tense verbs · Food shopping · Body parts · Health. This is what Spanish fluency looks like — grammar woven into meaning.</div>
+  </div>
+
+  <div class="sl">Pronunciation Consolidation — The Sounds of Amina's Spanish</div>
+  <div class="pbox">
+    <div class="plbl">Full Pronunciation Review — Every Sound Category</div>
+    <div class="ptxt">
+      <strong>VOWELS (always consistent):</strong> <span class="ipa">a=ah</span> <span class="ipa">e=eh</span> <span class="ipa">i=ee</span> <span class="ipa">o=oh</span> <span class="ipa">u=oo</span><br>
+      Practice: <em>aeropuerto</em> → <span class="ipa">ah-eh-ro-PWER-to</span> (every vowel distinct)<br><br>
+      <strong>SILENT H:</strong> <em>huevo</em> → <span class="ipa">WEH-vo</span> · <em>hola</em> → <span class="ipa">O-la</span> · <em>hablar</em> → <span class="ipa">ah-BLAR</span><br><br>
+      <strong>J = deep H:</strong> <em>ajo</em> → <span class="ipa">A-ho</span> · <em>familia</em> → <span class="ipa">fa-MEE-lya</span> · <em>viaje</em> → <span class="ipa">BYAH-heh</span><br><br>
+      <strong>LL = Y sound:</strong> <em>llamar</em> → <span class="ipa">ya-MAR</span> · <em>pollo</em> → <span class="ipa">PO-yo</span> · <em>ella</em> → <span class="ipa">E-ya</span><br><br>
+      <strong>Ñ = NY:</strong> <em>mañana</em> → <span class="ipa">ma-NYA-na</span> · <em>España</em> → <span class="ipa">es-PA-nya</span> · <em>niño</em> → <span class="ipa">NEE-nyo</span><br><br>
+      <strong>V = B (identical in Spanish!):</strong> <em>vivir</em> → <span class="ipa">bee-BEER</span> · <em>volver</em> → <span class="ipa">bol-BER</span><br><br>
+      <strong>RR = rolled:</strong> <em>arroz</em> → <span class="ipa">a-RROS</span> · <em>perro</em> → <span class="ipa">PE-rro</span> · <em>tierra</em> → <span class="ipa">TYEH-rra</span><br><br>
+      <strong>STRESS RULE:</strong> Words ending in vowel/n/s → stress 2nd-to-last syllable. Words ending in consonant → stress last syllable. Accent marks OVERRIDE all rules.
+    </div>
+  </div>
+
+  <div class="sl">Grammar Express Review — All Topics, One Table</div>
+  <div class="gram">
+    <h4>Everything Amina Knows — Quick Reference</h4>
+    <table class="gram-table">
+      <tr><th>Topic</th><th>Key Rule</th><th>Amina's Example</th></tr>
+      <tr><td><strong>Articles</strong></td><td>el/la/los/las (the) · un/una/unos/unas (a/some)</td><td class="prc">la familia · el médico · los ojos · unas flores</td></tr>
+      <tr><td><strong>Colours</strong></td><td>Adjectives agree with noun gender+number</td><td class="prc">el sofá verde · la blusa azul · las flores amarillas</td></tr>
+      <tr><td><strong>Numbers</strong></td><td>1-15 unique; 16+ combinable; cien=100</td><td class="prc">Son diecisiete euros. Tengo veinticuatro años.</td></tr>
+      <tr><td><strong>SER</strong></td><td>Identity, origin, profession, character, time, material</td><td class="prc">Soy de Tanzania. Es médico. Son amables.</td></tr>
+      <tr><td><strong>ESTAR</strong></td><td>Location, temporary state, emotion, health</td><td class="prc">Estoy en Madrid. Estoy bien. El café está frío.</td></tr>
+      <tr><td><strong>-AR verbs</strong></td><td>-o -as -a -amos -áis -an</td><td class="prc">Camino, hablas, cocina, comemos, llegan.</td></tr>
+      <tr><td><strong>-ER/-IR verbs</strong></td><td>-o -es -e -emos/-imos -éis/-ís -en</td><td class="prc">Leo, bebes, vive, escribimos, comen.</td></tr>
+      <tr><td><strong>Negation</strong></td><td>NO before verb — no helpers needed</td><td class="prc">No como carne. No hablo francés bien.</td></tr>
+      <tr><td><strong>Questions</strong></td><td>Inversion or rising intonation — no "do/does"</td><td class="prc">¿Hablas español? · ¿Dónde vives?</td></tr>
+      <tr><td><strong>Body vocab</strong></td><td>Me duele + singular · Me duelen + plural</td><td class="prc">Me duele la cabeza. Me duelen los ojos.</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Formal vs Native — The Amina Scale</div>
+  <div class="cmp">
+    <div class="cl">
+      <h4>📖 Formal Register — Amina with Adults</h4>
+      <p><em>"Buenos días, doctor. Me encuentro bastante mal. Me duele la cabeza y llevo dos días con fiebre. ¿Podría examinarme?"</em><br><br>
+      Full sentences · usted throughout · quisiera/podría for requests · no shortcuts · complete verb forms</p>
+    </div>
+    <div class="cr">
+      <h4>💬 Native Register — Amina with Friends</h4>
+      <p><em>"¡Ey! ¿Qué tal? ¡Estoy malísima tía! Me duele todo y no puedo ni respirar. ¿Tienes algo para la gripe?"</em><br><br>
+      Tía (girl/mate) · malísima (superlative) · ni = not even · shortcuts · emotion-first approach</p>
+    </div>
+  </div>
+
+  <div class="sl">Capítulo 8 — Triple Quiz</div>
+  <div class="qc" id="q8a">
+    <div class="q-badge">Review Quiz A — SER vs ESTAR</div>
+    <div class="qq">"El café ___ frío" (the coffee is cold right now, having gone cold). Which verb and why?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8a',this,'w')">ES frío — because cold is an adjective</button>
+      <button class="qopt" onclick="chk('q8a',this,'c')">ESTÁ frío — it changed from hot to cold (temporary state)</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">Either verb works — no difference</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">ES frío because it's a fact about coffee</button>
+    </div>
+    <div class="qfb" id="q8a-fb"></div>
+  </div>
+
+  <div class="qc" id="q8b" style="margin-top:1rem;">
+    <div class="q-badge">Review Quiz B — Verb Forms</div>
+    <div class="qq">Amina writes: "Nosotros ___ (escribir) cartas todos los domingos." Which form?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8b',this,'w')">escribemos</button>
+      <button class="qopt" onclick="chk('q8b',this,'c')">escribimos</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">escriban</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">escriben</button>
+    </div>
+    <div class="qfb" id="q8b-fb"></div>
+  </div>
+  <button class="nxtbtn" onclick="go(9)">Último capítulo →</button>
+</div>
+
+<!-- ══════════════ CHAPTER 9 ══════════════ -->
+<div class="mod m9" id="mod9">
+  <div class="chap-hd">
+    <div class="chap-icon">✍️</div>
+    <div class="chap-info">
+      <h2>Capítulo Nueve: Tu Historia</h2>
+      <p class="tagline">Chapter Nine: Your Story — You become the protagonist. Extended practice prompts, your own conversations, and final challenge.</p>
+    </div>
+    <div class="chap-meta">
+      <span class="ttag">⏱ ~20 min</span>
+      <span class="ctag" style="background:var(--lil-l);color:var(--lil-d);">Your Practice</span>
+    </div>
+  </div>
+
+  <div class="sl">Ahora Eres Tú — Now It's You</div>
+  <div class="story">
+    <div class="story-title">You arrive in a Spanish-speaking city. You are the protagonist now.</div>
+    <div class="story-text">
+      Imagine: You have just arrived. The air is different. The signs are in Spanish. Someone is walking towards you, ready to speak.<br><br>
+      <em>You</em> have to greet them. <em>You</em> have to describe yourself. <em>You</em> have to ask for directions, order food, tell a doctor what's wrong, describe your family.<br><br>
+      You have everything you need. Amina is your proof. She arrived knowing nothing but the alphabet, and now she writes letters, has friends, navigates markets, and speaks to doctors.<br><br>
+      <em>"El español no es solo un idioma,"</em> Amina writes in her journal. <em>"Es una llave que abre el mundo."</em><br>
+      <em>Spanish is not just a language. It is a key that opens the world.</em>
+    </div>
+  </div>
+
+  <div class="sl">Tu Propia Historia — Write Your Own Story Scenes</div>
+  <div class="practice">
+    <div class="prac-title">✏️ Scene 1: Tu Llegada (Your Arrival)</div>
+    <div class="prac-item">Write 3 sentences about arriving in a Spanish city. Include: a greeting, a number (your flight/taxi), and a colour (something you see).</div>
+    <div class="prac-item">Write your first conversation at the airport — ask for directions, formally.</div>
+    <div class="prac-item">Describe the sky, the buildings, the street using colours and articles: "El cielo es ___, las calles son ___."</div>
+  </div>
+
+  <div class="practice">
+    <div class="prac-title">✏️ Scene 2: Tu Familia (Your Family)</div>
+    <div class="prac-item">Introduce your family to a new friend: 4-5 sentences using SER (for traits/professions) and ESTAR (for current states).</div>
+    <div class="prac-item">Describe one family member physically: hair colour, eye colour, height, personality.</div>
+    <div class="prac-item">Video-call scene: write both sides of a 6-line conversation with your mother — use both verbs!</div>
+  </div>
+
+  <div class="practice">
+    <div class="prac-title">✏️ Scene 3: Tu Día (Your Day)</div>
+    <div class="prac-item">Write a paragraph about your typical morning — minimum 6 different verbs including reflexives.</div>
+    <div class="prac-item">Narrate your last meal: what did you buy? Where? How much did it cost? How did it taste?</div>
+    <div class="prac-item">Tell a friend where you're going and what you're doing this weekend in Spanish.</div>
+  </div>
+
+  <div class="sl">La Conversación Final — Your Showcase</div>
+  <div class="dialogue">
+    <div class="dlg-scene">Your final challenge: Amina meets YOU at the language school — respond to every line</div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Hola! ¿Eres nueva/nuevo aquí? Yo soy Amina. ¿Cómo te llamas?</span>
+        <span class="eng">Hi! Are you new here? I'm Amina. What's your name?</span>
+        <span class="note">✏️ Respond: greet her, give your name, where you're from</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¡Qué interesante! ¿Y cómo es tu familia? ¿Tienes hermanos?</span>
+        <span class="eng">How interesting! And what is your family like? Do you have siblings?</span>
+        <span class="note">✏️ Respond: describe your family using SER and TENER, include at least one colour</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¿Qué haces normalmente en un día? ¿A qué hora te despiertas?</span>
+        <span class="eng">What do you normally do in a day? What time do you wake up?</span>
+        <span class="note">✏️ Respond: use at least 4 present tense verbs, include a time (number)</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">¿Qué comes normalmente? ¿Cocinas en casa o comes fuera?</span>
+        <span class="eng">What do you normally eat? Do you cook at home or eat out?</span>
+        <span class="note">✏️ Respond: use food vocabulary, describe a meal or preference</span>
+      </div>
+    </div>
+    <div class="msg">
+      <div class="msg-speaker" style="color:var(--lil-m);">👩🏾 Amina</div>
+      <div class="msg-bubble">
+        <span class="esp">Y ahora mismo, ¿cómo te sientes? ¿Estás nerviosa/nervioso o emocionada/emocionado?</span>
+        <span class="eng">And right now, how do you feel? Are you nervous or excited?</span>
+        <span class="note">✏️ Respond: use ESTAR for your current emotion + a complete sentence explaining why</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Tu Pronunciación Final — 10 Sentences to Say Aloud</div>
+  <div class="pbox">
+    <div class="plbl">Read These Aloud — Apply All Pronunciation Rules</div>
+    <div class="ptxt">
+      1. <em>Hola, me llamo Amina y estoy aprendiendo español.</em> <span class="ipa">me YA-mo · es-TOY</span><br>
+      2. <em>Mi familia vive en una casa blanca con ventanas azules.</em> <span class="ipa">VEE-ve · BLAN-ka</span><br>
+      3. <em>Todos los días camino al mercado y compro frutas y verduras.</em> <span class="ipa">ka-MEE-no · KOM-pro</span><br>
+      4. <em>La señora García es profesora y su marido es médico.</em> <span class="ipa">se-NYO-ra · pro-fe-SO-ra · MEH-dee-ko</span><br>
+      5. <em>¿Cuánto cuesta un kilo de tomates, por favor?</em> <span class="ipa">KWAN-to KWES-ta · to-MA-tes</span><br>
+      6. <em>Me duele la cabeza y tengo la garganta inflamada.</em> <span class="ipa">me DWE-le · gar-GAN-ta</span><br>
+      7. <em>Ella bebe café y lee el periódico cada mañana.</em> <span class="ipa">BE-be · leh-eh · mah-NYA-na</span><br>
+      8. <em>¿Eres de aquí? ¡Mucho gusto! Yo soy de Tanzania.</em> <span class="ipa">MOO-cho GOOS-to</span><br>
+      9. <em>Los huesos me duelen cuando hace mucho frío.</em> <span class="ipa">WEH-sos · DWE-len · FREE-o</span><br>
+      10. <em>El cielo está azul brillante y los árboles son verdes y altos.</em> <span class="ipa">SYEH-lo · ah-SOOL · ar-BO-les · VER-des</span>
+    </div>
+  </div>
+
+  <div class="sl">Prueba Final — The Grand Quiz</div>
+  <div class="qc" id="q9a">
+    <div class="q-badge">Final Quiz A</div>
+    <div class="qq">Which sentence uses SER AND ESTAR both correctly in one sentence?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q9a',this,'w')">Soy cansada porque estoy profesora.</button>
+      <button class="qopt" onclick="chk('q9a',this,'c')">Soy de Tanzania pero estoy en Madrid ahora.</button>
+      <button class="qopt" onclick="chk('q9a',this,'w')">Estoy de Tanzania y soy en Madrid.</button>
+      <button class="qopt" onclick="chk('q9a',this,'w')">Soy bien y estoy tanzana.</button>
+    </div>
+    <div class="qfb" id="q9a-fb"></div>
+  </div>
+
+  <div class="qc" id="q9b" style="margin-top:1rem;">
+    <div class="q-badge">Final Quiz B — Colour + Article Agreement</div>
+    <div class="qq">Amina says "Las paredes son ___" (walls=feminine plural). She wants to say they are white. Which is correct?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q9b',this,'w')">Las paredes son blanco.</button>
+      <button class="qopt" onclick="chk('q9b',this,'c')">Las paredes son blancas.</button>
+      <button class="qopt" onclick="chk('q9b',this,'w')">Las paredes son blancos.</button>
+      <button class="qopt" onclick="chk('q9b',this,'w')">Las paredes son blanc.</button>
+    </div>
+    <div class="qfb" id="q9b-fb"></div>
+  </div>
+
+  <div id="endZone" style="margin-top:1.5rem;">
+    <button class="nxtbtn" onclick="finish()" id="endBtn" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      🌸 ¡Completar el Curso! — Finish the Course
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done-wrap">
+      <span class="medal">🌸</span>
+      <h2>¡Lo lograste, protagonista!</h2>
+      <p>You have completed <em>La Historia de Amina</em> — a full 4-hour story-based Spanish practice course. You've reviewed the alphabet, numbers, colours, articles, SER vs ESTAR, family vocabulary, all present tense verbs, food, shopping, body parts, and greetings — all woven into one living story.</p>
+      <div class="score-ring"><span id="snum">—</span><span>Score</span></div>
+      <p style="margin-top:1rem;"><strong>Your next chapter:</strong> Start reading short Spanish books (nivel A2/B1), watch Spanish Netflix with Spanish subtitles, and practise writing your own daily journal entries in Spanish. You are Amina now.</p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:700;color:var(--lil-d);">El español es tu llave. Spanish is your key. 💜</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.pg -->
+
+<script>
+const TOTAL=13;let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('active');if(i===n-1)b.classList.add('active');});
+  const pct=((n-1)/9*100)+11.1;
+  document.getElementById('prog').style.width=Math.min(pct,100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){
+    btn.classList.add('ok');
+    fb.textContent='✓ ¡Correcto! ¡Perfecto!';fb.className='qfb y';scores[id]=1;
+  }else{
+    btn.classList.add('no');
+    sec.querySelectorAll('.qopt').forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');});
+    fb.textContent='✗ Not quite — the correct answer is highlighted. Keep going!';fb.className='qfb n';scores[id]=0;
+  }
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>

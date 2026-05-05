@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Español! Advanced Basics — 4-Hour Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lilac: #c8b4e3;
+  --lilac-light: #ede4f8;
+  --lilac-mid: #a98fd4;
+  --lilac-deep: #7c5fb5;
+  --pink: #f2c4ce;
+  --pink-light: #fce8ed;
+  --pink-mid: #e091a8;
+  --pink-deep: #c4607e;
+  --blue: #b8d8f0;
+  --blue-light: #dceefa;
+  --blue-mid: #7db8e0;
+  --blue-deep: #4a8fc2;
+  --cream: #fdfaf6;
+  --white: #ffffff;
+  --text: #2d1f3d;
+  --text-mid: #5c4a70;
+  --text-soft: #9b8aac;
+  --border: rgba(200,180,227,0.35);
+  --shadow: 0 4px 24px rgba(140,100,200,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#c8b4e3 0%,#e8c4d0 45%,#a8cce8 100%);
+  padding:3rem 2rem 2.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-deco{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.12);
+}
+.hero-deco.d1{width:280px;height:280px;top:-100px;left:-80px;}
+.hero-deco.d2{width:200px;height:200px;bottom:-60px;right:-50px;}
+.hero-deco.d3{width:120px;height:120px;top:20px;right:20%;}
+.hero-chip{
+  display:inline-block;
+  background:rgba(255,255,255,0.3);
+  border:1.5px solid rgba(255,255,255,0.55);
+  border-radius:100px;
+  padding:5px 18px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:#fff;
+  margin-bottom:1.2rem;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:700;
+  color:#fff;
+  text-shadow:0 2px 20px rgba(80,30,120,0.18);
+  line-height:1.15;
+  margin-bottom:.5rem;
+}
+.hero-sub{
+  font-size:15px;
+  color:rgba(255,255,255,0.9);
+  font-weight:400;
+  margin-bottom:1.5rem;
+  max-width:500px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.stat-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:1.4rem;}
+.stat-pill{
+  background:rgba(255,255,255,0.28);
+  border:1px solid rgba(255,255,255,0.45);
+  border-radius:100px;
+  padding:6px 16px;
+  font-size:13px;
+  font-weight:600;
+  color:#fff;
+  display:flex;align-items:center;gap:6px;
+}
+.prog-wrap{
+  background:rgba(255,255,255,0.2);
+  border-radius:100px;
+  height:5px;
+  max-width:600px;
+  margin:0 auto;
+  overflow:hidden;
+}
+.prog-fill{
+  height:100%;
+  background:rgba(255,255,255,0.85);
+  border-radius:100px;
+  transition:width .6s cubic-bezier(.4,0,.2,1);
+  width:12.5%;
+}
+
+/* NAV */
+.top-nav{
+  display:flex;
+  gap:6px;
+  padding:.9rem 1.5rem;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:200;
+}
+.nav-btn{
+  padding:6px 13px;
+  border-radius:100px;
+  border:1.5px solid var(--lilac-mid);
+  background:transparent;
+  color:var(--text-mid);
+  font-family:'DM Sans',sans-serif;
+  font-size:11.5px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.nav-btn:hover{background:var(--lilac-light);}
+.nav-btn.active{background:var(--lilac-mid);color:#fff;border-color:var(--lilac-mid);}
+.nav-btn.done{background:var(--pink-light);border-color:var(--pink-mid);color:var(--pink-deep);}
+
+/* LAYOUT */
+.page{padding:2rem 1.5rem;max-width:900px;margin:0 auto;}
+.module{display:none;animation:fadeUp .4s ease;}
+.module.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* MODULE HEADER */
+.mod-header{
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+  margin-bottom:2rem;
+  padding:1.4rem 1.6rem;
+  background:var(--white);
+  border-radius:20px;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.mod-num{
+  width:52px;height:52px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;
+  font-weight:700;
+  flex-shrink:0;
+}
+.mod-info h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.2;
+}
+.mod-info p{font-size:13.5px;color:var(--text-soft);margin-top:3px;line-height:1.5;}
+.mod-meta{
+  margin-left:auto;
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+  flex-shrink:0;
+}
+.time-tag{
+  background:var(--blue-light);
+  color:var(--blue-deep);
+  border-radius:100px;
+  padding:4px 13px;
+  font-size:11.5px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.level-tag{
+  border-radius:100px;
+  padding:3px 12px;
+  font-size:10.5px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+/* SECTION LABELS */
+.sec-label{
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:var(--text-soft);
+  margin:2rem 0 .8rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.sec-label::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+
+/* CARDS */
+.card{
+  background:var(--white);
+  border-radius:16px;
+  border:1px solid var(--border);
+  padding:1.3rem 1.5rem;
+  margin-bottom:1rem;
+  box-shadow:var(--shadow);
+}
+.card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;
+  font-weight:600;
+  margin-bottom:.6rem;
+  color:var(--text);
+}
+.card p{font-size:14px;line-height:1.75;color:var(--text-mid);}
+
+/* PICTORIALS */
+.pic-board{
+  background:linear-gradient(135deg,var(--blue-light),var(--lilac-light));
+  border-radius:16px;
+  padding:1.3rem;
+  margin-bottom:1rem;
+  border:1px solid rgba(184,216,240,0.4);
+}
+.pic-title{
+  font-size:10.5px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue-deep);margin-bottom:.9rem;
+}
+.pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;}
+.pic-item{
+  background:var(--white);
+  border-radius:12px;
+  padding:.75rem .5rem;
+  text-align:center;
+  border:1px solid rgba(200,180,227,0.2);
+  transition:transform .2s;
+}
+.pic-item:hover{transform:translateY(-3px);}
+.pic-emoji{font-size:1.9rem;display:block;margin-bottom:5px;line-height:1;}
+.pic-esp{font-size:12.5px;font-weight:700;color:var(--text);display:block;}
+.pic-eng{font-size:10.5px;color:var(--text-soft);display:block;margin-top:1px;}
+.pic-pron{font-size:10px;color:var(--blue-deep);display:block;font-style:italic;margin-top:1px;}
+
+/* VOCAB CARDS */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:.5rem;}
+.vocab-card{
+  background:linear-gradient(135deg,var(--lilac-light),var(--pink-light));
+  border-radius:13px;
+  padding:.9rem 1rem;
+  border:1px solid rgba(200,180,227,0.25);
+  transition:transform .2s;
+}
+.vocab-card:hover{transform:translateY(-2px);}
+.vc-eng{font-size:10.5px;color:var(--text-soft);font-weight:600;text-transform:uppercase;letter-spacing:1px;}
+.vc-esp{font-size:1.05rem;font-weight:700;color:var(--text);margin-top:2px;display:block;}
+.vc-pron{font-size:11.5px;color:var(--blue-deep);font-style:italic;margin-top:2px;display:block;}
+.vc-note{font-size:11px;color:var(--pink-deep);margin-top:4px;font-weight:600;display:block;}
+
+/* COMPARE */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.5rem 0 1rem;}
+.cmp-l{
+  background:var(--lilac-light);
+  border-radius:13px;padding:1rem;
+  border:1.5px solid rgba(169,143,212,0.3);
+}
+.cmp-r{
+  background:var(--pink-light);
+  border-radius:13px;padding:1rem;
+  border:1.5px solid rgba(224,145,168,0.3);
+}
+.cmp-l h4{color:var(--lilac-deep);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.6rem;}
+.cmp-r h4{color:var(--pink-deep);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.6rem;}
+.cmp-l p,.cmp-r p{font-size:13.5px;color:var(--text-mid);line-height:1.7;}
+
+/* PHRASE ROWS */
+.prow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;
+  border-bottom:1px dashed rgba(200,180,227,0.3);
+  gap:12px;
+}
+.prow:last-child{border-bottom:none;}
+.prow-esp{font-weight:700;color:var(--text);font-size:14px;}
+.prow-eng{color:var(--text-soft);font-size:12.5px;text-align:right;}
+.prow-pron{color:var(--blue-deep);font-size:11.5px;font-style:italic;margin-top:1px;}
+
+/* HIGHLIGHT BOXES */
+.hl-box{
+  background:linear-gradient(135deg,var(--pink-light),var(--lilac-light));
+  border-left:4px solid var(--pink-mid);
+  border-radius:0 13px 13px 0;
+  padding:1rem 1.2rem;
+  margin:.8rem 0;
+  font-size:13.5px;
+  line-height:1.75;
+  color:var(--text-mid);
+}
+.hl-box strong{color:var(--text);}
+.hl-box.blue{
+  background:linear-gradient(135deg,var(--blue-light),var(--lilac-light));
+  border-left-color:var(--blue-mid);
+}
+.hl-box.purple{
+  background:linear-gradient(135deg,var(--lilac-light),var(--blue-light));
+  border-left-color:var(--lilac-mid);
+}
+
+/* PRONUNCIATION BOX */
+.pron-box{
+  background:linear-gradient(135deg,#e8f4ff,#f0e8ff);
+  border-radius:14px;
+  padding:1.1rem 1.3rem;
+  margin:.8rem 0;
+  border:1px solid rgba(122,160,220,0.3);
+}
+.pron-label{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--blue-deep);margin-bottom:.5rem;
+  display:flex;align-items:center;gap:6px;
+}
+.pron-label::before{content:'🔊';}
+.pron-text{font-size:14px;color:var(--text-mid);line-height:1.8;}
+.pron-text .ipa{
+  display:inline-block;
+  background:var(--white);
+  border:1px solid var(--blue-light);
+  border-radius:6px;
+  padding:1px 8px;
+  font-size:13px;
+  color:var(--blue-deep);
+  font-family:monospace;
+  margin:0 2px;
+}
+.pron-text .stress{color:var(--lilac-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+
+/* CULTURE NOTES */
+.culture{
+  background:linear-gradient(135deg,#fff9e6,#fff0fa);
+  border-radius:13px;padding:1rem 1.2rem;
+  margin:.8rem 0;
+  border:1px solid rgba(240,190,80,0.25);
+  font-size:13.5px;color:var(--text-mid);line-height:1.75;
+}
+.culture::before{content:'🌟 Cultura: ';font-weight:700;color:#b07020;}
+
+/* CONJ TABLES */
+.conj-wrap{overflow-x:auto;margin-top:.5rem;}
+.conj-table{width:100%;border-collapse:collapse;font-size:14px;}
+.conj-table th{
+  background:var(--lilac-light);color:var(--lilac-deep);
+  padding:9px 14px;text-align:left;
+  font-weight:700;font-size:11px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.conj-table th:first-child{border-radius:8px 0 0 0;}
+.conj-table th:last-child{border-radius:0 8px 0 0;}
+.conj-table td{
+  padding:9px 14px;
+  border-bottom:1px solid rgba(200,180,227,0.18);
+  color:var(--text);
+}
+.conj-table td:last-child{font-weight:700;color:var(--lilac-deep);}
+.conj-table td.pron-col{color:var(--blue-deep);font-style:italic;font-size:12.5px;}
+.conj-table tr:nth-child(even) td{background:rgba(240,230,255,0.35);}
+.conj-table tr:last-child td{border-bottom:none;}
+
+/* SCENARIO */
+.scenario{
+  background:var(--blue-light);
+  border-radius:14px;padding:1.1rem 1.3rem;
+  margin:.8rem 0;
+  border:1px solid rgba(184,216,240,0.5);
+}
+.scn-title{
+  font-size:10.5px;font-weight:700;color:var(--blue-deep);
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.8rem;
+}
+.bubble{
+  background:var(--white);border-radius:12px;
+  padding:9px 13px;margin:6px 0;
+  font-size:13.5px;border:1px solid rgba(200,180,227,0.22);
+}
+.bubble .spk{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.bubble .tr{font-size:11.5px;color:var(--text-soft);font-style:italic;margin-top:2px;}
+.bubble.b{margin-left:22px;}
+
+/* RULE BOXES */
+.rule-box{
+  background:var(--white);
+  border-radius:14px;
+  border:2px solid var(--lilac-light);
+  padding:1.2rem 1.4rem;
+  margin:.8rem 0;
+}
+.rule-box h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:600;
+  color:var(--lilac-deep);margin-bottom:.6rem;
+}
+.rule-list{list-style:none;}
+.rule-list li{
+  padding:7px 0;
+  border-bottom:1px solid rgba(200,180,227,0.2);
+  font-size:13.5px;color:var(--text-mid);
+  display:flex;gap:8px;align-items:flex-start;
+  line-height:1.6;
+}
+.rule-list li:last-child{border-bottom:none;}
+.rule-list li::before{content:'→';color:var(--lilac-mid);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* GENDER VISUAL */
+.gender-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.5rem 0;}
+.gen-card{
+  border-radius:14px;padding:1.1rem;
+  border:2px solid transparent;
+}
+.gen-card.masc{
+  background:linear-gradient(135deg,#e0eeff,#ddf0ff);
+  border-color:rgba(100,160,240,0.3);
+}
+.gen-card.fem{
+  background:linear-gradient(135deg,#ffe0ec,#fff0f5);
+  border-color:rgba(224,145,168,0.3);
+}
+.gen-card h4{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.7rem;}
+.gen-card.masc h4{color:var(--blue-deep);}
+.gen-card.fem h4{color:var(--pink-deep);}
+.gen-example{
+  display:flex;justify-content:space-between;
+  font-size:13.5px;padding:5px 0;
+  border-bottom:1px dashed rgba(200,180,227,0.3);
+}
+.gen-example:last-child{border-bottom:none;}
+.gen-word{font-weight:700;color:var(--text);}
+.gen-meaning{color:var(--text-soft);font-size:12.5px;}
+
+/* QUIZ */
+.quiz-card{
+  background:var(--white);
+  border-radius:16px;
+  padding:1.4rem 1.5rem;
+  margin-top:1.2rem;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.quiz-header{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:1rem;
+}
+.quiz-badge{
+  background:var(--lilac-light);
+  color:var(--lilac-deep);
+  border-radius:100px;
+  padding:3px 12px;
+  font-size:11px;
+  font-weight:700;
+}
+.quiz-num{font-size:12px;color:var(--text-soft);font-weight:500;}
+.quiz-q{font-size:15px;font-weight:600;color:var(--text);margin-bottom:.9rem;line-height:1.5;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{
+  background:var(--blue-light);
+  border:1.5px solid transparent;
+  border-radius:11px;
+  padding:10px 14px;
+  font-family:'DM Sans',sans-serif;
+  font-size:13.5px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+  color:var(--text);text-align:left;
+  line-height:1.4;
+}
+.qopt:hover{border-color:var(--lilac-mid);background:var(--lilac-light);}
+.qopt.correct{background:#d5f5e3;border-color:#58c98a;color:#1a6b3c;}
+.qopt.wrong{background:var(--pink-light);border-color:var(--pink-mid);color:#a03355;}
+.qopt:disabled{cursor:default;}
+.quiz-fb{
+  margin-top:.8rem;font-size:13.5px;font-weight:600;
+  min-height:22px;padding:0 2px;
+}
+.quiz-fb.ok{color:#1a6b3c;}
+.quiz-fb.no{color:#a03355;}
+
+/* NEXT BTN */
+.next-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--blue-mid),var(--lilac-mid));
+  color:#fff;border:none;border-radius:100px;
+  padding:12px 28px;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;font-weight:600;
+  cursor:pointer;margin-top:1.8rem;
+  transition:all .25s;
+  box-shadow:0 4px 16px rgba(140,100,200,0.2);
+}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(140,100,200,0.3);}
+
+/* FILL IN BLANK */
+.fill-blank{
+  display:inline-block;
+  background:var(--lilac-light);
+  border-bottom:2px solid var(--lilac-mid);
+  min-width:80px;padding:2px 8px;
+  border-radius:4px 4px 0 0;
+  font-weight:700;color:var(--lilac-deep);
+  font-size:14px;
+}
+
+/* EXAMPLE ROWS */
+.ex-row{
+  background:var(--lilac-light);
+  border-radius:10px;
+  padding:10px 14px;
+  margin:6px 0;
+  font-size:13.5px;
+  display:flex;flex-direction:column;gap:3px;
+}
+.ex-row .esp{font-weight:700;color:var(--text);}
+.ex-row .eng{color:var(--text-soft);font-size:12.5px;}
+.ex-row .pron{color:var(--blue-deep);font-style:italic;font-size:12px;}
+
+/* ARTICLE TABLE */
+.art-table-wrap{overflow-x:auto;margin:.8rem 0;}
+.art-table{width:100%;border-collapse:collapse;font-size:14px;}
+.art-table th{
+  background:linear-gradient(135deg,var(--lilac-light),var(--pink-light));
+  color:var(--text);padding:10px 14px;
+  font-weight:700;font-size:11.5px;
+  text-align:center;
+}
+.art-table td{
+  padding:10px 14px;text-align:center;
+  border:1px solid rgba(200,180,227,0.25);
+  color:var(--text-mid);
+}
+.art-table td.highlight-cell{
+  background:var(--lilac-light);
+  font-weight:700;color:var(--lilac-deep);
+  font-size:1.1rem;
+}
+.art-table .row-label{
+  font-weight:700;color:var(--text);
+  background:var(--blue-light);
+  text-align:left;
+}
+
+/* VERB GRID */
+.verb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:.5rem 0;}
+.verb-card{
+  background:var(--white);
+  border-radius:11px;padding:.8rem .9rem;
+  border:1.5px solid var(--border);
+  text-align:center;
+}
+.verb-inf{font-size:1rem;font-weight:700;color:var(--lilac-deep);display:block;}
+.verb-eng{font-size:11.5px;color:var(--text-soft);display:block;margin-top:2px;}
+.verb-pron{font-size:11px;color:var(--blue-deep);font-style:italic;display:block;margin-top:2px;}
+.verb-type{
+  display:inline-block;margin-top:5px;
+  border-radius:100px;padding:2px 9px;
+  font-size:10.5px;font-weight:700;
+}
+.t-ar{background:var(--lilac-light);color:var(--lilac-deep);}
+.t-er{background:var(--pink-light);color:var(--pink-deep);}
+.t-ir{background:var(--blue-light);color:var(--blue-deep);}
+
+/* COMPLETION */
+.completion{
+  text-align:center;padding:3rem 2rem 2rem;
+  animation:fadeUp .5s ease;
+}
+.completion .trophy{font-size:4.5rem;display:block;margin-bottom:.5rem;}
+.completion h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:700;color:var(--text);
+  margin:.5rem 0;
+}
+.completion p{font-size:15px;color:var(--text-mid);line-height:1.7;max-width:500px;margin:0 auto;}
+.score-ring{
+  width:110px;height:110px;border-radius:50%;
+  background:linear-gradient(135deg,var(--lilac-mid),var(--pink-mid));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:700;color:#fff;
+  margin:1.5rem auto;
+  box-shadow:0 8px 30px rgba(169,143,212,0.4);
+}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+
+/* M NUM COLORS */
+.m1 .mod-num{background:var(--lilac-light);color:var(--lilac-deep);}
+.m2 .mod-num{background:var(--pink-light);color:var(--pink-deep);}
+.m3 .mod-num{background:var(--blue-light);color:var(--blue-deep);}
+.m4 .mod-num{background:linear-gradient(135deg,var(--lilac-light),var(--pink-light));color:var(--lilac-deep);}
+.m5 .mod-num{background:linear-gradient(135deg,var(--pink-light),var(--blue-light));color:var(--pink-deep);}
+.m6 .mod-num{background:linear-gradient(135deg,var(--blue-light),var(--lilac-light));color:var(--blue-deep);}
+.m7 .mod-num{background:var(--lilac-light);color:var(--lilac-deep);}
+.m8 .mod-num{background:var(--pink-light);color:var(--pink-deep);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .compare,.gender-grid,.quiz-opts{grid-template-columns:1fr;}
+  .mod-header{flex-wrap:wrap;}
+  .mod-meta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+
+/* TAGS */
+.tag-formal{
+  display:inline-block;
+  background:var(--lilac-light);color:var(--lilac-deep);
+  border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;
+}
+.tag-native{
+  display:inline-block;
+  background:var(--pink-light);color:var(--pink-deep);
+  border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;
+}
+.tag-tip{
+  display:inline-block;
+  background:var(--blue-light);color:var(--blue-deep);
+  border-radius:100px;padding:2px 10px;font-size:10.5px;font-weight:700;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco d1"></div>
+  <div class="hero-deco d2"></div>
+  <div class="hero-deco d3"></div>
+  <div class="hero-chip">✨ 4-Hour Deep Dive</div>
+  <h1>¡Hola, Chica!<br>Advanced Spanish Basics</h1>
+  <p class="hero-sub">Ser vs Estar · Gender & Articles · Present Tense Verbs · Formal & Native Spanish · With Pronunciation</p>
+  <div class="stat-row">
+    <span class="stat-pill">📚 8 Modules</span>
+    <span class="stat-pill">⏱ ~4 Hours</span>
+    <span class="stat-pill">🎯 Beginner–Elementary</span>
+    <span class="stat-pill">🔊 Pronunciation Included</span>
+    <span class="stat-pill">💬 Formal + Native</span>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+</div>
+
+<!-- NAV -->
+<div class="top-nav">
+  <button class="nav-btn active" onclick="go(1)">1 · Intro & Sounds</button>
+  <button class="nav-btn" onclick="go(2)">2 · SER — To Be</button>
+  <button class="nav-btn" onclick="go(3)">3 · ESTAR — To Be</button>
+  <button class="nav-btn" onclick="go(4)">4 · Ser vs Estar</button>
+  <button class="nav-btn" onclick="go(5)">5 · Gender & Articles</button>
+  <button class="nav-btn" onclick="go(6)">6 · -AR Verbs</button>
+  <button class="nav-btn" onclick="go(7)">7 · -ER & -IR Verbs</button>
+  <button class="nav-btn" onclick="go(8)">8 · Full Conversations</button>
+</div>
+
+<div class="page">
+
+<!-- ═══════════════ MODULE 1 ═══════════════ -->
+<div class="module m1 active" id="mod1">
+  <div class="mod-header">
+    <div class="mod-num">1</div>
+    <div class="mod-info">
+      <h2>Introduction & Spanish Sounds</h2>
+      <p>Master the foundation: how Spanish sounds work, stress patterns, and the key sounds you must know before anything else.</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~25 min</span>
+      <span class="level-tag" style="background:var(--lilac-light);color:var(--lilac-deep);">Foundation</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Why Spanish Pronunciation Is Easier Than You Think</div>
+  <div class="card">
+    <p>Spanish is a <strong>phonetic language</strong> — every letter maps to one reliable sound. There are <strong>no silent letters except H</strong>, and vowels never change sound based on context. Once you know the rules, you can read anything aloud with confidence.</p>
+    <div class="hl-box blue" style="margin-top:.8rem;">
+      <strong>The Golden Rule:</strong> In Spanish, the word is always stressed on the <em>second-to-last syllable</em> unless there's an accent mark (á, é, í, ó, ú) telling you otherwise — or the word ends in a consonant other than N or S.
+    </div>
+  </div>
+
+  <div class="sec-label">The Five Vowels — Always Consistent</div>
+  <div class="pic-board">
+    <div class="pic-title">🔤 Spanish Vowels — One Sound Each, Always</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">👄</span><span class="pic-esp">A</span><span class="pic-eng">"ah" — mouth open wide</span><span class="pic-pron">casa → KAH-sah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😤</span><span class="pic-esp">E</span><span class="pic-eng">"eh" — like "bed"</span><span class="pic-pron">mesa → MEH-sah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😁</span><span class="pic-esp">I</span><span class="pic-eng">"ee" — like "see"</span><span class="pic-pron">isla → EES-lah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😮</span><span class="pic-esp">O</span><span class="pic-eng">"oh" — lips rounded</span><span class="pic-pron">oso → OH-soh</span></div>
+      <div class="pic-item"><span class="pic-emoji">🫦</span><span class="pic-esp">U</span><span class="pic-eng">"oo" — lips pursed</span><span class="pic-pron">uva → OO-vah</span></div>
+    </div>
+  </div>
+
+  <div class="pron-box">
+    <div class="pron-label">Vowel Practice — Say these out loud!</div>
+    <div class="pron-text">
+      <strong>A-E-I-O-U:</strong> <span class="ipa">ah</span> <span class="ipa">eh</span> <span class="ipa">ee</span> <span class="ipa">oh</span> <span class="ipa">oo</span><br><br>
+      <strong>Try:</strong> <em>mi mamá</em> <span class="ipa">mee mah-MAH</span> · <em>tu casa</em> <span class="ipa">too KAH-sah</span> · <em>este libro</em> <span class="ipa">EHS-teh LEE-broh</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Special Consonants You Must Know</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Letter</th><th>Sound</th><th>Pronunciation Guide</th><th>Example</th></tr>
+        <tr><td><strong>Ñ</strong></td><td>"ny"</td><td class="pron-col">Like "canyon" — KAHN-yon</td><td>niña → NEE-nyah (girl)</td></tr>
+        <tr><td><strong>H</strong></td><td>SILENT</td><td class="pron-col">Never pronounced! Always silent.</td><td>hola → OH-lah</td></tr>
+        <tr><td><strong>J</strong></td><td>harsh "h"</td><td class="pron-col">Deep throaty H, like clearing throat</td><td>jugo → HOO-goh</td></tr>
+        <tr><td><strong>LL</strong></td><td>"y" sound</td><td class="pron-col">Like "yes" in most Latin America</td><td>llama → YAH-mah</td></tr>
+        <tr><td><strong>RR</strong></td><td>rolled R</td><td class="pron-col">Tongue vibrates on roof of mouth</td><td>perro → PEH-rroh</td></tr>
+        <tr><td><strong>V</strong></td><td>like "b"</td><td class="pron-col">No distinction between V and B in Spanish!</td><td>vaca → BAH-kah</td></tr>
+        <tr><td><strong>Z</strong></td><td>"s" (LatAm)</td><td class="pron-col">Like "s" in Latin America; "th" in Spain</td><td>zapato → sah-PAH-toh</td></tr>
+        <tr><td><strong>QU</strong></td><td>"k" sound</td><td class="pron-col">The U is silent! QUE = "keh"</td><td>queso → KEH-soh</td></tr>
+        <tr><td><strong>GU</strong></td><td>"g" sound</td><td class="pron-col">Before E/I, U is silent</td><td>guerra → GEH-rrah</td></tr>
+        <tr><td><strong>C</strong></td><td>"s" or "k"</td><td class="pron-col">Before E/I = "s"; before A/O/U = "k"</td><td>cena → SEH-nah / casa = KAH-sah</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Stress Patterns — Where to Put Emphasis</div>
+  <div class="card">
+    <div class="rule-box">
+      <h4>The Three Stress Rules</h4>
+      <ul class="rule-list">
+        <li><strong>Rule 1:</strong> Words ending in a vowel, N, or S → stress the <em>second-to-last</em> syllable. <br>ca-<strong>SA</strong> · ha-<strong>BLAN</strong> · <strong>CO</strong>-men</li>
+        <li><strong>Rule 2:</strong> Words ending in any other consonant → stress the <em>last</em> syllable. <br>ha-<strong>BLAR</strong> · co-<strong>MER</strong> · es-pa-<strong>ÑOL</strong></li>
+        <li><strong>Rule 3:</strong> If there's an accent mark (á é í ó ú) → ALWAYS stress that syllable. Accent marks override all rules! <br><strong>MÚ</strong>-si-ca · ca-<strong>FÉ</strong> · <strong>Á</strong>-fri-ca</li>
+      </ul>
+    </div>
+    <div class="pron-box">
+      <div class="pron-label">Stress Practice — The bold part is stressed</div>
+      <div class="pron-text">
+        <em>hablar</em> → hab-<span class="stress">LAR</span> &nbsp;|&nbsp; <em>casa</em> → <span class="stress">CA</span>-sa &nbsp;|&nbsp; <em>música</em> → <span class="stress">MÚ</span>-si-ca<br>
+        <em>español</em> → es-pa-<span class="stress">ÑOL</span> &nbsp;|&nbsp; <em>fácil</em> → <span class="stress">FÁ</span>-cil &nbsp;|&nbsp; <em>también</em> → tam-<span class="stress">BIÉN</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Formal vs Native Pronunciation Differences</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>📖 Formal / Textbook</h4>
+      <p>Every syllable pronounced clearly and distinctly. Vowels are crisp. No linking between words. You'll sound educated and polished — great for exams and formal settings. Example: <em>"¿Cómo está usted?"</em> said slowly with each syllable clear.</p>
+    </div>
+    <div class="cmp-r">
+      <h4>💬 Native / Street</h4>
+      <p>Words blend together fluidly. The S at word-ends is often swallowed (Caribbean). Unstressed vowels get shortened. "Para" becomes "pa'". "¿Para qué?" becomes "¿Pa' qué?" — natives link speech into waves, not separate beads.</p>
+    </div>
+  </div>
+
+  <div class="culture">Native speakers often <strong>eat their S's</strong> at the end of syllables — especially in Caribbean Spanish (Dominican Republic, Cuba, Puerto Rico). "Estos libros" might sound like "ehto libroh". This is perfectly normal and not "lazy" — it's a regional feature called <em>seseo</em> and <em>aspiración</em>.</div>
+
+  <div class="sec-label">Quick Quiz — Pronunciation</div>
+  <div class="quiz-card" id="q1">
+    <div class="quiz-header"><span class="quiz-badge">Module 1 Quiz</span><span class="quiz-num">Question 1 of 1</span></div>
+    <div class="quiz-q">The Spanish word "hola" (hello) — how is the H pronounced?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q1',this,'w')">Like English H in "hello"</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">The H is completely silent — OH-lah</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Like the letter J</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Like a soft W</button>
+    </div>
+    <div class="quiz-fb" id="q1-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="go(2)">Next: SER — To Be →</button>
+</div>
+
+<!-- ═══════════════ MODULE 2 ═══════════════ -->
+<div class="module m2" id="mod2">
+  <div class="mod-header">
+    <div class="mod-num">2</div>
+    <div class="mod-info">
+      <h2>SER — Permanent "To Be"</h2>
+      <p>Learn the verb SER in full: its conjugation, every use case, pronunciation, and how natives actually use it.</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~30 min</span>
+      <span class="level-tag" style="background:var(--lilac-light);color:var(--lilac-deep);">Core Grammar</span>
+    </div>
+  </div>
+
+  <div class="sec-label">What Is SER?</div>
+  <div class="card">
+    <p><strong>SER</strong> is one of the two Spanish verbs that mean "to be." It describes things that are <strong>fundamental, lasting, or defining</strong> — your identity, your origin, what something is made of, and inherent characteristics. Think of SER as describing the <em>essence</em> of something.</p>
+    <div class="hl-box purple" style="margin-top:.8rem;">
+      <strong>Memory trick:</strong> SER = <em><strong>S</strong>tanding qualities, <strong>E</strong>ssential traits, <strong>R</strong>elationships & identity</em>. If the trait would still be true even if the person moved to another country or grew older (identity, nationality, profession), use SER.
+    </div>
+  </div>
+
+  <div class="sec-label">SER — Full Conjugation (Present Tense)</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>English</th><th>SER Form</th><th>Pronunciation</th><th>Example Sentence</th></tr>
+        <tr><td>yo</td><td>I</td><td>soy</td><td class="pron-col">SOY</td><td><em>Yo soy María.</em> — I am María.</td></tr>
+        <tr><td>tú</td><td>you (informal)</td><td>eres</td><td class="pron-col">EH-res</td><td><em>Tú eres inteligente.</em> — You are intelligent.</td></tr>
+        <tr><td>él/ella</td><td>he/she</td><td>es</td><td class="pron-col">es</td><td><em>Ella es médica.</em> — She is a doctor.</td></tr>
+        <tr><td>usted</td><td>you (formal)</td><td>es</td><td class="pron-col">es</td><td><em>Usted es muy amable.</em> — You are very kind.</td></tr>
+        <tr><td>nosotros/as</td><td>we</td><td>somos</td><td class="pron-col">SOH-mos</td><td><em>Somos amigas.</em> — We are friends.</td></tr>
+        <tr><td>vosotros/as</td><td>you all (Spain)</td><td>sois</td><td class="pron-col">SOYS</td><td><em>Vosotros sois españoles.</em> — You all are Spanish.</td></tr>
+        <tr><td>ellos/ellas</td><td>they</td><td>son</td><td class="pron-col">son</td><td><em>Ellos son hermanos.</em> — They are siblings.</td></tr>
+        <tr><td>ustedes</td><td>you all (LatAm)</td><td>son</td><td class="pron-col">son</td><td><em>Ustedes son bienvenidas.</em> — You all are welcome.</td></tr>
+      </table>
+    </div>
+    <div class="pron-box" style="margin-top:.8rem;">
+      <div class="pron-label">Pronouncing SER Forms</div>
+      <div class="pron-text">
+        <em>soy</em> = <span class="ipa">SOY</span> (rhymes with "boy") &nbsp;·&nbsp; <em>eres</em> = <span class="ipa">EH-res</span> &nbsp;·&nbsp; <em>es</em> = <span class="ipa">es</span> (like "S" + a tiny "s")<br>
+        <em>somos</em> = <span class="ipa">SOH-mos</span> &nbsp;·&nbsp; <em>sois</em> = <span class="ipa">SOYS</span> &nbsp;·&nbsp; <em>son</em> = <span class="ipa">son</span> (like English "son")
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">When to Use SER — The 8 Use Cases</div>
+  <div class="card">
+    <div class="rule-box">
+      <h4>SER Use Cases (DOCTOR/PLACE mnemonic)</h4>
+      <ul class="rule-list">
+        <li><strong>D — Description / Physical traits:</strong> <em>Ella es alta y delgada.</em> — She is tall and thin.</li>
+        <li><strong>O — Occupation / Profession:</strong> <em>Soy estudiante.</em> — I am a student.</li>
+        <li><strong>C — Characteristics (personality):</strong> <em>Eres muy simpática.</em> — You are very nice.</li>
+        <li><strong>T — Time, dates, events:</strong> <em>Son las tres.</em> — It is three o'clock. / <em>Es lunes.</em> — It is Monday.</li>
+        <li><strong>O — Origin / Nationality:</strong> <em>Soy de Tanzania.</em> — I am from Tanzania.</li>
+        <li><strong>R — Relationships:</strong> <em>Él es mi hermano.</em> — He is my brother.</li>
+        <li><strong>Material / Composition:</strong> <em>La mesa es de madera.</em> — The table is made of wood.</li>
+        <li><strong>Events (where/when they happen):</strong> <em>La fiesta es en mi casa.</em> — The party is at my house.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">SER in Action — Examples by Category</div>
+  <div class="ex-row"><span class="esp">Soy tanzana. / Soy de Dar es Salaam.</span><span class="eng">I am Tanzanian. / I am from Dar es Salaam.</span><span class="pron">SOY tan-SAH-nah / SOY deh Dar ehs Sah-LAHM</span></div>
+  <div class="ex-row"><span class="esp">Ella es médica. / Él es ingeniero.</span><span class="eng">She is a doctor. / He is an engineer.</span><span class="pron">EH-yah es MEH-dee-kah / el es een-heh-NYEH-roh</span></div>
+  <div class="ex-row"><span class="esp">Somos estudiantes de español.</span><span class="eng">We are Spanish students.</span><span class="pron">SOH-mos es-too-DYAN-tes deh es-pah-NYOL</span></div>
+  <div class="ex-row"><span class="esp">Son las ocho de la mañana.</span><span class="eng">It is eight in the morning.</span><span class="pron">son las OH-choh deh lah mah-NYAH-nah</span></div>
+  <div class="ex-row"><span class="esp">La reunión es a las dos.</span><span class="eng">The meeting is at two o'clock.</span><span class="pron">lah reh-oo-NYON es ah las DOS</span></div>
+
+  <div class="sec-label">Formal vs Native Use of SER</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>📖 Formal Approach</h4>
+      <p>Always use full subject pronouns: <em>"Yo soy estudiante."</em> Use <strong>usted</strong> for any adult you don't know well. Avoid contractions. Speak clearly, separating each word. In professional emails/speech, this registers as educated and respectful.</p>
+    </div>
+    <div class="cmp-r">
+      <h4>💬 Native Approach</h4>
+      <p>Drop the subject pronoun! In Spanish, the verb ending already tells you who — saying "yo" adds emphasis, not clarity. Natives say <em>"Soy María"</em> not <em>"Yo soy María"</em> unless they're emphasizing. <em>"Es que..."</em> (the thing is...) is a hugely common filler using SER.</p>
+    </div>
+  </div>
+
+  <div class="culture"><strong>"Es que..."</strong> is a native filler phrase meaning "the thing is..." or "it's just that..." — you'll hear it constantly! "Es que no puedo ir." = "The thing is, I can't go." Also: <strong>"¿Qué es eso?"</strong> (What is that?) is a super-common daily phrase using SER.</div>
+
+  <div class="sec-label">Negation with SER</div>
+  <div class="card">
+    <p>Simply put <strong>NO</strong> before the verb — that's it! No do/does, no helpers needed.</p>
+    <div style="margin-top:.7rem;">
+      <div class="ex-row"><span class="esp">No soy de España. Soy de Tanzania.</span><span class="eng">I am not from Spain. I am from Tanzania.</span><span class="pron">no SOY deh es-PAH-nyah</span></div>
+      <div class="ex-row"><span class="esp">Ella no es profesora. Es abogada.</span><span class="eng">She is not a teacher. She is a lawyer.</span><span class="pron">EH-yah no es proh-feh-SOH-rah</span></div>
+      <div class="ex-row"><span class="esp">No somos hermanas, somos amigas.</span><span class="eng">We are not sisters, we are friends.</span><span class="pron">no SOH-mos er-MAH-nas</span></div>
+    </div>
+  </div>
+
+  <div class="sec-label">SER Quiz</div>
+  <div class="quiz-card" id="q2">
+    <div class="quiz-header"><span class="quiz-badge">Module 2 Quiz</span></div>
+    <div class="quiz-q">Which sentence uses SER correctly to describe someone's profession?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q2',this,'w')">Ella está médica.</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">Ella es médica.</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Ella tiene médica.</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Ella hay médica.</button>
+    </div>
+    <div class="quiz-fb" id="q2-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="go(3)">Next: ESTAR — To Be →</button>
+</div>
+
+<!-- ═══════════════ MODULE 3 ═══════════════ -->
+<div class="module m3" id="mod3">
+  <div class="mod-header">
+    <div class="mod-num">3</div>
+    <div class="mod-info">
+      <h2>ESTAR — Temporary "To Be"</h2>
+      <p>Master the second "to be" — used for feelings, locations, conditions, and ongoing actions.</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~30 min</span>
+      <span class="level-tag" style="background:var(--pink-light);color:var(--pink-deep);">Core Grammar</span>
+    </div>
+  </div>
+
+  <div class="sec-label">What Is ESTAR?</div>
+  <div class="card">
+    <p><strong>ESTAR</strong> describes states that are <strong>temporary, changeable, or in-the-moment</strong> — how you feel right now, where you are, your current condition. Think of ESTAR as a snapshot: what's true at <em>this moment</em> but could change.</p>
+    <div class="hl-box" style="margin-top:.8rem;">
+      <strong>Memory trick:</strong> ESTAR = <em><strong>E</strong>motions, <strong>S</strong>tates, <strong>T</strong>emporary conditions, <strong>A</strong>ction in progress, <strong>R</strong>esults/Location</em>. If something could change by tomorrow (mood, location, health), use ESTAR.
+    </div>
+  </div>
+
+  <div class="sec-label">ESTAR — Full Conjugation (Present Tense)</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>English</th><th>ESTAR Form</th><th>Pronunciation</th><th>Example Sentence</th></tr>
+        <tr><td>yo</td><td>I</td><td>estoy</td><td class="pron-col">es-TOY</td><td><em>Estoy cansada.</em> — I am tired.</td></tr>
+        <tr><td>tú</td><td>you (informal)</td><td>estás</td><td class="pron-col">es-TAS</td><td><em>¿Estás bien?</em> — Are you okay?</td></tr>
+        <tr><td>él/ella</td><td>he/she</td><td>está</td><td class="pron-col">es-TA</td><td><em>Está enferma.</em> — She is sick.</td></tr>
+        <tr><td>usted</td><td>you (formal)</td><td>está</td><td class="pron-col">es-TA</td><td><em>¿Cómo está usted?</em> — How are you?</td></tr>
+        <tr><td>nosotros/as</td><td>we</td><td>estamos</td><td class="pron-col">es-TAH-mos</td><td><em>Estamos en casa.</em> — We are at home.</td></tr>
+        <tr><td>vosotros/as</td><td>you all (Spain)</td><td>estáis</td><td class="pron-col">es-TAIS</td><td><em>¿Estáis listos?</em> — Are you all ready?</td></tr>
+        <tr><td>ellos/ellas</td><td>they</td><td>están</td><td class="pron-col">es-TAN</td><td><em>Están estudiando.</em> — They are studying.</td></tr>
+        <tr><td>ustedes</td><td>you all (LatAm)</td><td>están</td><td class="pron-col">es-TAN</td><td><em>¿Están listos?</em> — Are you all ready?</td></tr>
+      </table>
+    </div>
+    <div class="pron-box" style="margin-top:.8rem;">
+      <div class="pron-label">Pronouncing ESTAR Forms</div>
+      <div class="pron-text">
+        Notice: <em>estás, está, están</em> have written accent marks — these show the stress is on the LAST syllable! <br>
+        <em>estoy</em> = <span class="ipa">es-TOY</span> &nbsp;·&nbsp; <em>estás</em> = <span class="ipa">es-TAS</span> &nbsp;·&nbsp; <em>está</em> = <span class="ipa">es-TA</span><br>
+        <em>estamos</em> = <span class="ipa">es-TAH-mos</span> &nbsp;·&nbsp; <em>están</em> = <span class="ipa">es-TAN</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">When to Use ESTAR — The 5 Use Cases</div>
+  <div class="card">
+    <div class="rule-box">
+      <h4>ESTAR Use Cases (PLACE mnemonic)</h4>
+      <ul class="rule-list">
+        <li><strong>P — Position / Location:</strong> <em>Estoy en Dar es Salaam.</em> — I am in Dar es Salaam.</li>
+        <li><strong>L — Life/Health conditions:</strong> <em>Estoy enferma.</em> — I am sick. / <em>Estoy bien.</em> — I am well.</li>
+        <li><strong>A — Actions in progress (with -ndo):</strong> <em>Estoy comiendo.</em> — I am eating. (present progressive)</li>
+        <li><strong>C — Conditions / States:</strong> <em>La puerta está abierta.</em> — The door is open.</li>
+        <li><strong>E — Emotions / Temporary feelings:</strong> <em>Estoy feliz hoy.</em> — I am happy today.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">ESTAR with Emotions — Essential Vocabulary</div>
+  <div class="pic-board">
+    <div class="pic-title">😊 How Are You Feeling? — Estoy...</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">😊</span><span class="pic-esp">feliz / contenta</span><span class="pic-eng">happy</span><span class="pic-pron">feh-LEES / kon-TEN-tah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😢</span><span class="pic-esp">triste</span><span class="pic-eng">sad</span><span class="pic-pron">TREES-teh</span></div>
+      <div class="pic-item"><span class="pic-emoji">😡</span><span class="pic-esp">enojada</span><span class="pic-eng">angry</span><span class="pic-pron">eh-noh-HAH-dah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😴</span><span class="pic-esp">cansada</span><span class="pic-eng">tired</span><span class="pic-pron">kan-SAH-dah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😰</span><span class="pic-esp">nerviosa</span><span class="pic-eng">nervous</span><span class="pic-pron">ner-VYOH-sah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😤</span><span class="pic-esp">estresada</span><span class="pic-eng">stressed</span><span class="pic-pron">es-treh-SAH-dah</span></div>
+      <div class="pic-item"><span class="pic-emoji">🤒</span><span class="pic-esp">enferma</span><span class="pic-eng">sick</span><span class="pic-pron">en-FER-mah</span></div>
+      <div class="pic-item"><span class="pic-emoji">🥱</span><span class="pic-esp">aburrida</span><span class="pic-eng">bored</span><span class="pic-pron">ah-boo-RREE-dah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😍</span><span class="pic-esp">emocionada</span><span class="pic-eng">excited</span><span class="pic-pron">eh-moh-syoh-NAH-dah</span></div>
+      <div class="pic-item"><span class="pic-emoji">😌</span><span class="pic-esp">tranquila</span><span class="pic-eng">calm</span><span class="pic-pron">tran-KEE-lah</span></div>
+    </div>
+  </div>
+
+  <div class="hl-box"><strong>Important!</strong> The emotion adjectives above are feminine (ending in -a) because they describe a woman. For masculine, swap -a → -o: cansada → cansado, feliz stays feliz (it doesn't change), enojada → enojado.</div>
+
+  <div class="sec-label">ESTAR — Present Progressive (Estoy + -ndo)</div>
+  <div class="card">
+    <h3>Describing what you're doing RIGHT NOW</h3>
+    <p style="margin-bottom:.8rem;">Combine ESTAR + gerund (-ndo form) to say what's happening at this moment — just like English "-ing".</p>
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Verb</th><th>Gerund (-ndo)</th><th>Pronunciation</th><th>Example</th></tr>
+        <tr><td>hablar (to speak)</td><td>hablando</td><td class="pron-col">ah-BLAN-doh</td><td><em>Estoy hablando.</em> — I'm speaking.</td></tr>
+        <tr><td>comer (to eat)</td><td>comiendo</td><td class="pron-col">koh-MYEN-doh</td><td><em>Estamos comiendo.</em> — We're eating.</td></tr>
+        <tr><td>vivir (to live)</td><td>viviendo</td><td class="pron-col">vee-VYEN-doh</td><td><em>Está viviendo allí.</em> — She's living there.</td></tr>
+        <tr><td>estudiar (to study)</td><td>estudiando</td><td class="pron-col">es-too-DYAN-doh</td><td><em>Están estudiando.</em> — They're studying.</td></tr>
+        <tr><td>trabajar (to work)</td><td>trabajando</td><td class="pron-col">trah-bah-HAN-doh</td><td><em>Estás trabajando.</em> — You're working.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Formal vs Native ESTAR</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>📖 Formal</h4>
+      <p><em>"¿Cómo está usted?"</em> is the formal way to ask "How are you?" — used with bosses, elders, strangers in professional contexts. Response: <em>"Estoy muy bien, gracias. ¿Y usted?"</em></p>
+    </div>
+    <div class="cmp-r">
+      <h4>💬 Native</h4>
+      <p><em>"¿Cómo estás?"</em> or just <em>"¿Cómo estás tú?"</em> with friends. Even shorter: <em>"¿Cómo estás?"</em> → <em>"Bien, ¿y tú?"</em> Natives also say <em>"¿Cómo andas?"</em> (How are you going?) or <em>"¿Cómo vas?"</em> in Argentina.</p>
+    </div>
+  </div>
+
+  <div class="sec-label">ESTAR Quiz</div>
+  <div class="quiz-card" id="q3">
+    <div class="quiz-header"><span class="quiz-badge">Module 3 Quiz</span></div>
+    <div class="quiz-q">How do you say "I am studying right now" using ESTAR + present progressive?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q3',this,'w')">Soy estudiando.</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">Estoy estudiando.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Estoy estudiar.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Tengo estudiando.</button>
+    </div>
+    <div class="quiz-fb" id="q3-fb"></div>
+  </div>
+  <button class="next-btn" onclick="go(4)">Next: SER vs ESTAR →</button>
+</div>
+
+<!-- ═══════════════ MODULE 4 ═══════════════ -->
+<div class="module m4" id="mod4">
+  <div class="mod-header">
+    <div class="mod-num">4</div>
+    <div class="mod-info">
+      <h2>SER vs ESTAR — The Full Comparison</h2>
+      <p>The trickiest concept in Spanish. Master when meaning CHANGES depending on which verb you use!</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~35 min</span>
+      <span class="level-tag" style="background:var(--lilac-light);color:var(--lilac-deep);">Advanced Basics</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Side-by-Side — The Core Difference</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>SER — Core Identity</h4>
+      <p><strong>Use when:</strong> describing who or what something IS at its core. Permanent or defining characteristics, classification, origin, profession, time, relationships, materials.<br><br>
+      <em>"La manzana es roja."</em><br>Apples are (inherently) red — it's what they are.</p>
+    </div>
+    <div class="cmp-r">
+      <h4>ESTAR — Current State</h4>
+      <p><strong>Use when:</strong> describing how something IS right now. Current location, temporary state, emotion, condition, action in progress.<br><br>
+      <em>"La manzana está roja."</em><br>The apple is (currently) red — meaning it's ripe now.</p>
+    </div>
+  </div>
+
+  <div class="sec-label">🤯 Mind-Bending Pairs — Same Adjective, Different Verb = Different Meaning</div>
+  <div class="card">
+    <p style="margin-bottom:.9rem;">This is where it gets fascinating! Some adjectives change meaning entirely depending on whether you use SER or ESTAR:</p>
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Adjective</th><th>With SER (permanent/defining)</th><th>With ESTAR (temporary/state)</th></tr>
+        <tr><td><strong>aburrido/a</strong></td><td><em>Es aburrido.</em> — He IS boring. (personality)</td><td><em>Está aburrido.</em> — He IS bored. (right now)</td></tr>
+        <tr><td><strong>malo/a</strong></td><td><em>Es malo.</em> — He is bad/evil. (character)</td><td><em>Está malo.</em> — He is sick. (health now)</td></tr>
+        <tr><td><strong>bueno/a</strong></td><td><em>Es buena.</em> — She is good. (character)</td><td><em>Está buena.</em> — She looks good/attractive. (state)</td></tr>
+        <tr><td><strong>listo/a</strong></td><td><em>Es listo.</em> — He is clever/smart. (trait)</td><td><em>Está listo.</em> — He is ready. (state)</td></tr>
+        <tr><td><strong>seguro/a</strong></td><td><em>Es seguro.</em> — It is safe. (inherently safe)</td><td><em>Está seguro.</em> — He is sure/certain. (about something)</td></tr>
+        <tr><td><strong>rico/a</strong></td><td><em>Es rica.</em> — She is rich. (wealthy by nature)</td><td><em>Está rico.</em> — It is delicious! (how the food tastes now)</td></tr>
+        <tr><td><strong>vivo/a</strong></td><td><em>Es vivo.</em> — He is clever/sly. (personality)</td><td><em>Está vivo.</em> — He is alive. (current state)</td></tr>
+        <tr><td><strong>muerto/a</strong></td><td><em>Es muerto.</em> — (not used this way)</td><td><em>Está muerto.</em> — He is dead. (state)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="culture"><strong>¡Está rico!</strong> is what natives say when food is delicious — it uses ESTAR because the deliciousness is a current experience! <em>"Es rico"</em> means the person/thing is wealthy. This is one of the most common native mistakes for learners to avoid.</div>
+
+  <div class="sec-label">Location — SER vs ESTAR Special Rule</div>
+  <div class="card">
+    <div class="hl-box purple">
+      <strong>Location Rule:</strong> ESTAR is almost always used for location. BUT SER is used for where events take place. This trips up even advanced learners!
+    </div>
+    <div style="margin-top:.8rem;">
+      <div class="ex-row"><span class="esp">Estoy en casa.</span><span class="eng">I am at home. (my location → ESTAR)</span><span class="pron">es-TOY en KAH-sah</span></div>
+      <div class="ex-row"><span class="esp">La fiesta ES en mi casa.</span><span class="eng">The party IS at my house. (event location → SER)</span><span class="pron">lah FYES-tah ES en mee KAH-sah</span></div>
+      <div class="ex-row"><span class="esp">El banco está en la calle principal.</span><span class="eng">The bank is on the main street. (physical location → ESTAR)</span></div>
+      <div class="ex-row"><span class="esp">El concierto es en el teatro.</span><span class="eng">The concert is at the theater. (event → SER)</span></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Physical Appearance — SER vs ESTAR</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>SER — Natural Looks</h4>
+      <p><em>Ella es guapa.</em> — She is beautiful. (naturally attractive)<br>
+      <em>Él es alto.</em> — He is tall. (physical trait)<br>
+      <em>Somos delgadas.</em> — We are slim. (body type)</p>
+    </div>
+    <div class="cmp-r">
+      <h4>ESTAR — Looking Good Today</h4>
+      <p><em>Ella está guapa hoy.</em> — She looks beautiful today. (dressed up)<br>
+      <em>Estás muy bien hoy.</em> — You look great today.<br>
+      <em>¡Estás buenísima!</em> — You look amazing! (native compliment)</p>
+    </div>
+  </div>
+
+  <div class="sec-label">The Quick Decision Tree</div>
+  <div class="card">
+    <div class="rule-box">
+      <h4>Ask These Questions in Order</h4>
+      <ul class="rule-list">
+        <li><strong>Is it about time, date, day, or an event's location?</strong> → Use SER</li>
+        <li><strong>Is it origin, nationality, material, profession, or relationship?</strong> → Use SER</li>
+        <li><strong>Is it a location of a person or physical object?</strong> → Use ESTAR</li>
+        <li><strong>Is it a temporary emotion, feeling, or health condition?</strong> → Use ESTAR</li>
+        <li><strong>Is it an action happening right now (+ -ndo)?</strong> → Use ESTAR</li>
+        <li><strong>Could this change by tomorrow? Is it a phase/state?</strong> → Use ESTAR</li>
+        <li><strong>Is it a fundamental, defining characteristic?</strong> → Use SER</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Real Dialogue Using Both SER and ESTAR</div>
+  <div class="scenario">
+    <div class="scn-title">📍 Meeting a new classmate on the first day</div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Ana</div>Hola, <span class="tag-formal">soy</span> Ana. ¿Cómo <span class="tag-formal">estás</span>? <div class="tr">(Hi, I am Ana. How are you?)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Sofía</div>¡Hola! Bien, gracias. <span class="tag-formal">Estoy</span> un poco nerviosa — <span class="tag-formal">es</span> mi primer día. <div class="tr">(Hi! Fine, thanks. I am a little nervous — it is my first day.)</div></div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Ana</div>¡Yo también! ¿De dónde <span class="tag-formal">eres</span>? <div class="tr">(Me too! Where are you from?)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Sofía</div><span class="tag-formal">Soy</span> de Tanzania, pero ahora <span class="tag-native">estoy</span> en Madrid. <div class="tr">(I am from Tanzania, but now I am in Madrid.)</div></div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Ana</div>¡Qué interesante! La profesora <span class="tag-native">es</span> española y la clase <span class="tag-native">está</span> muy llena hoy. <div class="tr">(How interesting! The teacher is Spanish and the class is very full today.)</div></div>
+  </div>
+
+  <div class="sec-label">SER vs ESTAR — Challenging Quiz</div>
+  <div class="quiz-card" id="q4a">
+    <div class="quiz-header"><span class="quiz-badge">Module 4 Quiz A</span></div>
+    <div class="quiz-q">"The food is delicious right now" — which verb and why?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q4a',this,'w')">Es rica — because food is naturally tasty</button>
+      <button class="qopt" onclick="chk('q4a',this,'c')">Está rica — because it's a current experience/state</button>
+      <button class="qopt" onclick="chk('q4a',this,'w')">Es ricas — with plural agreement</button>
+      <button class="qopt" onclick="chk('q4a',this,'w')">Están ricas — they are tasty (plural)</button>
+    </div>
+    <div class="quiz-fb" id="q4a-fb"></div>
+  </div>
+
+  <div class="quiz-card" id="q4b" style="margin-top:1rem;">
+    <div class="quiz-header"><span class="quiz-badge">Module 4 Quiz B</span></div>
+    <div class="quiz-q">"She is clever" (as a defining personality trait) — how do you say it?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q4b',this,'c')">Ella es lista.</button>
+      <button class="qopt" onclick="chk('q4b',this,'w')">Ella está lista.</button>
+      <button class="qopt" onclick="chk('q4b',this,'w')">Ella es listada.</button>
+      <button class="qopt" onclick="chk('q4b',this,'w')">Ella está listada.</button>
+    </div>
+    <div class="quiz-fb" id="q4b-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="go(5)">Next: Gender & Articles →</button>
+</div>
+
+<!-- ═══════════════ MODULE 5 ═══════════════ -->
+<div class="module m5" id="mod5">
+  <div class="mod-header">
+    <div class="mod-num">5</div>
+    <div class="mod-info">
+      <h2>Gender & Articles — el/la/un/una</h2>
+      <p>Every Spanish noun has a gender. Learn the rules, the patterns, the exceptions, and how articles work.</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~35 min</span>
+      <span class="level-tag" style="background:var(--blue-light);color:var(--blue-deep);">Core Grammar</span>
+    </div>
+  </div>
+
+  <div class="sec-label">What Is Grammatical Gender?</div>
+  <div class="card">
+    <p>In Spanish, <strong>every noun is either masculine or feminine</strong> — not because of biology, but as a grammatical category. The table is feminine (<em>la mesa</em>), the book is masculine (<em>el libro</em>), the house is feminine (<em>la casa</em>). Gender affects articles, adjectives, and pronouns — everything must match!</p>
+    <div class="hl-box blue" style="margin-top:.8rem;">
+      <strong>Why does this matter?</strong> If you say "la libro" instead of "el libro," Spanish speakers will understand you — but it sounds like saying "a beautiful mountain" vs "a beautiful mountains" in English. Gender agreement is what makes Spanish sound natural.
+    </div>
+  </div>
+
+  <div class="sec-label">The Four Articles at a Glance</div>
+  <div class="art-table-wrap">
+    <table class="art-table">
+      <tr>
+        <th style="text-align:left;width:140px;"></th>
+        <th>Masculine Singular</th>
+        <th>Feminine Singular</th>
+        <th>Masculine Plural</th>
+        <th>Feminine Plural</th>
+      </tr>
+      <tr>
+        <td class="row-label">Definite ("the")</td>
+        <td class="highlight-cell">el</td>
+        <td class="highlight-cell">la</td>
+        <td class="highlight-cell">los</td>
+        <td class="highlight-cell">las</td>
+      </tr>
+      <tr>
+        <td class="row-label">Indefinite ("a/an/some")</td>
+        <td class="highlight-cell">un</td>
+        <td class="highlight-cell">una</td>
+        <td class="highlight-cell">unos</td>
+        <td class="highlight-cell">unas</td>
+      </tr>
+      <tr>
+        <td class="row-label">Pronunciation</td>
+        <td class="pron-col">el</td>
+        <td class="pron-col">lah</td>
+        <td class="pron-col">los</td>
+        <td class="pron-col">las</td>
+      </tr>
+      <tr>
+        <td class="row-label">Pronunciation (indef.)</td>
+        <td class="pron-col">oon</td>
+        <td class="pron-col">OO-nah</td>
+        <td class="pron-col">OO-nos</td>
+        <td class="pron-col">OO-nas</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="sec-label">Rules for Determining Gender</div>
+  <div class="gender-grid">
+    <div class="gen-card masc">
+      <h4>🔵 Masculine Nouns</h4>
+      <div class="gen-example"><span class="gen-word">el libro</span><span class="gen-meaning">the book (-o ending)</span></div>
+      <div class="gen-example"><span class="gen-word">el carro</span><span class="gen-meaning">the car (-o ending)</span></div>
+      <div class="gen-example"><span class="gen-word">el profesor</span><span class="gen-meaning">the professor (person)</span></div>
+      <div class="gen-example"><span class="gen-word">el papel</span><span class="gen-meaning">the paper (-l ending)</span></div>
+      <div class="gen-example"><span class="gen-word">el hotel</span><span class="gen-meaning">the hotel (-el ending)</span></div>
+      <div class="gen-example"><span class="gen-word">el día</span><span class="gen-meaning">the day ⚠️ exception!</span></div>
+    </div>
+    <div class="gen-card fem">
+      <h4>🩷 Feminine Nouns</h4>
+      <div class="gen-example"><span class="gen-word">la mesa</span><span class="gen-meaning">the table (-a ending)</span></div>
+      <div class="gen-example"><span class="gen-word">la casa</span><span class="gen-meaning">the house (-a ending)</span></div>
+      <div class="gen-example"><span class="gen-word">la ciudad</span><span class="gen-meaning">the city (-dad ending)</span></div>
+      <div class="gen-example"><span class="gen-word">la canción</span><span class="gen-meaning">the song (-ción ending)</span></div>
+      <div class="gen-example"><span class="gen-word">la flor</span><span class="gen-meaning">the flower (-or, but fem!)</span></div>
+      <div class="gen-example"><span class="gen-word">la mano</span><span class="gen-meaning">the hand ⚠️ exception!</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:.5rem;">
+    <div class="rule-box">
+      <h4>Gender Pattern Rules — The Big Patterns</h4>
+      <ul class="rule-list">
+        <li><strong>Nouns ending in -o:</strong> Usually masculine → el libro, el perro, el año (the year)</li>
+        <li><strong>Nouns ending in -a:</strong> Usually feminine → la casa, la chica, la tarde (the afternoon)</li>
+        <li><strong>Nouns ending in -ción / -sión / -dad / -tad / -tud / -umbre:</strong> ALWAYS feminine → la canción, la ciudad, la libertad</li>
+        <li><strong>Nouns ending in -ma / -pa / -ta (Greek origin):</strong> Masculine! → el problema, el poema, el mapa, el tema</li>
+        <li><strong>Nouns ending in -ista:</strong> Same form for both genders, article changes → el/la artista, el/la turista</li>
+        <li><strong>Notable exceptions to memorize:</strong> la mano (hand — fem despite -o), el día (day — masc despite -a), la foto (photo — fem despite -o)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">El vs La — Pronunciation Practice</div>
+  <div class="pron-box">
+    <div class="pron-label">Articles with Nouns — Listen for the Flow</div>
+    <div class="pron-text">
+      <em>el libro</em> → <span class="ipa">el LEE-broh</span> &nbsp;·&nbsp; <em>la mesa</em> → <span class="ipa">lah MEH-sah</span><br>
+      <em>los libros</em> → <span class="ipa">los LEE-brohs</span> &nbsp;·&nbsp; <em>las mesas</em> → <span class="ipa">las MEH-sahs</span><br>
+      <em>un hombre</em> → <span class="ipa">oon OM-breh</span> &nbsp;·&nbsp; <em>una mujer</em> → <span class="ipa">OO-nah moo-HER</span><br><br>
+      <strong>⚠️ Special rule:</strong> Use <strong>EL</strong> (not LA) before feminine nouns starting with stressed A-/HA-:<br>
+      <em>el agua</em> (the water — feminine!) · <em>el águila</em> (the eagle) · <em>el hambre</em> (hunger)<br>
+      But in plural: <em>las aguas</em>, <em>las águilas</em> — back to LA/LAS!
+    </div>
+  </div>
+
+  <div class="sec-label">Definite vs Indefinite — When to Use Which</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>el/la/los/las — "The" (specific)</h4>
+      <p>Use when talking about a <strong>specific</strong> or known thing.<br><br>
+      <em>Dame el libro.</em> — Give me THE book (the specific one).<br>
+      <em>La casa es grande.</em> — THE house is big.<br>
+      <em>Me gustan los gatos.</em> — I like cats (in general = all cats).<br>
+      <em>El amor es bonito.</em> — Love (in general) is beautiful.</p>
+    </div>
+    <div class="cmp-r">
+      <h4>un/una/unos/unas — "A/An" (general)</h4>
+      <p>Use when introducing something for the first time or talking about <strong>one of many</strong>.<br><br>
+      <em>Quiero un café.</em> — I want A coffee.<br>
+      <em>Hay una casa allí.</em> — There is A house there.<br>
+      <em>Soy profesora.</em> — I am A teacher. (no article with professions after SER!)<br>
+      <em>Tengo unos amigos.</em> — I have SOME friends.</p>
+    </div>
+  </div>
+
+  <div class="hl-box"><strong>Native rule:</strong> After SER + profession, Spanish speakers usually DROP the article! <em>"Soy médica"</em> (not <em>"Soy una médica"</em>) is how natives say "I am a doctor." But if you add an adjective: <em>"Soy una médica excelente"</em> — then the article returns!</div>
+
+  <div class="sec-label">Making Nouns Plural</div>
+  <div class="card">
+    <div class="rule-box">
+      <h4>Plural Rules</h4>
+      <ul class="rule-list">
+        <li><strong>Noun ends in a vowel:</strong> Add -S → mesa → <em>mesas</em> · libro → <em>libros</em></li>
+        <li><strong>Noun ends in a consonant:</strong> Add -ES → ciudad → <em>ciudades</em> · hotel → <em>hoteles</em></li>
+        <li><strong>Noun ends in -z:</strong> Change Z to C, then add -ES → lápiz → <em>lápices</em> (pencils)</li>
+        <li><strong>Noun ends in -s (already):</strong> No change in singular/plural → el/los lunes (Monday/Mondays)</li>
+        <li><strong>Mixed gender groups:</strong> Use masculine plural → chicos y chicas = <em>ellos</em> / unos chicos</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Articles + Adjective Agreement — The Full Picture</div>
+  <div class="card">
+    <p style="margin-bottom:.8rem;">In Spanish, <strong>adjectives must agree</strong> with the noun in both gender AND number. This is called "concordancia" (agreement).</p>
+    <div class="ex-row"><span class="esp">el libro rojo / los libros rojos</span><span class="eng">the red book / the red books</span><span class="pron">el LEE-broh ROH-hoh</span></div>
+    <div class="ex-row"><span class="esp">la casa roja / las casas rojas</span><span class="eng">the red house / the red houses</span><span class="pron">lah KAH-sah ROH-hah</span></div>
+    <div class="ex-row"><span class="esp">un chico alto / unos chicos altos</span><span class="eng">a tall boy / some tall boys</span></div>
+    <div class="ex-row"><span class="esp">una chica alta / unas chicas altas</span><span class="eng">a tall girl / some tall girls</span></div>
+    <div class="ex-row"><span class="esp">el problema difícil / los problemas difíciles</span><span class="eng">the difficult problem/s (-e adjective: add -s for plural only)</span></div>
+  </div>
+
+  <div class="sec-label">Pictorial: Nouns with Their Articles</div>
+  <div class="pic-board">
+    <div class="pic-title">🖼 Common Nouns — Always Learn With Their Article!</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">📚</span><span class="pic-esp">el libro</span><span class="pic-eng">book (masc)</span><span class="pic-pron">el LEE-broh</span></div>
+      <div class="pic-item"><span class="pic-emoji">🏠</span><span class="pic-esp">la casa</span><span class="pic-eng">house (fem)</span><span class="pic-pron">lah KAH-sah</span></div>
+      <div class="pic-item"><span class="pic-emoji">🐕</span><span class="pic-esp">el perro</span><span class="pic-eng">dog (masc)</span><span class="pic-pron">el PEH-rroh</span></div>
+      <div class="pic-item"><span class="pic-emoji">🐱</span><span class="pic-esp">el gato</span><span class="pic-eng">cat (masc)</span><span class="pic-pron">el GAH-toh</span></div>
+      <div class="pic-item"><span class="pic-emoji">🌸</span><span class="pic-esp">la flor</span><span class="pic-eng">flower (fem)</span><span class="pic-pron">lah flor</span></div>
+      <div class="pic-item"><span class="pic-emoji">☀️</span><span class="pic-esp">el sol</span><span class="pic-eng">sun (masc)</span><span class="pic-pron">el sol</span></div>
+      <div class="pic-item"><span class="pic-emoji">🌙</span><span class="pic-esp">la luna</span><span class="pic-eng">moon (fem)</span><span class="pic-pron">lah LOO-nah</span></div>
+      <div class="pic-item"><span class="pic-emoji">💧</span><span class="pic-esp">el agua</span><span class="pic-eng">water (fem!)</span><span class="pic-pron">el AH-gwah</span></div>
+      <div class="pic-item"><span class="pic-emoji">🗺️</span><span class="pic-esp">el mapa</span><span class="pic-eng">map (masc!)</span><span class="pic-pron">el MAH-pah</span></div>
+      <div class="pic-item"><span class="pic-emoji">🤝</span><span class="pic-esp">la mano</span><span class="pic-eng">hand (fem!)</span><span class="pic-pron">lah MAH-noh</span></div>
+      <div class="pic-item"><span class="pic-emoji">🏙️</span><span class="pic-esp">la ciudad</span><span class="pic-eng">city (fem)</span><span class="pic-pron">lah syoo-DAD</span></div>
+      <div class="pic-item"><span class="pic-emoji">🎵</span><span class="pic-esp">la canción</span><span class="pic-eng">song (fem)</span><span class="pic-pron">lah kan-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Gender & Articles Quiz</div>
+  <div class="quiz-card" id="q5">
+    <div class="quiz-header"><span class="quiz-badge">Module 5 Quiz</span></div>
+    <div class="quiz-q">What is the correct article for "problema" (problem)? Note: -ma endings are often masculine!</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q5',this,'w')">la problema</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">el problema</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">los problemas (to be safe)</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">un problema (no need for article)</button>
+    </div>
+    <div class="quiz-fb" id="q5-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="go(6)">Next: -AR Verbs →</button>
+</div>
+
+<!-- ═══════════════ MODULE 6 ═══════════════ -->
+<div class="module m6" id="mod6">
+  <div class="mod-header">
+    <div class="mod-num">6</div>
+    <div class="mod-info">
+      <h2>Present Tense — Regular -AR Verbs</h2>
+      <p>The most common verb group in Spanish. Master the -AR pattern and unlock hundreds of verbs instantly!</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~35 min</span>
+      <span class="level-tag" style="background:var(--blue-light);color:var(--blue-deep);">Verb Mastery</span>
+    </div>
+  </div>
+
+  <div class="sec-label">How Spanish Verb Conjugation Works</div>
+  <div class="card">
+    <p>Spanish verbs have two parts: the <strong>stem</strong> (meaning) + the <strong>ending</strong> (who's doing it). All regular -AR verbs share the same set of endings. Learn the endings once, apply to all -AR verbs forever!</p>
+    <div class="hl-box blue" style="margin-top:.8rem;">
+      <strong>Infinitive = Dictionary Form:</strong> HABLAR (to speak) → stem: <strong>HABL-</strong> + endings. Remove the -AR to get the stem, then attach the correct ending based on WHO is speaking.
+    </div>
+  </div>
+
+  <div class="sec-label">-AR Verb Endings — The Pattern</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>English</th><th>-AR Ending</th><th>Pronunciation</th><th>Example: HABLAR</th></tr>
+        <tr><td>yo</td><td>I</td><td><strong>-o</strong></td><td class="pron-col">oh</td><td>habl<strong>o</strong> → HAH-bloh (I speak)</td></tr>
+        <tr><td>tú</td><td>you (inf)</td><td><strong>-as</strong></td><td class="pron-col">as</td><td>habl<strong>as</strong> → HAH-blas (you speak)</td></tr>
+        <tr><td>él/ella/usted</td><td>he/she/you</td><td><strong>-a</strong></td><td class="pron-col">ah</td><td>habl<strong>a</strong> → HAH-blah (he speaks)</td></tr>
+        <tr><td>nosotros/as</td><td>we</td><td><strong>-amos</strong></td><td class="pron-col">AH-mos</td><td>habl<strong>amos</strong> → hah-BLAH-mos (we speak)</td></tr>
+        <tr><td>vosotros/as</td><td>you all (Spain)</td><td><strong>-áis</strong></td><td class="pron-col">AIS</td><td>habl<strong>áis</strong> → hah-BLAIS (you all speak)</td></tr>
+        <tr><td>ellos/ellas/ustedes</td><td>they/you all</td><td><strong>-an</strong></td><td class="pron-col">an</td><td>habl<strong>an</strong> → HAH-blan (they speak)</td></tr>
+      </table>
+    </div>
+    <div class="pron-box" style="margin-top:.8rem;">
+      <div class="pron-label">Conjugation Rhythm — Tap it Out!</div>
+      <div class="pron-text">
+        For HABLAR: <em>hablo / hablas / habla / hablamos / habláis / hablan</em><br>
+        <span class="ipa">AH-bloh</span> · <span class="ipa">AH-blas</span> · <span class="ipa">AH-blah</span> · <span class="ipa">ah-BLAH-mos</span> · <span class="ipa">ah-BLAIS</span> · <span class="ipa">AH-blan</span><br><br>
+        Notice: The stress moves to the nosotros form — <em>habLAmos</em>. All other forms stress the stem: <em>HABlo, HABlas</em>...
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Common -AR Verbs — Learn These Now</div>
+  <div class="verb-grid">
+    <div class="verb-card"><span class="verb-inf">hablar</span><span class="verb-eng">to speak/talk</span><span class="verb-pron">ah-BLAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">trabajar</span><span class="verb-eng">to work</span><span class="verb-pron">trah-bah-HAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">estudiar</span><span class="verb-eng">to study</span><span class="verb-pron">es-too-DYAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">escuchar</span><span class="verb-eng">to listen</span><span class="verb-pron">es-koo-CHAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">caminar</span><span class="verb-eng">to walk</span><span class="verb-pron">kah-mee-NAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">comprar</span><span class="verb-eng">to buy</span><span class="verb-pron">kom-PRAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">cocinar</span><span class="verb-eng">to cook</span><span class="verb-pron">ko-see-NAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">cantar</span><span class="verb-eng">to sing</span><span class="verb-pron">kan-TAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">bailar</span><span class="verb-eng">to dance</span><span class="verb-pron">bai-LAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">llegar</span><span class="verb-eng">to arrive</span><span class="verb-pron">yeh-GAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">necesitar</span><span class="verb-eng">to need</span><span class="verb-pron">neh-seh-see-TAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">mirar</span><span class="verb-eng">to watch/look</span><span class="verb-pron">mee-RAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">terminar</span><span class="verb-eng">to finish</span><span class="verb-pron">ter-mee-NAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">buscar</span><span class="verb-eng">to look for</span><span class="verb-pron">boos-KAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">preguntar</span><span class="verb-eng">to ask</span><span class="verb-pron">preh-goon-TAR</span><span class="verb-type t-ar">-AR</span></div>
+    <div class="verb-card"><span class="verb-inf">ayudar</span><span class="verb-eng">to help</span><span class="verb-pron">ah-yoo-DAR</span><span class="verb-type t-ar">-AR</span></div>
+  </div>
+
+  <div class="sec-label">Apply the Pattern — Three Verbs Fully Conjugated</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>TRABAJAR (to work)</th><th>ESTUDIAR (to study)</th><th>BAILAR (to dance)</th></tr>
+        <tr><td>yo</td><td>trabaj<strong>o</strong> <em class="pron-col">trah-BAH-hoh</em></td><td>estudi<strong>o</strong> <em class="pron-col">es-TOO-dyoh</em></td><td>bail<strong>o</strong> <em class="pron-col">BAI-loh</em></td></tr>
+        <tr><td>tú</td><td>trabaj<strong>as</strong></td><td>estudi<strong>as</strong></td><td>bail<strong>as</strong></td></tr>
+        <tr><td>él/ella</td><td>trabaj<strong>a</strong></td><td>estudi<strong>a</strong></td><td>bail<strong>a</strong></td></tr>
+        <tr><td>nosotros</td><td>trabaj<strong>amos</strong></td><td>estudi<strong>amos</strong></td><td>bail<strong>amos</strong></td></tr>
+        <tr><td>ellos</td><td>trabaj<strong>an</strong></td><td>estudi<strong>an</strong></td><td>bail<strong>an</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">-AR Verbs — Formal vs Native</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>📖 Formal</h4>
+      <p><em>Yo trabajo en una empresa internacional.</em> (I work at an international company)<br><em>Nosotros estudiamos juntos.</em> (We study together)<br>Subject pronouns included, full clear speech. Each word distinct.</p>
+    </div>
+    <div class="cmp-r">
+      <h4>💬 Native</h4>
+      <p>Drop the subject pronoun — the ending tells you who! <em>Trabajo en una empresa.</em> (Work at a company — no "yo" needed)<br><em>¿Dónde trabajas?</em> (Where do you work? — no "tú")<br>The -as ending ALREADY means "you" to a native ear.</p>
+    </div>
+  </div>
+
+  <div class="sec-label">Building Sentences with -AR Verbs</div>
+  <div class="card">
+    <h3>Question Formation — ¿Verbo + sujeto?</h3>
+    <p style="margin-bottom:.8rem;">In Spanish, questions are formed by <strong>inverting the word order</strong> or just raising your voice (intonation). There is no "do/does" helper!</p>
+    <div class="ex-row"><span class="esp">¿Hablas español?</span><span class="eng">Do you speak Spanish? (lit: "Speak you Spanish?")</span><span class="pron">¿AH-blas es-pah-NYOL?</span></div>
+    <div class="ex-row"><span class="esp">¿Ella trabaja aquí?</span><span class="eng">Does she work here? (just raise voice at end)</span></div>
+    <div class="ex-row"><span class="esp">¿A qué hora llegas?</span><span class="eng">What time do you arrive?</span></div>
+    <div class="ex-row"><span class="esp">¿Dónde estudias?</span><span class="eng">Where do you study?</span></div>
+  </div>
+
+  <div class="sec-label">Negation with -AR Verbs</div>
+  <div class="card">
+    <p>Just put <strong>no</strong> before the conjugated verb — that's it! No "don't/doesn't" needed.</p>
+    <div style="margin-top:.7rem;">
+      <div class="ex-row"><span class="esp">No hablo italiano, solo español.</span><span class="eng">I don't speak Italian, only Spanish.</span></div>
+      <div class="ex-row"><span class="esp">Ella no trabaja los domingos.</span><span class="eng">She doesn't work on Sundays.</span></div>
+      <div class="ex-row"><span class="esp">No bailamos en fiestas.</span><span class="eng">We don't dance at parties.</span></div>
+    </div>
+  </div>
+
+  <div class="sec-label">-AR Verbs Quiz</div>
+  <div class="quiz-card" id="q6">
+    <div class="quiz-header"><span class="quiz-badge">Module 6 Quiz</span></div>
+    <div class="quiz-q">How do you conjugate HABLAR for "ella" (she speaks)?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q6',this,'w')">ella hablas</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">ella habla</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">ella hablo</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">ella hablan</button>
+    </div>
+    <div class="quiz-fb" id="q6-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="go(7)">Next: -ER & -IR Verbs →</button>
+</div>
+
+<!-- ═══════════════ MODULE 7 ═══════════════ -->
+<div class="module m7" id="mod7">
+  <div class="mod-header">
+    <div class="mod-num">7</div>
+    <div class="mod-info">
+      <h2>Present Tense — -ER and -IR Verbs</h2>
+      <p>Complete your present tense toolkit with -ER and -IR verbs — nearly identical patterns, twice the power!</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~35 min</span>
+      <span class="level-tag" style="background:var(--pink-light);color:var(--pink-deep);">Verb Mastery</span>
+    </div>
+  </div>
+
+  <div class="sec-label">The Three Verb Families — Comparison</div>
+  <div class="card">
+    <p style="margin-bottom:.9rem;">Spanish has three verb groups based on the infinitive ending. You've mastered -AR. Now let's tackle -ER and -IR, which share many of the same endings — only nosotros and vosotros differ!</p>
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>-AR (hablar)</th><th>-ER (comer)</th><th>-IR (vivir)</th></tr>
+        <tr><td>yo</td><td>habl<strong>o</strong></td><td>com<strong>o</strong></td><td>viv<strong>o</strong></td></tr>
+        <tr><td>tú</td><td>habl<strong>as</strong></td><td>com<strong>es</strong></td><td>viv<strong>es</strong></td></tr>
+        <tr><td>él/ella</td><td>habl<strong>a</strong></td><td>com<strong>e</strong></td><td>viv<strong>e</strong></td></tr>
+        <tr><td>nosotros</td><td>habl<strong>amos</strong></td><td>com<strong>emos</strong></td><td>viv<strong>imos</strong></td></tr>
+        <tr><td>vosotros</td><td>habl<strong>áis</strong></td><td>com<strong>éis</strong></td><td>viv<strong>ís</strong></td></tr>
+        <tr><td>ellos/ustedes</td><td>habl<strong>an</strong></td><td>com<strong>en</strong></td><td>viv<strong>en</strong></td></tr>
+      </table>
+    </div>
+    <div class="hl-box" style="margin-top:.8rem;">
+      <strong>Key insight:</strong> -ER and -IR are <em>almost identical</em>! The only differences are nosotros (-emos vs -imos) and vosotros (-éis vs -ís). Everything else is the same — yo always -o, tú always -es, ellos always -en.
+    </div>
+  </div>
+
+  <div class="sec-label">-ER Verbs — Common Examples + Full Conjugation</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>COMER (to eat)</th><th>Pron.</th><th>BEBER (to drink)</th><th>LEER (to read)</th></tr>
+        <tr><td>yo</td><td>com<strong>o</strong></td><td class="pron-col">KOH-moh</td><td>beb<strong>o</strong></td><td>le<strong>o</strong></td></tr>
+        <tr><td>tú</td><td>com<strong>es</strong></td><td class="pron-col">KOH-mes</td><td>beb<strong>es</strong></td><td>le<strong>es</strong></td></tr>
+        <tr><td>él/ella</td><td>com<strong>e</strong></td><td class="pron-col">KOH-meh</td><td>beb<strong>e</strong></td><td>le<strong>e</strong></td></tr>
+        <tr><td>nosotros</td><td>com<strong>emos</strong></td><td class="pron-col">koh-MEH-mos</td><td>beb<strong>emos</strong></td><td>le<strong>emos</strong></td></tr>
+        <tr><td>ellos</td><td>com<strong>en</strong></td><td class="pron-col">KOH-men</td><td>beb<strong>en</strong></td><td>le<strong>en</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Common -ER Verbs — Build Your Arsenal</div>
+  <div class="verb-grid">
+    <div class="verb-card"><span class="verb-inf">comer</span><span class="verb-eng">to eat</span><span class="verb-pron">koh-MER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">beber</span><span class="verb-eng">to drink</span><span class="verb-pron">beh-BER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">leer</span><span class="verb-eng">to read</span><span class="verb-pron">leh-ER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">correr</span><span class="verb-eng">to run</span><span class="verb-pron">koh-RRER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">aprender</span><span class="verb-eng">to learn</span><span class="verb-pron">ah-pren-DER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">comprender</span><span class="verb-eng">to understand</span><span class="verb-pron">kom-pren-DER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">vender</span><span class="verb-eng">to sell</span><span class="verb-pron">ven-DER</span><span class="verb-type t-er">-ER</span></div>
+    <div class="verb-card"><span class="verb-inf">responder</span><span class="verb-eng">to respond</span><span class="verb-pron">res-pon-DER</span><span class="verb-type t-er">-ER</span></div>
+  </div>
+
+  <div class="sec-label">-IR Verbs — Common Examples + Full Conjugation</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Pronoun</th><th>VIVIR (to live)</th><th>Pron.</th><th>ESCRIBIR (to write)</th><th>ABRIR (to open)</th></tr>
+        <tr><td>yo</td><td>viv<strong>o</strong></td><td class="pron-col">VEE-voh</td><td>escribo</td><td>abro</td></tr>
+        <tr><td>tú</td><td>viv<strong>es</strong></td><td class="pron-col">VEE-ves</td><td>escribes</td><td>abres</td></tr>
+        <tr><td>él/ella</td><td>viv<strong>e</strong></td><td class="pron-col">VEE-veh</td><td>escribe</td><td>abre</td></tr>
+        <tr><td>nosotros</td><td>viv<strong>imos</strong></td><td class="pron-col">vee-VEE-mos</td><td>escribimos</td><td>abrimos</td></tr>
+        <tr><td>ellos</td><td>viv<strong>en</strong></td><td class="pron-col">VEE-ven</td><td>escriben</td><td>abren</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Common -IR Verbs</div>
+  <div class="verb-grid">
+    <div class="verb-card"><span class="verb-inf">vivir</span><span class="verb-eng">to live</span><span class="verb-pron">vee-VEER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">escribir</span><span class="verb-eng">to write</span><span class="verb-pron">es-kree-BEER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">abrir</span><span class="verb-eng">to open</span><span class="verb-pron">ah-BREER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">subir</span><span class="verb-eng">to go up/climb</span><span class="verb-pron">soo-BEER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">recibir</span><span class="verb-eng">to receive</span><span class="verb-pron">reh-see-BEER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">decidir</span><span class="verb-eng">to decide</span><span class="verb-pron">deh-see-DEER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">compartir</span><span class="verb-eng">to share</span><span class="verb-pron">kom-par-TEER</span><span class="verb-type t-ir">-IR</span></div>
+    <div class="verb-card"><span class="verb-inf">discutir</span><span class="verb-eng">to discuss/argue</span><span class="verb-pron">dees-koo-TEER</span><span class="verb-type t-ir">-IR</span></div>
+  </div>
+
+  <div class="sec-label">Pronunciation Guide — -ER and -IR Endings</div>
+  <div class="pron-box">
+    <div class="pron-label">Ending Sounds for -ER and -IR Verbs</div>
+    <div class="pron-text">
+      <strong>-ER endings:</strong> -o <span class="ipa">oh</span> · -es <span class="ipa">es</span> · -e <span class="ipa">eh</span> · -emos <span class="ipa">EH-mos</span> · -en <span class="ipa">en</span><br>
+      <strong>-IR endings:</strong> -o <span class="ipa">oh</span> · -es <span class="ipa">es</span> · -e <span class="ipa">eh</span> · -imos <span class="ipa">EE-mos</span> · -en <span class="ipa">en</span><br><br>
+      Full examples: <em>aprendo</em> <span class="ipa">ah-PREN-doh</span> · <em>aprendes</em> <span class="ipa">ah-PREN-des</span> · <em>aprendemos</em> <span class="ipa">ah-pren-DEH-mos</span><br>
+      <em>escribo</em> <span class="ipa">es-KREE-boh</span> · <em>escribimos</em> <span class="ipa">es-kree-BEE-mos</span> · <em>escriben</em> <span class="ipa">es-KREE-ben</span>
+    </div>
+  </div>
+
+  <div class="sec-label">-ER/-IR — Formal vs Native</div>
+  <div class="compare">
+    <div class="cmp-l">
+      <h4>📖 Formal</h4>
+      <p><em>"Nosotros comemos a las dos."</em> — We eat at two o'clock.<br>Full pronoun included. Clear, proper. Used in writing, formal emails, professional contexts, or when being polite to elders.</p>
+    </div>
+    <div class="cmp-r">
+      <h4>💬 Native</h4>
+      <p><em>"Comemos a las dos."</em> — Drop the "nosotros"!<br>Natives never say the pronoun unless emphasizing: <em>"¡YO no como eso!"</em> (I personally don't eat that!) — the YO here is about emphasis, not grammar.</p>
+    </div>
+  </div>
+
+  <div class="sec-label">Putting it All Together — Mixing Verb Types</div>
+  <div class="card">
+    <div class="ex-row"><span class="esp">Hablo español, como comida africana y leo libros en inglés.</span><span class="eng">I speak Spanish, eat African food and read books in English. (-AR, -ER, -ER)</span></div>
+    <div class="ex-row"><span class="esp">¿Qué comes normalmente? / Como arroz y carne.</span><span class="eng">What do you usually eat? / I eat rice and meat.</span></div>
+    <div class="ex-row"><span class="esp">Ella vive en Nairobi y trabaja en una empresa.</span><span class="eng">She lives in Nairobi and works at a company. (-IR, -AR)</span></div>
+    <div class="ex-row"><span class="esp">Aprendemos español porque queremos viajar.</span><span class="eng">We learn Spanish because we want to travel. (-ER, irregular querer)</span></div>
+  </div>
+
+  <div class="sec-label">-ER/-IR Verbs Quiz</div>
+  <div class="quiz-card" id="q7">
+    <div class="quiz-header"><span class="quiz-badge">Module 7 Quiz</span></div>
+    <div class="quiz-q">How do you say "We live in a big house" using VIVIR correctly?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q7',this,'w')">Vivamos en una casa grande.</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">Vivimos en una casa grande.</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">Vivemos en una casa grande.</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">Viven en una casa grande.</button>
+    </div>
+    <div class="quiz-fb" id="q7-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="go(8)">Next: Full Conversations →</button>
+</div>
+
+<!-- ═══════════════ MODULE 8 ═══════════════ -->
+<div class="module m8" id="mod8">
+  <div class="mod-header">
+    <div class="mod-num">8</div>
+    <div class="mod-info">
+      <h2>Full Conversations — Putting It All Together</h2>
+      <p>Apply everything: SER/ESTAR, gender/articles, all three verb types in real, natural Spanish conversations!</p>
+    </div>
+    <div class="mod-meta">
+      <span class="time-tag">⏱ ~30 min</span>
+      <span class="level-tag" style="background:var(--lilac-light);color:var(--lilac-deep);">Integration</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Conversation 1 — Self Introduction (Formal)</div>
+  <div class="scenario">
+    <div class="scn-title">🏢 Professional / Academic Setting — Meeting a professor</div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Profesora</div>Buenos días. ¿Usted es nueva estudiante? <div class="tr">(Good morning. Are you a new student? — SER for identity)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Estudiante</div>Sí, buenos días. <em>Soy</em> Amina y <em>estoy</em> muy emocionada de estar aquí. <div class="tr">(Yes, good morning. I AM Amina and I AM very excited to be here. — SER identity, ESTAR emotion)</div></div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Profesora</div>Bienvenida. ¿De dónde <em>es</em> usted? <div class="tr">(Welcome. Where are you from? — SER for origin)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Estudiante</div><em>Soy</em> de Tanzania. <em>Hablo</em> swahili, inglés y ahora <em>aprendo</em> español. <div class="tr">(I am from Tanzania. I speak Swahili, English and now I learn Spanish. — SER origin, -AR verbs)</div></div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Profesora</div>Excelente. La clase <em>es</em> los martes y jueves. Usted necesita <em>comprar</em> un libro de texto — <em>es</em> el libro azul de la librería. <div class="tr">(Excellent. The class IS on Tuesdays and Thursdays. You need to BUY a textbook — it IS the blue book from the bookstore.)</div></div>
+  </div>
+
+  <div class="sec-label">Conversation 2 — Casual Chat (Native Style)</div>
+  <div class="scenario">
+    <div class="scn-title">☕ At a café with a new friend — native casual speech</div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Keyla</div>¡Ey! ¿Cómo estás? ¿Qué estás haciendo? <div class="tr">(Hey! How are you? What are you doing? — native ¡Ey! for hello, ESTAR for state)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Amina</div>¡Bien, bien! Estoy leyendo un libro — es una novela española. ¡Está buenísima! <div class="tr">(Good, good! I'm reading a book — it's a Spanish novel. It's SO good! — ESTAR progressive, SER identity, ESTAR state = delicious/great)</div></div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Keyla</div>¿Ah sí? ¿Comes aquí seguido? El café de esta tienda es rico, ¿no? <div class="tr">(Oh yeah? Do you eat here often? The coffee at this place is good, right? — -ER verb, SER for place's quality)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Amina</div>Sí, vivo cerca. Trabajo en el edificio de al lado y como aquí casi todos los días. <div class="tr">(Yes, I live nearby. I work in the building next door and eat here almost every day. — -IR, -AR, -ER verbs — NO subject pronouns! Native style!)</div></div>
+    <div class="bubble"><div class="spk" style="color:#a98fd4;">Keyla</div>¡Qué chévere! ¿Y también estudias español? Tu acento es muy bueno para ser principiante. <div class="tr">(How cool! And do you also study Spanish? Your accent IS very good for a beginner. — -AR verb, SER for characteristic)</div></div>
+    <div class="bubble b"><div class="spk" style="color:#e091a8;">Amina</div>Sí, ¡aprendo mucho y estoy muy contenta! Escucho música española y leo artículos también. <div class="tr">(Yes, I learn a lot and am very happy! I listen to Spanish music and read articles too. — all three verb types!)</div></div>
+  </div>
+
+  <div class="sec-label">Pronunciation Breakdown — Native Linking</div>
+  <div class="pron-box">
+    <div class="pron-label">How Natives Link Words Together (Liaison)</div>
+    <div class="pron-text">
+      Natives never stop between words — they flow them together. Practice this!<br><br>
+      <em>"¿Cómo estás?"</em> → <span class="ipa">KOH-moh-es-TAS</span> (flows as one phrase)<br>
+      <em>"Estoy en casa"</em> → <span class="ipa">es-TOY-en-KAH-sah</span> (estoy + en blend)<br>
+      <em>"¿De dónde eres?"</em> → <span class="ipa">deh-DON-deh-EH-res</span> (all linked)<br>
+      <em>"No entiendo"</em> → <span class="ipa">noh-en-TYEN-doh</span> (no+en blend as one breath)<br><br>
+      <strong>Tip:</strong> The end consonant of one word blends with the starting vowel of the next!
+    </div>
+  </div>
+
+  <div class="sec-label">Your Own Introduction Template</div>
+  <div class="card">
+    <h3>Fill in the Blanks — Make It Yours!</h3>
+    <div class="scenario" style="margin-top:.8rem;">
+      <div class="scn-title">🌸 Your Spanish Introduction — Formal Version</div>
+      <p style="font-size:14px;color:var(--text-mid);line-height:2.2;">
+        <strong>Me llamo <span class="fill-blank">___</span>.</strong> (My name is ___)<br>
+        <strong>Soy de <span class="fill-blank">___</span>.</strong> (I am from ___) [SER + origin]<br>
+        <strong>Tengo <span class="fill-blank">___</span> años.</strong> (I am ___ years old)<br>
+        <strong>Soy <span class="fill-blank">___</span>.</strong> (I am a ___) [SER + profession — no article!]<br>
+        <strong>Estudio / Trabajo en <span class="fill-blank">___</span>.</strong> (I study/work at ___) [-AR/-AR verbs]<br>
+        <strong>Hablo <span class="fill-blank">___</span> e inglés.</strong> (I speak ___ and English) [-AR verb]<br>
+        <strong>Vivo en <span class="fill-blank">___</span>.</strong> (I live in ___) [-IR verb]<br>
+        <strong>Me gusta <span class="fill-blank">___</span> y <span class="fill-blank">___</span>.</strong> (I like ___ and ___)<br>
+        <strong>Estoy aprendiendo español.</strong> (I am learning Spanish) [ESTAR + progressive]<br>
+        <strong>¡Estoy muy emocionada de conocerte!</strong> (I am so excited to meet you!) [ESTAR + emotion]
+      </p>
+    </div>
+  </div>
+
+  <div class="sec-label">Quick Reference — Everything in One Place</div>
+  <div class="card">
+    <div class="conj-wrap">
+      <table class="conj-table">
+        <tr><th>Verb</th><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>ellos</th></tr>
+        <tr><td><strong>SER</strong> (perm. to be)</td><td>soy</td><td>eres</td><td>es</td><td>somos</td><td>son</td></tr>
+        <tr><td><strong>ESTAR</strong> (temp. to be)</td><td>estoy</td><td>estás</td><td>está</td><td>estamos</td><td>están</td></tr>
+        <tr><td><strong>-AR</strong> (hablar)</td><td>hablo</td><td>hablas</td><td>habla</td><td>hablamos</td><td>hablan</td></tr>
+        <tr><td><strong>-ER</strong> (comer)</td><td>como</td><td>comes</td><td>come</td><td>comemos</td><td>comen</td></tr>
+        <tr><td><strong>-IR</strong> (vivir)</td><td>vivo</td><td>vives</td><td>vive</td><td>vivimos</td><td>viven</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label">Final Quiz — Mixed Challenge</div>
+  <div class="quiz-card" id="q8a">
+    <div class="quiz-header"><span class="quiz-badge">Final Quiz A</span></div>
+    <div class="quiz-q">Which sentence is grammatically correct: talking about your cat's location right now?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q8a',this,'w')">El gato es en la sala.</button>
+      <button class="qopt" onclick="chk('q8a',this,'c')">El gato está en la sala.</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">La gato está en la sala.</button>
+      <button class="qopt" onclick="chk('q8a',this,'w')">Los gato está en la sala.</button>
+    </div>
+    <div class="quiz-fb" id="q8a-fb"></div>
+  </div>
+
+  <div class="quiz-card" id="q8b" style="margin-top:1rem;">
+    <div class="quiz-header"><span class="quiz-badge">Final Quiz B</span></div>
+    <div class="quiz-q">Choose the correct -ER conjugation: "Ellas ___ (aprender) español juntas."</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q8b',this,'w')">aprendan</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">aprenden (but wrong — they're not learning!)</button>
+      <button class="qopt" onclick="chk('q8b',this,'c')">aprenden (correct!)</button>
+      <button class="qopt" onclick="chk('q8b',this,'w')">aprendamos</button>
+    </div>
+    <div class="quiz-fb" id="q8b-fb"></div>
+  </div>
+
+  <div class="quiz-card" id="q8c" style="margin-top:1rem;">
+    <div class="quiz-header"><span class="quiz-badge">Final Quiz C</span></div>
+    <div class="quiz-q">What is the correct article for "ciudad" (city)?</div>
+    <div class="quiz-opts">
+      <button class="qopt" onclick="chk('q8c',this,'w')">el ciudad</button>
+      <button class="qopt" onclick="chk('q8c',this,'c')">la ciudad</button>
+      <button class="qopt" onclick="chk('q8c',this,'w')">un ciudad</button>
+      <button class="qopt" onclick="chk('q8c',this,'w')">lo ciudad</button>
+    </div>
+    <div class="quiz-fb" id="q8c-fb"></div>
+  </div>
+
+  <div id="finishArea" style="margin-top:1rem;">
+    <button class="next-btn" onclick="finish()" id="finishBtn" style="background:linear-gradient(135deg,#e091a8,#a98fd4);">
+      🌸 Complete the Course & Get My Certificate!
+    </button>
+  </div>
+
+  <div id="completionDiv" style="display:none;">
+    <div class="completion">
+      <span class="trophy">🌸</span>
+      <h2>¡Felicidades, chica!</h2>
+      <p>You've completed the full 4-hour Advanced Spanish Basics course. You now command SER vs ESTAR, gender and articles, and all three present tense verb groups — in both formal and native Spanish!</p>
+      <div class="score-ring" id="scoreRing"><span id="scoreNum">—</span><span>Quiz Score</span></div>
+      <p style="margin-top:1rem;"><strong>Your next journey:</strong> Start using irregular verbs (tener, ir, querer, poder), learn stem-changing verbs, and begin past tense (pretérito). Try watching <em>La Casa de Papel</em> or <em>Élite</em> on Netflix — pause and repeat!</p>
+      <p style="margin-top:.8rem;font-size:1.05rem;font-weight:700;" style="color:var(--lilac-deep);">¡Tú puedes hacerlo! You've got this. 💜</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .page -->
+
+<script>
+const totalQuizzes = 11;
+let scores = {};
+
+function go(n) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.getElementById('mod' + n).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.remove('active');
+    if (i === n - 1) b.classList.add('active');
+  });
+  const pct = ((n - 1) / 8 * 100) + 12.5;
+  document.getElementById('prog').style.width = Math.min(pct, 100) + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function chk(id, btn, result) {
+  const section = document.getElementById(id);
+  const opts = section.querySelectorAll('.qopt');
+  opts.forEach(o => { o.disabled = true; });
+  const fb = document.getElementById(id + '-fb');
+  if (result === 'c') {
+    btn.classList.add('correct');
+    fb.textContent = '✓ ¡Correcto! ¡Muy bien!';
+    fb.className = 'quiz-fb ok';
+    scores[id] = 1;
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes(",'c'")) {
+        o.classList.add('correct');
+      }
+    });
+    fb.textContent = '✗ Not quite — the correct answer is highlighted in green above.';
+    fb.className = 'quiz-fb no';
+    scores[id] = 0;
+  }
+}
+
+function finish() {
+  document.getElementById('finishArea').style.display = 'none';
+  document.getElementById('completionDiv').style.display = 'block';
+  const correct = Object.values(scores).filter(v => v === 1).length;
+  const total = Object.keys(scores).length || totalQuizzes;
+  const pct = Math.round(correct / totalQuizzes * 100);
+  document.getElementById('scoreNum').textContent = pct + '%';
+  document.getElementById('prog').style.width = '100%';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.add('done'));
+}
+</script>
+
+</body>
+</html>

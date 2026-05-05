@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUERER — The Complete 2-Hour Master Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#f0e8ff;--lil-m:#a98fd4;--lil-d:#6e48b8;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#b84d6e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#2f7ab8;
+  --gold:#f5c842;--cream:#fefcf8;
+  --grn-l:#e8f8f0;--grn-m:#4caf82;
+  --tx:#1a1028;--tx-m:#4a3660;--tx-s:#8a7a9a;
+  --bdr:rgba(200,180,227,.22);--sh:0 4px 32px rgba(120,80,180,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--tx);}
+
+.hero{
+  background:linear-gradient(145deg,#d0b8f0 0%,#f5ccd8 38%,#b5d8f2 100%);
+  padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.hero-art{position:absolute;inset:0;pointer-events:none;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;text-shadow:0 3px 24px rgba(70,20,120,.2);line-height:1.1;margin-bottom:.5rem;position:relative;z-index:1;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.6);border-radius:100px;padding:5px 20px;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:1rem;position:relative;z-index:1;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.92);max-width:600px;margin:.5rem auto 1.5rem;line-height:1.65;position:relative;z-index:1;}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.4rem;position:relative;z-index:1;}
+.hp{background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.44);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:4px;}
+.prog-bg{background:rgba(255,255,255,.2);border-radius:100px;height:6px;max-width:680px;width:100%;overflow:hidden;margin:0 auto;position:relative;z-index:1;}
+.prog-fill{height:100%;background:rgba(255,255,255,.85);border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1);width:14.2%;}
+
+.tnav{display:flex;gap:5px;padding:.85rem 1.4rem;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);flex-wrap:wrap;position:sticky;top:0;z-index:300;}
+.nb{padding:6px 12px;border-radius:100px;border:1.5px solid var(--lil-m);background:transparent;color:var(--tx-m);font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+.pg{padding:2rem 1.5rem;max-width:980px;margin:0 auto;}
+.mod{display:none;animation:fu .4s ease;}
+.mod.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.mhd{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;padding:1.5rem 1.7rem;background:#fff;border-radius:22px;border:1px solid var(--bdr);box-shadow:var(--sh);position:relative;overflow:hidden;}
+.mhd::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:22px 0 0 22px;}
+.m1 .mhd::before,.m3 .mhd::before,.m5 .mhd::before,.m7 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--pnk-m));}
+.m2 .mhd::before,.m4 .mhd::before,.m6 .mhd::before{background:linear-gradient(180deg,var(--pnk-m),var(--blu-m));}
+.micon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;margin-left:6px;}
+.mhd-info h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--tx);line-height:1.2;}
+.mhd-info p{font-size:13px;color:var(--tx-s);margin-top:4px;line-height:1.5;}
+.mmeta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ltag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+.sl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx-s);margin:2rem 0 .85rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* CONJUGATION TABLE */
+.conj-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--bdr);box-shadow:var(--sh);margin:.8rem 0 1.2rem;}
+.conj-title{background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));padding:.9rem 1.4rem;font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:.6rem;}
+.conj-table{width:100%;border-collapse:collapse;background:#fff;}
+.conj-table th{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);padding:9px 14px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.conj-table td{padding:10px 14px;border-bottom:1px solid rgba(200,180,227,.18);font-size:14px;vertical-align:top;}
+.conj-table td.pro{color:var(--tx-s);font-weight:600;}
+.conj-table td.form{font-weight:800;color:var(--lil-d);font-size:1.05rem;}
+.conj-table td.form.stem{color:var(--pnk-d);}
+.conj-table td.pron{color:var(--blu-d);font-style:italic;font-size:12px;}
+.conj-table td.ex{color:var(--tx-m);font-size:13px;}
+.conj-table tr:nth-child(even) td{background:rgba(237,228,248,.2);}
+.conj-table tr:last-child td{border-bottom:none;}
+
+/* USE CARD */
+.use-card{background:#fff;border-radius:18px;border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--sh);margin:.8rem 0 1.2rem;}
+.use-header{padding:1.1rem 1.4rem .8rem;display:flex;align-items:center;gap:.9rem;}
+.use-num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));color:#fff;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.use-hd{flex:1;}
+.use-hd h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--tx);}
+.use-hd p{font-size:12.5px;color:var(--tx-s);margin-top:2px;}
+.use-body{padding:.5rem 1.4rem 1.3rem;}
+.use-formula{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.75rem 1rem;margin-bottom:.9rem;font-size:13.5px;color:var(--tx-m);}
+.use-formula strong{color:var(--lil-d);font-size:1rem;}
+
+/* DIALOGUE */
+.dlg{background:linear-gradient(145deg,var(--blu-l),rgba(220,238,250,.2));border-radius:16px;padding:1.2rem;margin:.7rem 0;border:1px solid rgba(184,216,240,.45);}
+.dlg-scene{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.dlg-scene::before{content:'🎬';font-size:.85rem;}
+.msg{margin:6px 0;}
+.msg.r{margin-left:22px;}
+.bbl{background:#fff;border-radius:12px;padding:9px 13px;font-size:13.5px;border:1px solid rgba(200,180,227,.18);}
+.bbl .sp{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.bbl .es{font-weight:700;color:var(--tx);line-height:1.5;}
+.bbl .en{font-size:11.5px;color:var(--tx-s);font-style:italic;margin-top:3px;}
+.bbl .nt{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:700;}
+
+/* FORMAL vs NATIVE */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.28);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.28);}
+.cl h4{color:var(--lil-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cr h4{color:var(--pnk-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cl p,.cr p{font-size:13px;color:var(--tx-m);line-height:1.75;}
+
+/* HIGHLIGHTS */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 13px 13px 0;padding:.9rem 1.1rem;margin:.7rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(122,160,220,.25);}
+.plbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:5px;}
+.plbl::before{content:'🔊';}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:#fff;border:1px solid var(--blu-l);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.tip{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.tip::before{content:'💡 ';font-size:.95rem;}
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 ';font-size:.95rem;}
+
+/* QUIZ */
+.qc{background:#fff;border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.3rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.qbdg{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:800;margin-bottom:.8rem;}
+.qq{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a5c38;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#9c2e4e;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:700;min-height:20px;}
+.qfb.y{color:#1a5c38;}.qfb.n{color:#9c2e4e;}
+
+/* NEXT BTN */
+.nxt{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blu-m),var(--lil-m));color:#fff;border:none;border-radius:100px;padding:13px 30px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:2rem;transition:all .25s;box-shadow:0 4px 20px rgba(130,90,190,.22);}
+.nxt:hover{transform:translateY(-2px);box-shadow:0 7px 24px rgba(130,90,190,.32);}
+
+/* WORKSHEET */
+.ws{background:#fff;border-radius:18px;border:2px solid var(--lil-m);padding:1.5rem;margin:.8rem 0;box-shadow:var(--sh);}
+.ws-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--lil-d);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;}
+.ws-sub{font-size:12.5px;color:var(--tx-s);margin-bottom:1rem;}
+.ws-q{padding:10px 0;border-bottom:1px dashed rgba(200,180,227,.28);font-size:14px;color:var(--tx-m);line-height:1.75;}
+.ws-q:last-child{border-bottom:none;}
+.ws-q strong{color:var(--tx);}
+.blank{display:inline-block;border-bottom:2px solid var(--lil-m);min-width:80px;height:20px;background:var(--lil-l);border-radius:4px 4px 0 0;margin:0 4px;padding:0 6px;font-size:13px;font-family:'Nunito',sans-serif;color:var(--lil-d);vertical-align:bottom;}
+.blank:focus{outline:none;background:var(--pnk-l);border-color:var(--pnk-m);}
+.check-btn{background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));color:#fff;border:none;border-radius:100px;padding:10px 24px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:1rem;transition:all .2s;}
+.check-btn:hover{transform:translateY(-2px);}
+.ws-fb{margin-top:.8rem;font-size:13.5px;font-weight:700;color:var(--lil-d);min-height:20px;}
+.ans{background:var(--grn-l);color:var(--grn-m);border-radius:6px;padding:1px 8px;font-weight:800;font-size:13px;}
+
+/* COMPLETION */
+.done{text-align:center;padding:3rem 1.5rem 2rem;animation:fu .5s ease;}
+.done .trophy{font-size:5rem;display:block;margin-bottom:.5rem;}
+.done h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--tx);margin:.5rem 0;}
+.done p{font-size:15px;color:var(--tx-m);line-height:1.75;max-width:540px;margin:0 auto;}
+.score-ring{width:115px;height:115px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;color:#fff;margin:1.5rem auto;box-shadow:0 8px 32px rgba(169,143,212,.45);}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+
+@media(max-width:640px){.cmp,.qo{grid-template-columns:1fr;}.mhd{flex-wrap:wrap;}.mmeta{margin-left:0;flex-direction:row;flex-wrap:wrap;}}
+
+/* EXAMPLES GRID */
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin:.5rem 0 1rem;}
+.ex-card{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:13px;padding:.9rem 1rem;border:1px solid rgba(200,180,227,.2);}
+.ex-es{font-weight:800;color:var(--tx);font-size:14px;line-height:1.5;}
+.ex-en{font-size:12px;color:var(--tx-s);margin-top:3px;font-style:italic;}
+.ex-pr{font-size:11px;color:var(--blu-d);margin-top:2px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="80" r="180" fill="rgba(200,180,227,.12)"/>
+    <circle cx="1100" cy="260" r="130" fill="rgba(242,196,206,.12)"/>
+    <text x="80" y="220" font-size="120" fill="rgba(255,255,255,.06)" font-family="Playfair Display,serif" font-style="italic">querer</text>
+    <text x="600" y="80" font-size="90" fill="rgba(255,255,255,.05)" font-family="Playfair Display,serif">❤️ quiero</text>
+  </svg>
+  <div class="hero-badge">❤️ 2-Hour Deep Dive · The Complete QUERER Course</div>
+  <h1>QUERER<br><em style="font-size:.75em;">To Want · To Love · To Mean</em></h1>
+  <p class="hero-sub">Every conjugation, every use, every nuance — from "I want coffee" to "I love you deeply." With mini-conversations, formal vs native comparison, pronunciation mastery and a full practice worksheet.</p>
+  <div class="hero-pills">
+    <span class="hp">📚 7 Modules</span>
+    <span class="hp">⏱ ~2 Hours</span>
+    <span class="hp">❤️ All Uses of QUERER</span>
+    <span class="hp">💬 Mini-Conversations</span>
+    <span class="hp">📝 Full Worksheet</span>
+    <span class="hp">🔊 Pronunciation</span>
+  </div>
+  <div class="prog-bg"><div class="prog-fill" id="prog"></div></div>
+</div>
+
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · What is QUERER?</button>
+  <button class="nb" onclick="go(2)">2 · Conjugation</button>
+  <button class="nb" onclick="go(3)">3 · Uses 1–3</button>
+  <button class="nb" onclick="go(4)">4 · Uses 4–6</button>
+  <button class="nb" onclick="go(5)">5 · Uses 7–9</button>
+  <button class="nb" onclick="go(6)">6 · Style & Culture</button>
+  <button class="nb" onclick="go(7)">7 · Worksheet</button>
+</div>
+
+<div class="pg">
+
+<!-- ══ MODULE 1 ══ -->
+<div class="mod m1 active" id="mod1">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">❤️</div>
+    <div class="mhd-info">
+      <h2>Módulo 1: ¿Qué es QUERER?</h2>
+      <p>The most emotionally rich verb in Spanish. QUERER means "to want" AND "to love" — and everything in between. Understanding its soul unlocks its uses.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~15 min</span><span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Introduction</span></div>
+  </div>
+
+  <div class="sl">The Soul of QUERER — Why It's Unique</div>
+
+  <div style="border-radius:18px;overflow:hidden;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);">
+    <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#f5f0ff,#fff5f8,#eef7ff);">
+      <rect x="0" y="0" width="900" height="30" fill="rgba(169,143,212,.15)"/>
+      <text x="450" y="20" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">❤️ QUERER — The Spectrum of Meaning</text>
+      <!-- Spectrum bar -->
+      <defs><linearGradient id="specgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:#b8d8f0"/>
+        <stop offset="40%" style="stop-color:#c8b4e3"/>
+        <stop offset="100%" style="stop-color:#e091a8"/>
+      </linearGradient></defs>
+      <rect x="60" y="70" width="780" height="30" rx="15" fill="url(#specgrad)" opacity=".8"/>
+      <!-- Labels on spectrum -->
+      <text x="100" y="62" text-anchor="middle" font-size="10.5" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">to want</text>
+      <text x="100" y="117" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Quiero café</text>
+      <text x="280" y="62" text-anchor="middle" font-size="10.5" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">to wish / desire</text>
+      <text x="280" y="117" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Quiero viajar</text>
+      <text x="480" y="62" text-anchor="middle" font-size="10.5" fill="#8e4ab8" font-weight="bold" font-family="Nunito,Arial">to care for</text>
+      <text x="480" y="117" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Te quiero mucho</text>
+      <text x="700" y="62" text-anchor="middle" font-size="10.5" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">to love deeply</text>
+      <text x="700" y="117" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Te quiero con todo</text>
+      <!-- Tick marks -->
+      <line x1="100" y1="67" x2="100" y2="75" stroke="#4a3660" stroke-width="1.5"/>
+      <line x1="280" y1="67" x2="280" y2="75" stroke="#4a3660" stroke-width="1.5"/>
+      <line x1="480" y1="67" x2="480" y2="75" stroke="#4a3660" stroke-width="1.5"/>
+      <line x1="700" y1="67" x2="700" y2="75" stroke="#4a3660" stroke-width="1.5"/>
+      <!-- AMAR comparison -->
+      <rect x="60" y="145" width="780" height="22" rx="8" fill="rgba(224,145,168,.15)" stroke="rgba(224,145,168,.4)" stroke-width="1"/>
+      <text x="450" y="160" text-anchor="middle" font-size="10.5" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">AMAR = to love (more intense/literary/romantic) — used less in everyday speech than QUERER</text>
+      <text x="450" y="195" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">💡 "Te quiero" (I love you) is said to family & partners daily. "Te amo" is deeper, more intense, more reserved.</text>
+    </svg>
+  </div>
+
+  <div class="hl p"><strong>QUERER vs AMAR:</strong> Both mean "to love" but QUERER is the everyday word for love — used with family, friends, partners, pets. AMAR is more intense, literary and passionate. A Spanish speaker will say <em>te quiero</em> to their mother every day, but might only say <em>te amo</em> in very profound romantic moments. QUERER is the verb of daily life; AMAR is the verb of grand declarations.</div>
+
+  <div class="sl">The Nine Lives of QUERER — Preview of All Uses</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px;margin:.5rem 0 1rem;">
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 1</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">To want (things/objects)</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Quiero un café. / I want a coffee.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--pnk-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 2</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">To want to do (+ infinitive)</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Quiero viajar. / I want to travel.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--blu-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 3</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">To love / care for (people)</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Te quiero. / I love you.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 4</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Polite requests (conditional)</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Quisiera... / I would like...</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--pnk-l),var(--blu-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--pnk-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 5</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Wanting someone to do sth</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Quiero que estudies. / I want you to study.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 6</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">To mean / to intend</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">No quería decir eso. / I didn't mean that.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--blu-l),var(--pnk-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--blu-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 7</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Willingness / stubbornness</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">No quiere comer. / She won't eat.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--pnk-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 8</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Weather expressions</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Quiere llover. / It looks like rain.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 9</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Set phrases & idioms</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Quien bien te quiere... / ¿Qué quieres decir?</div>
+    </div>
+  </div>
+
+  <div class="qc" id="q1">
+    <div class="qbdg">Module 1 Quiz</div>
+    <div class="qq">A Spanish friend says "te quiero" to you at the end of a phone call with their mother. What does this mean?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">I want you (romantic/possessive)</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">I love you / I care for you — the everyday expression of love for family</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">I miss you — an expression of absence</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">I need you — an expression of dependency</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(2)">Next: Conjugation →</button>
+</div>
+
+<!-- ══ MODULE 2 ══ -->
+<div class="mod m2" id="mod2">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">📊</div>
+    <div class="mhd-info">
+      <h2>Módulo 2: La Conjugación Completa</h2>
+      <p>Every tense, every mood, every form — from present tense basics through past, future, conditional and subjunctive, with pronunciation for each.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~20 min</span><span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Full Conjugation</span></div>
+  </div>
+
+  <div class="sl">QUERER — The Stem-Change Rule</div>
+  <div class="hl p"><strong>QUERER is an E→IE stem-changing verb.</strong> In the stressed forms (yo, tú, él/ella, ellos/ustedes), the E in the stem changes to IE: qu<strong>e</strong>rer → qu<strong>ie</strong>ro. The nosotros and vosotros forms keep the original E — they are unstressed on the stem. This is the classic "boot" pattern!</div>
+
+  <div class="sl">Present Tense — El Presente</div>
+  <div class="conj-wrap">
+    <div class="conj-title">❤️ QUERER — Presente de Indicativo</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example Sentence</th></tr>
+      <tr><td class="pro">yo</td><td class="form stem">qu<u>ie</u>ro</td><td class="pron">KYEH-ro</td><td class="ex">Quiero aprender español. — I want to learn Spanish.</td></tr>
+      <tr><td class="pro">tú</td><td class="form stem">qu<u>ie</u>res</td><td class="pron">KYEH-res</td><td class="ex">¿Qué quieres tomar? — What do you want to drink?</td></tr>
+      <tr><td class="pro">él / ella / usted</td><td class="form stem">qu<u>ie</u>re</td><td class="pron">KYEH-reh</td><td class="ex">Ella quiere un vestido rojo. — She wants a red dress.</td></tr>
+      <tr><td class="pro">nosotros/as</td><td class="form">queremos</td><td class="pron">ke-REH-mos</td><td class="ex">Queremos vivir en Madrid. — We want to live in Madrid.</td></tr>
+      <tr><td class="pro">vosotros/as</td><td class="form">queréis</td><td class="pron">ke-RAYS</td><td class="ex">¿Queréis venir a la fiesta? — Do you all want to come to the party?</td></tr>
+      <tr><td class="pro">ellos / ellas / ustedes</td><td class="form stem">qu<u>ie</u>ren</td><td class="pron">KYEH-ren</td><td class="ex">Ellos quieren hablar contigo. — They want to talk to you.</td></tr>
+    </table>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Present Tense Pronunciation — The IE Sound</div>
+    <div class="ptxt">
+      The key sound is the IE diphthong: <span class="ipa">KYEH</span> — it flows as one syllable, not "kee-EH".<br>
+      <em>quiero</em> → <span class="ipa">KYEH-ro</span> · <em>quieres</em> → <span class="ipa">KYEH-res</span> · <em>quiere</em> → <span class="ipa">KYEH-reh</span> · <em>quieren</em> → <span class="ipa">KYEH-ren</span><br>
+      <em>queremos</em> → <span class="ipa">ke-REH-mos</span> — NOTE: no IE change here! The E is back.<br>
+      The QUE in Spanish = <span class="ipa">ke</span> — the U is silent! Never say "kwee-EH-ro."
+    </div>
+  </div>
+
+  <div class="sl">Preterite — El Pretérito (Past, Completed Actions)</div>
+  <div class="conj-wrap">
+    <div class="conj-title">⏮ QUERER — Pretérito Indefinido (irregular!)</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example</th></tr>
+      <tr><td class="pro">yo</td><td class="form">quise</td><td class="pron">KEE-seh</td><td class="ex">Quise llamarte pero no pude. — I wanted to call you but couldn't.</td></tr>
+      <tr><td class="pro">tú</td><td class="form">quisiste</td><td class="pron">kee-SEES-teh</td><td class="ex">¿Quisiste decirme algo? — Did you want to tell me something?</td></tr>
+      <tr><td class="pro">él / ella</td><td class="form">quiso</td><td class="pron">KEE-so</td><td class="ex">Ella quiso venir pero no pudo. — She wanted to come but couldn't.</td></tr>
+      <tr><td class="pro">nosotros</td><td class="form">quisimos</td><td class="pron">kee-SEE-mos</td><td class="ex">Quisimos ayudar. — We tried to help / wanted to help.</td></tr>
+      <tr><td class="pro">vosotros</td><td class="form">quisisteis</td><td class="pron">kee-sees-TAYS</td><td class="ex">¿Quisisteis entrar? — Did you all want to enter?</td></tr>
+      <tr><td class="pro">ellos / ustedes</td><td class="form">quisieron</td><td class="pron">kee-SYEH-ron</td><td class="ex">Quisieron but no pudieron. — They wanted to but couldn't.</td></tr>
+    </table>
+  </div>
+  <div class="hl"><strong>Preterite QUERER has a special nuance:</strong> <em>Quise</em> = I tried to / I attempted to (and it may or may not have happened). In negative: <em>No quise</em> = I refused to / I decided not to. This is different from <em>quería</em> (imperfect) which means a general ongoing desire in the past.</div>
+
+  <div class="sl">Imperfect — El Imperfecto (Past, Ongoing Desire)</div>
+  <div class="conj-wrap">
+    <div class="conj-title">🔄 QUERER — Imperfecto (regular in this tense!)</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example</th></tr>
+      <tr><td class="pro">yo</td><td class="form">quería</td><td class="pron">ke-REE-ah</td><td class="ex">De niña, quería ser bailarina. — As a girl, I wanted to be a dancer.</td></tr>
+      <tr><td class="pro">tú</td><td class="form">querías</td><td class="pron">ke-REE-as</td><td class="ex">¿Qué querías de postre? — What did you want for dessert?</td></tr>
+      <tr><td class="pro">él / ella</td><td class="form">quería</td><td class="pron">ke-REE-ah</td><td class="ex">Siempre quería más. — He always wanted more.</td></tr>
+      <tr><td class="pro">nosotros</td><td class="form">queríamos</td><td class="pron">ke-REE-ah-mos</td><td class="ex">Queríamos ir juntos. — We wanted to go together.</td></tr>
+      <tr><td class="pro">ellos</td><td class="form">querían</td><td class="pron">ke-REE-an</td><td class="ex">Querían vivir cerca. — They wanted to live nearby.</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Conditional — El Condicional (Would like / Polite Requests)</div>
+  <div class="conj-wrap">
+    <div class="conj-title">🌸 QUERER — Condicional (THE politeness tense)</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example</th></tr>
+      <tr><td class="pro">yo</td><td class="form">querría</td><td class="pron">ke-RREE-ah</td><td class="ex">Querría un café, por favor. — I would like a coffee, please.</td></tr>
+      <tr><td class="pro">tú</td><td class="form">querrías</td><td class="pron">ke-RREE-as</td><td class="ex">¿Querrías acompañarme? — Would you like to come with me?</td></tr>
+      <tr><td class="pro">él / ella</td><td class="form">querría</td><td class="pron">ke-RREE-ah</td><td class="ex">Ella querría hablar contigo. — She would like to talk to you.</td></tr>
+      <tr><td class="pro">nosotros</td><td class="form">querríamos</td><td class="pron">ke-RREE-ah-mos</td><td class="ex">Querríamos reservar una mesa. — We'd like to reserve a table.</td></tr>
+      <tr><td class="pro">ellos</td><td class="form">querrían</td><td class="pron">ke-RREE-an</td><td class="ex">Querrían más información. — They would like more information.</td></tr>
+    </table>
+  </div>
+  <div class="tip">In everyday speech, <strong>QUISIERA</strong> (imperfect subjunctive) is actually used MORE than the conditional <em>querría</em> for polite requests — it sounds more naturally soft and indirect. "Quisiera un café" is the gold standard of polite ordering. "Querría un café" is also correct but slightly more formal-sounding.</div>
+
+  <div class="sl">Future & Subjunctive — Quick Reference</div>
+  <div class="conj-wrap">
+    <div class="conj-title">🔮 Future & Subjunctive Forms</div>
+    <table class="conj-table">
+      <tr><th>Tense</th><th>Yo form</th><th>Stem</th><th>Example</th></tr>
+      <tr><td>Future</td><td class="form">querré</td><td class="pron">ke-RREH</td><td class="ex">Siempre te querré. — I will always love you.</td></tr>
+      <tr><td>Present Subj.</td><td class="form stem">qu<u>ie</u>ra</td><td class="pron">KYEH-rah</td><td class="ex">Espero que quieras venir. — I hope you want to come.</td></tr>
+      <tr><td>Imperfect Subj.</td><td class="form">quisiera</td><td class="pron">kee-SYEH-rah</td><td class="ex">Quisiera un té. — I would like a tea. (polite!)</td></tr>
+      <tr><td>Past Participle</td><td class="form">querido/a</td><td class="pron">ke-REE-do</td><td class="ex">Querida mamá... — Dear mum... (letter opening)</td></tr>
+      <tr><td>Gerund</td><td class="form">queriendo</td><td class="pron">ke-RYEN-do</td><td class="ex">Queriendo ayudar... — Wanting to help...</td></tr>
+    </table>
+  </div>
+
+  <div class="qc" id="q2">
+    <div class="qbdg">Module 2 Quiz</div>
+    <div class="qq">What is the key pronunciation rule for "quiero" and why is it NOT "kwee-EH-ro"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">The K sound disappears in fast speech</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">In Spanish, QUE/QUI = "ke/ki" — the U is always silent. So "quiero" = KYEH-ro as one flowing syllable.</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">The IE diphthong separates into two syllables: kee-EH</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">The QU must always be pronounced as KW in Spanish</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(3)">Next: Uses 1–3 →</button>
+</div>
+
+<!-- ══ MODULE 3 ══ -->
+<div class="mod m3" id="mod3">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">💬</div>
+    <div class="mhd-info">
+      <h2>Módulo 3: Usos 1–3 — Wanting & Loving</h2>
+      <p>The three foundational uses of QUERER: wanting things, wanting to do things, and expressing love — with full mini-conversations for each.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~20 min</span><span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Core Uses</span></div>
+  </div>
+
+  <!-- USE 1 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">1</div>
+      <div class="use-hd"><h3>Querer + noun — Wanting Things & Objects</h3><p>The most basic use: wanting a physical thing, a drink, a meal, an item</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>QUERER + [noun with article]</strong><br>
+        Quiero <u>un café</u>. · Ella quiere <u>ese vestido</u>. · ¿Quieres <u>algo más</u>?
+      </div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Quiero un café con leche.</div><div class="ex-en">I want a coffee with milk.</div><div class="ex-pr">KYEH-ro oon ka-FEH kon LE-che</div></div>
+        <div class="ex-card"><div class="ex-es">¿Qué quieres de postre?</div><div class="ex-en">What do you want for dessert?</div></div>
+        <div class="ex-card"><div class="ex-es">No quiero nada, gracias.</div><div class="ex-en">I don't want anything, thanks.</div></div>
+        <div class="ex-card"><div class="ex-es">Queremos dos entradas, por favor.</div><div class="ex-en">We want two tickets, please.</div></div>
+      </div>
+      <div class="cmp">
+        <div class="cl"><h4>📖 Formal</h4><p><em>Quisiera un vaso de agua, por favor.</em><br>I would like a glass of water, please. (softer, more polite — quisiera over quiero)<br><br><em>¿Le gustaría algo más?</em> — formal question from waiter.</p></div>
+        <div class="cr"><h4>💬 Native</h4><p><em>¡Dame un café! / Me pones un café.</em><br>Give me a coffee! / Give me a coffee. (direct, market/bar style)<br><br><em>¿Qué quieres?</em> (casual) vs <em>¿Qué desea?</em> (formal shop/restaurant)</p></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">☕ At a Madrid café — ordering coffee. Note formal vs native ordering.</div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">☕ Camarero</div><div class="es">¡Buenos días! ¿Qué van a querer?</div><div class="en">Good morning! What will you want?</div><div class="nt">💬 ¿Qué van a querer? is native café phrasing — more casual than ¿Qué desean?</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina (formal)</div><div class="es">Quisiera un cortado y una tostada con tomate, por favor.</div><div class="en">I would like a cortado and a toast with tomato, please.</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara (native)</div><div class="es">A mí ponme un café solo y unos churros. ¡Y si quieren, tienen los de chocolate hoy!</div><div class="en">For me, give me a black coffee and some churros. And if you want, they have the chocolate ones today!</div><div class="nt">💬 "ponme" = native direct ordering · "si quieren" = if you want (using querer naturally)</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Perfecto! ¿Quieres que compartamos los churros?</div><div class="en">Perfect! Do you want us to share the churros?</div><div class="nt">querer que + subjunctive (Use 5 preview!)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USE 2 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">2</div>
+      <div class="use-hd"><h3>Querer + infinitive — Wanting to Do Something</h3><p>Connecting a desire to an action — one of the most used structures in daily Spanish</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>QUERER + [infinitive]</strong><br>
+        Quiero <u>viajar</u>. · ¿Quieres <u>salir</u> esta noche? · Queremos <u>aprender</u> español.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Quiero estudiar medicina.</div><div class="ex-en">I want to study medicine.</div><div class="ex-pr">KYEH-ro es-too-DYAR</div></div>
+        <div class="ex-card"><div class="ex-es">¿Quieres venir conmigo?</div><div class="ex-en">Do you want to come with me?</div></div>
+        <div class="ex-card"><div class="ex-es">No quiero hablar de eso.</div><div class="ex-en">I don't want to talk about that.</div></div>
+        <div class="ex-card"><div class="ex-es">Ella quiere ser doctora.</div><div class="ex-en">She wants to be a doctor.</div></div>
+        <div class="ex-card"><div class="ex-es">¿Qué quieres hacer este fin de semana?</div><div class="ex-en">What do you want to do this weekend?</div></div>
+        <div class="ex-card"><div class="ex-es">Quiero que seamos siempre amigos.</div><div class="ex-en">I want us to always be friends.</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">🌍 University office — Amina talks about future plans. QUERER + infinitive throughout.</div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🏫 Tutora</div><div class="es">Amina, ¿qué quieres hacer después de terminar la carrera?</div><div class="en">Amina, what do you want to do after finishing your degree?</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Quiero trabajar en una organización internacional. Quiero viajar por América Latina y también quiero aprender portugués.</div><div class="en">I want to work in an international organisation. I want to travel around Latin America and I also want to learn Portuguese.</div><div class="nt">🔊 Notice: three quiero + infinitive in a row — perfectly natural native speech!</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🏫 Tutora</div><div class="es">¡Qué ambiciosa! ¿Quieres hacer un máster primero o prefieres ganar experiencia directamente?</div><div class="en">How ambitious! Do you want to do a Master's first or do you prefer to gain experience directly?</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">La verdad, quiero hacer las dos cosas. Quiero trabajar mientras estudio — si es posible.</div><div class="en">Honestly, I want to do both things. I want to work while studying — if possible.</div><div class="nt">💬 "la verdad" = honestly (native filler) · quiero hacer / quiero trabajar — natural stacking</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USE 3 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">3</div>
+      <div class="use-hd"><h3>Querer a alguien — To Love / Care For Someone</h3><p>The emotional heart of QUERER — used with family, friends, romantic partners and even pets</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>QUERER + a + [person/animal]</strong><br>
+        <u>Te</u> quiero. · Quiero <u>a mi madre</u>. · Quiero <u>mucho a mi perro</u>.
+      </div>
+      <div class="hl p" style="margin-bottom:.9rem;"><strong>Critical grammar note:</strong> When QUERER means "to love a person," you MUST use the personal "a" before the person: "Quiero <em>a</em> mi madre." BUT with things (Use 1) there is no "a": "Quiero <em>un café</em>" (no a). The "a" signals you're talking about a person!</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Te quiero muchísimo.</div><div class="ex-en">I love you so much. / I care for you deeply.</div><div class="ex-pr">te KYEH-ro moo-CHEE-see-mo</div></div>
+        <div class="ex-card"><div class="ex-es">Quiero mucho a mis abuelos.</div><div class="ex-en">I love my grandparents very much.</div></div>
+        <div class="ex-card"><div class="ex-es">¡Cuánto te quiero!</div><div class="ex-en">How much I love you!</div></div>
+        <div class="ex-card"><div class="ex-es">Ella quiere a su gato como a un hijo.</div><div class="ex-en">She loves her cat like a son.</div></div>
+      </div>
+      <div class="cmp">
+        <div class="cl"><h4>TE QUIERO 💜</h4><p>Used between: partners, family, very close friends, parents to children, children to parents. Everyday expression. Can end phone calls, texts, conversations. Warm, real, constant.</p></div>
+        <div class="cr"><h4>TE AMO ❤️</h4><p>Used for: very deep romantic love, profound emotional declarations. Less frequent than te quiero. In some Latin American countries (Colombia, Mexico), TE AMO is used more freely. In Spain, it's more reserved for profound moments.</p></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">📱 Amina video-calls her mother — end of call. The beautiful everyday use of QUERER.</div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Mamá</div><div class="es">Cuídate mucho, hija. Y come bien, ¿eh? Que te quiero con todo mi corazón.</div><div class="en">Take good care of yourself, daughter. And eat well, okay? I love you with all my heart.</div><div class="nt">🌟 "te quiero con todo mi corazón" — intensified with "con todo mi corazón" = with all my heart</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Yo también te quiero, mamá! Dale un abrazo a papá y a los abuelos. Quiero mucho a toda la familia.</div><div class="en">I love you too, mom! Give a hug to dad and the grandparents. I love the whole family so much.</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Mamá</div><div class="es">¡Ay, hija! ¡Qué ganas tengo de verte! Te queremos todos muchísimo. ¡Hasta pronto!</div><div class="en">Oh, daughter! How much I want to see you! We all love you so much. See you soon!</div><div class="nt">💬 "¡Qué ganas tengo de verte!" = I can't wait to see you! (TENER GANAS = to look forward to, different from QUERER)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qc" id="q3">
+    <div class="qbdg">Module 3 Quiz</div>
+    <div class="qq">Which sentence correctly uses QUERER with the personal "a"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">Quiero a un café con leche.</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">Quiero mucho a mi hermana.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Quiero a viajar a México.</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Quiero a estudiar español.</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(4)">Next: Uses 4–6 →</button>
+</div>
+
+<!-- ══ MODULE 4 ══ -->
+<div class="mod m4" id="mod4">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));">🌸</div>
+    <div class="mhd-info">
+      <h2>Módulo 4: Usos 4–6 — Politeness, Subjectivity & Meaning</h2>
+      <p>The more nuanced uses — making polite requests, wanting someone else to do something (subjunctive), and expressing intention/meaning.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~20 min</span><span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Intermediate Uses</span></div>
+  </div>
+
+  <!-- USE 4 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">4</div>
+      <div class="use-hd"><h3>Quisiera — The Politeness Form</h3><p>The imperfect subjunctive of QUERER used as the ultimate polite "I would like" — softer and more formal than quiero</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>QUISIERA + [noun] / [infinitive]</strong><br>
+        <em>Quisiera</em> un café. · <em>Quisiera</em> reservar una mesa. · <em>Quisiera</em> saber más.
+      </div>
+      <div class="hl b"><strong>Why QUISIERA and not QUIERO?</strong> "Quiero un café" = I want a coffee (direct, fine in casual settings). "Quisiera un café" = I would like a coffee (softer, more distant from direct desire, more polite — preferred in restaurants, formal requests, professional settings). QUISIERA is like the Spanish version of "I would like" vs "I want."</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Quisiera reservar una mesa para dos.</div><div class="ex-en">I would like to reserve a table for two.</div></div>
+        <div class="ex-card"><div class="ex-es">Quisiera hablar con el director.</div><div class="ex-en">I would like to speak with the director.</div></div>
+        <div class="ex-card"><div class="ex-es">Quisiera más información, por favor.</div><div class="ex-en">I would like more information, please.</div></div>
+        <div class="ex-card"><div class="ex-es">¿Quisiera usted algo de beber?</div><div class="ex-en">Would you like something to drink?</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">🏨 Hotel reception — Amina checks in. QUISIERA throughout for maximum politeness.</div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Buenas tardes. Quisiera hacer el check-in, por favor. Tengo una reserva a nombre de Osei.</div><div class="en">Good afternoon. I would like to check in, please. I have a reservation under the name Osei.</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🏨 Recepcionista</div><div class="es">Por supuesto, señorita Osei. ¿Quisiera una habitación con vistas al jardín o al mar?</div><div class="en">Of course, Miss Osei. Would you like a room with a garden view or a sea view?</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Quisiera con vistas al mar, si es posible. Y también quisiera saber si el desayuno está incluido.</div><div class="en">I would like the sea view, if possible. And I would also like to know if breakfast is included.</div><div class="nt">💡 Double quisiera — completely natural! Each introduces a new polite request.</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🏨 Recepcionista</div><div class="es">Con mucho gusto. El desayuno está incluido de 7 a 10. ¿Quisiera que le preparara algo especial para mañana?</div><div class="en">With pleasure. Breakfast is included from 7 to 10. Would you like me to prepare something special for tomorrow?</div><div class="nt">🌟 "¿Quisiera que le preparara...?" = Would you like me to prepare... (quisiera + que + imperfect subjunctive — very formal hospitality Spanish!)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USE 5 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">5</div>
+      <div class="use-hd"><h3>Querer que + subjunctive — Wanting Someone Else to Do Something</h3><p>The subjunctive trigger: when the subject of QUERER is different from the subject of the second verb, the subjunctive is mandatory</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>QUERER + que + [different subject] + [SUBJUNCTIVE]</strong><br>
+        Quiero que <u>tú vengas</u>. · Ella quiere que <u>nosotros estudiemos</u>. · No quiero que <u>te vayas</u>.
+      </div>
+      <div class="hl"><strong>The Key Rule:</strong> Same subject = QUERER + infinitive. Different subject = QUERER + que + subjunctive.<br>
+      ✓ "Quiero estudiar" (I want to study — same person, no que)<br>
+      ✓ "Quiero que estudies" (I want YOU to study — different person, que + subjunctive)<br>
+      ✗ "Quiero que tú estudiar" — WRONG (infinitive after que = incorrect!)</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Quiero que me llames mañana.</div><div class="ex-en">I want you to call me tomorrow.</div></div>
+        <div class="ex-card"><div class="ex-es">No quiero que llegues tarde.</div><div class="ex-en">I don't want you to arrive late.</div></div>
+        <div class="ex-card"><div class="ex-es">Mamá quiere que comamos juntos.</div><div class="ex-en">Mum wants us to eat together.</div></div>
+        <div class="ex-card"><div class="ex-es">¿Quieres que te ayude?</div><div class="ex-en">Do you want me to help you?</div></div>
+        <div class="ex-card"><div class="ex-es">No quiero que nadie se lastime.</div><div class="ex-en">I don't want anyone to get hurt.</div></div>
+        <div class="ex-card"><div class="ex-es">Quiero que sepas cuánto te aprecio.</div><div class="ex-en">I want you to know how much I appreciate you.</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">👨‍👩‍👧 Family dinner — Amina's host family uses QUERER + que throughout. Real family dynamics!</div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sra. García</div><div class="es">Pablo, quiero que pongas la mesa, por favor. Y Lucía, quiero que no juegues con el teléfono durante la cena.</div><div class="en">Pablo, I want you to set the table, please. And Lucía, I don't want you to play with your phone during dinner.</div><div class="nt">Two QUERER + que structures in one sentence — very natural parenting language!</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--blu-d);">👦 Pablo</div><div class="es">Mamá, ¿quieres que invite también a Amina a la excursión del domingo?</div><div class="en">Mum, do you want me to invite Amina to the Sunday excursion too?</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sra. García</div><div class="es">¡Claro! Quiero que venga con nosotros. Amina, ¿quieres que te esperemos o prefieres ir por tu cuenta?</div><div class="en">Of course! I want her to come with us. Amina, do you want us to wait for you or do you prefer to go on your own?</div><div class="nt">🌟 "¿Quieres que te esperemos?" = Do you want us to wait for you? — beautiful querer que + subjunctive!</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Quiero que me esperéis, si no es molestia. ¡Y quiero que Lucía me enseñe el camino!</div><div class="en">I want you all to wait for me, if it's no trouble. And I want Lucía to show me the way!</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USE 6 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">6</div>
+      <div class="use-hd"><h3>Querer decir — To Mean / To Intend</h3><p>The fixed expression "querer decir" = to mean. Also: using QUERER to express intent behind words or actions.</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>¿Qué quieres decir? / Quiero decir que... / No quería decir eso</strong><br>
+        ¿Qué <em>quiere decir</em> esta palabra? · No <em>quería decir</em> eso, lo siento.
+      </div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">¿Qué quieres decir con eso?</div><div class="ex-en">What do you mean by that?</div></div>
+        <div class="ex-card"><div class="ex-es">¿Qué quiere decir "madrugada"?</div><div class="ex-en">What does "madrugada" mean?</div></div>
+        <div class="ex-card"><div class="ex-es">No quería decir eso — lo siento.</div><div class="ex-en">I didn't mean that — I'm sorry.</div></div>
+        <div class="ex-card"><div class="ex-es">Quiero decir que te admiro mucho.</div><div class="ex-en">What I mean to say is I admire you a lot.</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">📚 Spanish class — a student asks the classic question. QUERER DECIR in real classroom context.</div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Profe, ¿qué quiere decir "mañana" exactamente? ¿Es mañana el día o también se usa de otra forma?</div><div class="en">Teacher, what does "mañana" mean exactly? Is it tomorrow the day or is it used in another way too?</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🏫 Profesora</div><div class="es">Buena pregunta. "Mañana" quiere decir dos cosas: el día siguiente Y la mañana (la parte del día). Depende del contexto.</div><div class="en">Good question. "Mañana" means two things: the next day AND the morning (the part of the day). It depends on context.</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Ah, ya entiendo! Entonces "hasta mañana" quiere decir "until tomorrow" y "buenas mañanas" sería...¿"good mornings"?</div><div class="en">Ah, I understand now! So "hasta mañana" means "until tomorrow" and "buenas mañanas" would be...?"good mornings"?</div><div class="nt">💬 Using "quiere decir" to self-check understanding — very natural classroom language!</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩‍🏫 Profesora</div><div class="es">¡Exactamente! ¿Quieres que repasemos más expresiones de tiempo? Creo que quieres decir que tienes dudas sobre el tema.</div><div class="en">Exactly! Do you want us to review more time expressions? I think you mean to say you have doubts about the topic.</div><div class="nt">🌟 Three different uses of QUERER in the teacher's response!</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qc" id="q4">
+    <div class="qbdg">Module 4 Quiz</div>
+    <div class="qq">"Quiero estudiar" vs "Quiero que estudies" — what is the critical grammatical difference?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">One is formal, the other is casual — no structural difference</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">Same subject (I want to study myself) uses infinitive; different subject (I want YOU to study) uses que + subjunctive</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">The infinitive is past tense, the subjunctive is present tense</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">Quiero que is only used with formal usted, never with tú</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(5)">Next: Uses 7–9 →</button>
+</div>
+
+<!-- ══ MODULE 5 ══ -->
+<div class="mod m5" id="mod5">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">⚡</div>
+    <div class="mhd-info">
+      <h2>Módulo 5: Usos 7–9 — Willingness, Weather & Idioms</h2>
+      <p>The advanced and idiomatic uses that native speakers reach for naturally — expressing refusal, reading the weather, and fixed expressions.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~18 min</span><span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Advanced Uses</span></div>
+  </div>
+
+  <!-- USE 7 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">7</div>
+      <div class="use-hd"><h3>No querer — Expressing Refusal or Unwillingness</h3><p>When QUERER is used in the negative or with stubbornness — expressing refusal, resistance, or the idea of "won't" not just "don't want to"</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>NO QUERER + infinitive = refusal / "won't"</strong><br>
+        <em>No quiere</em> comer. (She won't eat.) · <em>No quiero</em> hablar de eso. (I won't discuss that.)
+      </div>
+      <div class="hl b"><strong>The "won't" nuance:</strong> "No quiero" can mean both "I don't want to" (lack of desire) AND "I refuse to / I won't" (active refusal). Context determines which. <em>El niño no quiere comer</em> = The child won't eat (refusal, parental frustration). <em>No quiero hablar de eso</em> = I refuse to talk about that (firm decision).</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">El niño no quiere comer la sopa.</div><div class="ex-en">The boy won't eat the soup. (refusal)</div></div>
+        <div class="ex-card"><div class="ex-es">No quiero ir. No me apetece.</div><div class="ex-en">I don't want to go. I don't feel like it.</div></div>
+        <div class="ex-card"><div class="ex-es">Por más que le pido, no quiere.</div><div class="ex-en">No matter how much I ask, she won't.</div></div>
+        <div class="ex-card"><div class="ex-es">¿No quieres ni intentarlo?</div><div class="ex-en">You won't even try?</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">🍽 Dinner time — classic parent-child struggle. NO QUERER expressing refusal and stubbornness.</div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sra. García</div><div class="es">¡Lucía, come las verduras! Llevas media hora y no quieres comer nada.</div><div class="en">Lucía, eat your vegetables! You've been there half an hour and you won't eat anything.</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--blu-d);">👧 Lucía</div><div class="es">¡Es que no quiero! No me gustan las zanahorias. No quiero comerlas y ya.</div><div class="en">It's that I don't want to! I don't like carrots. I refuse to eat them and that's that.</div><div class="nt">💬 "y ya" = and that's final / period (very native emphatic ending)</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sra. García</div><div class="es">¿No quieres ni probarlas? Si no comes, no hay postre.</div><div class="en">You won't even try them? If you don't eat, there's no dessert.</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Lucía, ¿quieres que te cuente cómo hacemos las zanahorias en Tanzania? ¡Son increíbles! Si las pruebas, creo que las querrás.</div><div class="en">Lucía, do you want me to tell you how we make carrots in Tanzania? They're incredible! If you try them, I think you'll want them.</div><div class="nt">🌟 "las querrás" = you will want them (future of querer!) — Amina to the rescue!</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USE 8 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">8</div>
+      <div class="use-hd"><h3>Quiere + llover/nevar — Weather Expressions</h3><p>A uniquely Spanish use — describing threatening or impending weather using QUERER in the 3rd person singular</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>Quiere + [llover / nevar / tronar]</strong><br>
+        <em>Quiere llover.</em> It looks like it's going to rain. / It wants to rain.<br>
+        <em>Creo que quiere nevar.</em> I think it's going to snow.
+      </div>
+      <div class="hl p"><strong>This is a uniquely poetic Spanish construction.</strong> Literally "it wants to rain" — as if the sky has desires! It expresses imminent weather — the sky is threatening it, working itself up to it. Very common in everyday speech, especially in Spain and Latin America. This usage doesn't translate directly to English at all.</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Lleva toda la mañana queriendo llover.</div><div class="ex-en">It's been threatening to rain all morning.</div></div>
+        <div class="ex-card"><div class="ex-es">Mira ese cielo — quiere tronar.</div><div class="ex-en">Look at that sky — it's going to thunder.</div></div>
+        <div class="ex-card"><div class="ex-es">¿Llevas paraguas? Quiere llover.</div><div class="ex-en">Do you have an umbrella? It looks like rain.</div></div>
+        <div class="ex-card"><div class="ex-es">Quiere nevar pero no se decide.</div><div class="ex-en">It wants to snow but can't make up its mind.</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">🌧 Walking in Madrid — Amina learns this weather expression from Sara.</div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Mira ese cielo tan oscuro! ¿Va a llover?</div><div class="en">Look at that dark sky! Is it going to rain?</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">Quiere llover, sí. Lleva toda la tarde queriendo llover pero no termina de caer. Típico Madrid.</div><div class="en">It looks like rain, yes. It's been threatening to rain all afternoon but it hasn't quite started. Typical Madrid.</div><div class="nt">🌟 "queriendo llover" = wanting to rain (gerund of querer + infinitive) — brilliant weather expression!</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Qué expresión más bonita — "quiere llover"! Como si el cielo tuviera deseos. En swahili no tenemos eso.</div><div class="en">What a beautiful expression — "it wants to rain"! As if the sky had desires. In Swahili we don't have that.</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">¡Exacto! El español le da vida a todo. ¡Corre, que ahora sí que quiere llover de verdad!</div><div class="en">Exactly! Spanish gives life to everything. Run, now it REALLY wants to rain!</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USE 9 -->
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">9</div>
+      <div class="use-hd"><h3>Set Phrases & Idioms with QUERER</h3><p>Fixed expressions, proverbs, rhetorical questions and native phrases where QUERER has specialised meaning</p></div>
+    </div>
+    <div class="use-body">
+      <div style="overflow-x:auto;margin:.5rem 0 1rem;">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+          <tr style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));"><th style="padding:9px 13px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--lil-d);">Expression</th><th style="padding:9px 13px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--lil-d);">Meaning</th><th style="padding:9px 13px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--lil-d);">Context</th></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">Querer es poder</td><td style="padding:9px 13px;color:var(--tx-m);">Where there's a will, there's a way</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Motivational proverb</td></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);background:rgba(237,228,248,.2);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">¿Qué quieres decir?</td><td style="padding:9px 13px;color:var(--tx-m);">What do you mean?</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Clarification in conversation</td></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">Quien bien te quiere...</td><td style="padding:9px 13px;color:var(--tx-m);">Those who truly love you... (will be honest)</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Opening of a proverb about tough love</td></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);background:rgba(237,228,248,.2);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">¿Qué más quieres?</td><td style="padding:9px 13px;color:var(--tx-m);">What more do you want? / What else could you want?</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Expressing satisfaction or mild exasperation</td></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">Sin querer</td><td style="padding:9px 13px;color:var(--tx-m);">Without meaning to / accidentally / unintentionally</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Apologising for an accident</td></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);background:rgba(237,228,248,.2);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">Querido/a...</td><td style="padding:9px 13px;color:var(--tx-m);">Dear... (letter/card opening)</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">All letters, emails to close contacts</td></tr>
+          <tr style="border-bottom:1px solid rgba(200,180,227,.18);"><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">¡Lo quiero ya!</td><td style="padding:9px 13px;color:var(--tx-m);">I want it NOW!</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Urgency / impatience (very native)</td></tr>
+          <tr><td style="padding:9px 13px;font-weight:800;color:var(--lil-d);">Quererse a uno mismo</td><td style="padding:9px 13px;color:var(--tx-m);">To love oneself / self-love</td><td style="padding:9px 13px;color:var(--pnk-d);font-size:12px;">Reflexive — self-care / self-worth</td></tr>
+        </table>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">💌 Amina writes a letter home — QUERIDO/A opener + sin querer + querer es poder</div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina (letter)</div><div class="es">Querida mamá: Hoy rompí sin querer el vaso favorito de la señora García. Me sentí terrible. Pero ella me dijo: "No te preocupes — fue sin querer." ¡Qué alivio! También hoy aprendí el dicho "querer es poder" — creo que define perfectamente mi experiencia aquí.</div><div class="en">Dear mum: Today I accidentally broke Mrs García's favourite glass. I felt terrible. But she told me: "Don't worry — it was unintentional." What a relief! I also learned the saying "where there's a will there's a way" today — I think it perfectly defines my experience here.</div><div class="nt">🌟 Three uses of QUERER in one paragraph! Querida (dear), sin querer (accidentally), querer es poder (proverb)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qc" id="q5">
+    <div class="qbdg">Module 5 Quiz</div>
+    <div class="qq">Sara says "Quiere llover toda la tarde." What does this mean and why is it a special use of QUERER?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">She wants to rain all afternoon — Sara is talking about herself</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">It looks like / threatens to rain all afternoon — weather expression where the sky "wants" to rain</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">It has been raining all afternoon — past continuous weather</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">The rain wants to stop all afternoon — opposite weather expression</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(6)">Next: Style & Culture →</button>
+</div>
+
+<!-- ══ MODULE 6 ══ -->
+<div class="mod m6" id="mod6">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">🌍</div>
+    <div class="mhd-info">
+      <h2>Módulo 6: Estilo, Cultura y Pronunciación</h2>
+      <p>QUERER across Spanish-speaking cultures, regional differences, the emotional register, style tips for sounding native, and full pronunciation mastery.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~15 min</span><span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Style & Culture</span></div>
+  </div>
+
+  <div class="sl">QUERER Across Latin America — Regional Differences</div>
+  <div class="cmp">
+    <div class="cl">
+      <h4>🇪🇸 Spain</h4>
+      <p>Te quiero is used freely with family and close friends. Te amo is rarer, reserved for deep romantic love. <em>¿Qué quieres?</em> in shops is normal and not rude. QUISIERA is preferred for formal requests. <em>Querer es poder</em> is a common motivational phrase.</p>
+    </div>
+    <div class="cr">
+      <h4>🇲🇽🇨🇴🇻🇪 Latin America</h4>
+      <p>Te amo is used more freely in some countries (Mexico, Colombia). In Venezuela, <em>te quiero mucho</em> is used even with new friends quite naturally. <em>¿Qué quieres?</em> can sound more abrupt — <em>¿qué deseas?</em> or <em>¿qué le pongo?</em> is preferred in service contexts.</p>
+    </div>
+  </div>
+
+  <div class="sl">Formal vs Native — The Complete QUERER Style Guide</div>
+  <div style="overflow-x:auto;margin:.5rem 0 1.2rem;">
+    <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+      <tr style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));"><th style="padding:9px 13px;color:var(--lil-d);font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Situation</th><th style="padding:9px 13px;color:var(--lil-d);font-weight:800;font-size:11px;text-transform:uppercase;">📖 Formal</th><th style="padding:9px 13px;color:var(--pnk-d);font-weight:800;font-size:11px;text-transform:uppercase;">💬 Native/Casual</th></tr>
+      <tr style="border-bottom:1px solid rgba(200,180,227,.18);"><td style="padding:9px 13px;font-weight:700;color:var(--tx);">Ordering in a restaurant</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">Quisiera el plato del día, por favor.</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">Quiero lo de siempre. / Dame el menú.</td></tr>
+      <tr style="border-bottom:1px solid rgba(200,180,227,.18);background:rgba(237,228,248,.2);"><td style="padding:9px 13px;font-weight:700;color:var(--tx);">Asking for help</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">Quisiera solicitar su asistencia.</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">¿Puedes ayudarme? / Quiero que me ayudes.</td></tr>
+      <tr style="border-bottom:1px solid rgba(200,180,227,.18);"><td style="padding:9px 13px;font-weight:700;color:var(--tx);">Expressing love</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">Te quiero con todo mi corazón.</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">¡Te quiero un montón! / Te quiero, loco/a.</td></tr>
+      <tr style="border-bottom:1px solid rgba(200,180,227,.18);background:rgba(237,228,248,.2);"><td style="padding:9px 13px;font-weight:700;color:var(--tx);">Making a wish</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">Quisiera que las cosas fueran diferentes.</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">Ojalá todo saliera bien. / Quiero que todo vaya bien.</td></tr>
+      <tr><td style="padding:9px 13px;font-weight:700;color:var(--tx);">Clarifying meaning</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">¿Podría aclarar qué quiere decir con eso?</td><td style="padding:9px 13px;color:var(--tx-m);font-style:italic;">¿Qué quieres decir? / No entiendo.</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">QUERER — Full Pronunciation Masterclass</div>
+  <div class="pbox">
+    <div class="plbl">Every Form of QUERER — Pronounced Correctly</div>
+    <div class="ptxt">
+      <strong>Present (stem-changed):</strong><br>
+      <em>quiero</em> <span class="ipa">KYEH-ro</span> · <em>quieres</em> <span class="ipa">KYEH-res</span> · <em>quiere</em> <span class="ipa">KYEH-reh</span> · <em>quieren</em> <span class="ipa">KYEH-ren</span><br>
+      <em>queremos</em> <span class="ipa">ke-REH-mos</span> (NO stem change — unstressed)<br><br>
+      <strong>Preterite (irregular):</strong><br>
+      <em>quise</em> <span class="ipa">KEE-seh</span> · <em>quisiste</em> <span class="ipa">kee-SEES-teh</span> · <em>quiso</em> <span class="ipa">KEE-so</span> · <em>quisieron</em> <span class="ipa">kee-SYEH-ron</span><br><br>
+      <strong>Imperfect:</strong><br>
+      <em>quería</em> <span class="ipa">ke-REE-ah</span> · <em>querías</em> <span class="ipa">ke-REE-as</span> · <em>querían</em> <span class="ipa">ke-REE-an</span><br><br>
+      <strong>Conditional:</strong><br>
+      <em>querría</em> <span class="ipa">ke-RREE-ah</span> · Note the double R = rolled! This is the only form with RR.<br><br>
+      <strong>Subjunctive:</strong><br>
+      <em>quiera</em> <span class="ipa">KYEH-rah</span> · <em>quisiera</em> <span class="ipa">kee-SYEH-rah</span> · <em>quieran</em> <span class="ipa">KYEH-ran</span><br><br>
+      <strong>Fixed phrase:</strong> <em>querido/a</em> <span class="ipa">ke-REE-do/dah</span> — past participle used as "dear" in letters
+    </div>
+  </div>
+
+  <div class="cul">The word <strong>querido/a</strong> has enormous emotional weight in Spanish. It means "beloved/dear" — used in letters ("Querida mamá"), as a term of address ("mi querido amigo"), and when talking about something precious. <em>Muy querido</em> = very dear/beloved. <em>Este lugar es muy querido para mí</em> = This place is very dear to me. It is the past participle of QUERER — literally "someone who has been wanted/loved."</div>
+
+  <div class="qc" id="q6">
+    <div class="qbdg">Module 6 Quiz</div>
+    <div class="qq">You want to tell your host family you accidentally broke a cup. Which QUERER expression helps you express this was unintentional?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">Quise romper la taza — I tried to break the cup</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">Rompí la taza sin querer — I broke the cup without meaning to (accidentally)</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">No quiero la taza — I don't want the cup</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">La taza quiere romperse — The cup wants to break</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(7)">Final Module: Worksheet →</button>
+</div>
+
+<!-- ══ MODULE 7 — WORKSHEET ══ -->
+<div class="mod m7" id="mod7">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">📝</div>
+    <div class="mhd-info">
+      <h2>Módulo 7: Hoja de Práctica — The Complete QUERER Worksheet</h2>
+      <p>A comprehensive, multi-section practice worksheet covering all 9 uses, all tenses, conjugation, translation, and creative writing with QUERER.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~30 min</span><span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Full Worksheet</span></div>
+  </div>
+
+  <div class="sl">SECTION A — Conjugation Drill</div>
+  <div class="ws">
+    <div class="ws-title">⚡ A: Fill in the correct form of QUERER</div>
+    <div class="ws-sub">Write the correct conjugated form. Check with the answer key at the end.</div>
+    <div class="ws-q">1. Yo ________ (present) un café con leche, por favor. <input class="blank" id="a1" placeholder="..."/></div>
+    <div class="ws-q">2. Ella ________ (present) estudiar arquitectura en el futuro. <input class="blank" id="a2" placeholder="..."/></div>
+    <div class="ws-q">3. Nosotros ________ (present) vivir cerca de la playa. <input class="blank" id="a3" placeholder="..."/></div>
+    <div class="ws-q">4. ¿Tú ________ (present) venir a la fiesta esta noche? <input class="blank" id="a4" placeholder="..."/></div>
+    <div class="ws-q">5. Ellos ________ (preterite) ayudar pero llegaron tarde. <input class="blank" id="a5" placeholder="..."/></div>
+    <div class="ws-q">6. De pequeña, yo siempre ________ (imperfect) ser bailarina. <input class="blank" id="a6" placeholder="..."/></div>
+    <div class="ws-q">7. Yo ________ (conditional/quisiera) reservar una mesa para dos. <input class="blank" id="a7" placeholder="..."/></div>
+    <div class="ws-q">8. Espero que ella ________ (present subjunctive) venir con nosotros. <input class="blank" id="a8" placeholder="..."/></div>
+    <div class="ws-q">9. Siempre te ________ (future), pase lo que pase. <input class="blank" id="a9" placeholder="..."/></div>
+    <div class="ws-q">10. Ustedes ________ (present) saber la verdad, ¿verdad? <input class="blank" id="a10" placeholder="..."/></div>
+    <button class="check-btn" onclick="checkA()">Check Section A ✓</button>
+    <div class="ws-fb" id="a-fb"></div>
+  </div>
+
+  <div class="sl">SECTION B — Identify the Use</div>
+  <div class="ws">
+    <div class="ws-title">🔍 B: Which use of QUERER is this? (Write the use number 1–9)</div>
+    <div class="ws-sub">Uses: 1=wanting things · 2=wanting to do · 3=loving people · 4=quisiera polite · 5=que+subj · 6=querer decir · 7=refusal · 8=weather · 9=idioms</div>
+    <div class="ws-q">11. "Quisiera hablar con la directora, por favor." → Use #<input class="blank" id="b1" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">12. "Te quiero, mamá. Hasta mañana." → Use #<input class="blank" id="b2" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">13. "El niño no quiere comer — lleva una hora." → Use #<input class="blank" id="b3" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">14. "¿Qué quieres decir exactamente?" → Use #<input class="blank" id="b4" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">15. "Mira ese cielo — quiere llover." → Use #<input class="blank" id="b5" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">16. "Quiero que me esperes en la entrada." → Use #<input class="blank" id="b6" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">17. "Quiero un vestido verde para la boda." → Use #<input class="blank" id="b7" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">18. "Quiero aprender a cocinar paella." → Use #<input class="blank" id="b8" placeholder="..." style="min-width:40px;"/></div>
+    <div class="ws-q">19. "Rompí tu vaso sin querer — lo siento muchísimo." → Use #<input class="blank" id="b9" placeholder="..." style="min-width:40px;"/></div>
+    <button class="check-btn" onclick="checkB()">Check Section B ✓</button>
+    <div class="ws-fb" id="b-fb"></div>
+  </div>
+
+  <div class="sl">SECTION C — Translation Challenge</div>
+  <div class="ws">
+    <div class="ws-title">🌍 C: Translate into Spanish using QUERER</div>
+    <div class="ws-sub">Use the correct form and the correct structure for each sentence.</div>
+    <div class="ws-q">20. "I would like a table near the window, please." (formal — use quisiera)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="Quisiera..."></textarea></div>
+    <div class="ws-q">21. "She wants us to arrive before 8pm." (use querer que + subjunctive)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="Ella quiere que..."></textarea></div>
+    <div class="ws-q">22. "What does 'madrugada' mean?" (use querer decir)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="¿Qué quiere decir...?"></textarea></div>
+    <div class="ws-q">23. "I didn't mean to say that — I'm sorry." (use no querer + decir)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="No quería..."></textarea></div>
+    <div class="ws-q">24. "As children, we always wanted to play in the park." (imperfect)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="De niños, siempre queríamos..."></textarea></div>
+    <div class="ws-q">25. "Where there's a will, there's a way." (proverb)<br><input class="blank" id="c5" placeholder="..." style="min-width:200px;"/></div>
+    <button class="check-btn" onclick="checkC()">Reveal Section C Answers ✓</button>
+    <div class="ws-fb" id="c-fb"></div>
+  </div>
+
+  <div class="sl">SECTION D — Error Correction</div>
+  <div class="ws">
+    <div class="ws-title">🔧 D: Find and fix the mistake in each sentence</div>
+    <div class="ws-q">26. "Quiero a un café, por favor." → What's wrong? <input class="blank" id="d1" placeholder="Remove..." style="min-width:200px;"/></div>
+    <div class="ws-q">27. "Quiero que tú estudiar más." → What's wrong? <input class="blank" id="d2" placeholder="Change to..." style="min-width:200px;"/></div>
+    <div class="ws-q">28. "Yo queremos ir al cine." → What's wrong? <input class="blank" id="d3" placeholder="Change to..." style="min-width:200px;"/></div>
+    <div class="ws-q">29. "Quisiera que ella viene mañana." → What's wrong? <input class="blank" id="d4" placeholder="Change to..." style="min-width:200px;"/></div>
+    <div class="ws-q">30. "Ella quiero mucho a sus padres." → What's wrong? <input class="blank" id="d5" placeholder="Change to..." style="min-width:200px;"/></div>
+    <button class="check-btn" onclick="checkD()">Reveal Section D Answers ✓</button>
+    <div class="ws-fb" id="d-fb"></div>
+  </div>
+
+  <div class="sl">SECTION E — Creative Writing Challenge</div>
+  <div class="ws">
+    <div class="ws-title">✍️ E: Write your own paragraph using QUERER in at least 5 different ways</div>
+    <div class="ws-sub">Write 8-10 sentences about your goals, your relationships, and what you want from life. Try to include: quiero + noun, quiero + infinitive, te quiero, quisiera, quiero que + subjunctive, and at least one idiom.</div>
+    <textarea style="width:100%;border:2px solid var(--lil-m);border-radius:12px;padding:1rem;font-family:'Nunito',sans-serif;font-size:14px;resize:vertical;min-height:160px;margin-top:.5rem;" placeholder="Quiero mucho a mi familia. Quisiera... Quiero que... Sin querer una vez... Te quiero..."></textarea>
+    <div style="margin-top:.8rem;font-size:13px;color:var(--tx-s);"><strong>Checklist:</strong> ☐ quiero + noun · ☐ quiero + infinitive · ☐ te quiero / quiero a alguien · ☐ quisiera · ☐ quiero que + subjunctive · ☐ an idiom or set phrase</div>
+  </div>
+
+  <div class="sl">📋 Answer Key — Sections A, B, C, D</div>
+  <div id="answer-key" style="display:none;">
+    <div style="background:#fff;border-radius:16px;border:2px solid var(--grn-m);padding:1.3rem 1.5rem;margin:.8rem 0;">
+      <div style="font-size:11px;font-weight:800;color:var(--grn-m);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.9rem;">✅ ANSWER KEY</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;font-size:13.5px;">
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>1.</strong> <span class="ans">quiero</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>2.</strong> <span class="ans">quiere</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>3.</strong> <span class="ans">queremos</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>4.</strong> <span class="ans">quieres</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>5.</strong> <span class="ans">quisieron</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>6.</strong> <span class="ans">quería</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>7.</strong> <span class="ans">quisiera</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>8.</strong> <span class="ans">quiera</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>9.</strong> <span class="ans">querré</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>10.</strong> <span class="ans">quieren</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>11.</strong> Use <span class="ans">4</span> (quisiera polite)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>12.</strong> Use <span class="ans">3</span> (love/care)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>13.</strong> Use <span class="ans">7</span> (refusal)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>14.</strong> Use <span class="ans">6</span> (querer decir)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>15.</strong> Use <span class="ans">8</span> (weather)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>16.</strong> Use <span class="ans">5</span> (que + subj.)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>17.</strong> Use <span class="ans">1</span> (wanting things)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>18.</strong> Use <span class="ans">2</span> (wanting to do)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>19.</strong> Use <span class="ans">9</span> (sin querer idiom)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>20.</strong> <span class="ans">Quisiera una mesa cerca de la ventana, por favor.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>21.</strong> <span class="ans">Ella quiere que lleguemos antes de las 8.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>22.</strong> <span class="ans">¿Qué quiere decir "madrugada"?</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>23.</strong> <span class="ans">No quería decir eso — lo siento.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>24.</strong> <span class="ans">De niños, siempre queríamos jugar en el parque.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>25.</strong> <span class="ans">Querer es poder.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>26.</strong> <span class="ans">Remove "a" — no personal a with things: "Quiero un café"</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>27.</strong> <span class="ans">Change "estudiar" to subjunctive "estudies"</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>28.</strong> <span class="ans">Change "queremos" to "quiero" (yo = quiero)</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>29.</strong> <span class="ans">Change "viene" to "venga" (imperfect subj: viniera, or present subj: venga)</span></div>
+        <div style="padding:6px 0;"><strong>30.</strong> <span class="ans">Change "quiero" to "quiere" (ella = quiere)</span></div>
+      </div>
+    </div>
+  </div>
+  <button class="check-btn" onclick="document.getElementById('answer-key').style.display='block';this.style.display='none';" style="margin-top:.5rem;">📋 Show Full Answer Key</button>
+
+  <div id="endZone" style="margin-top:1.2rem;">
+    <button class="nxt" onclick="finish()" id="endBtn" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      ❤️ ¡He terminado el curso de QUERER!
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done">
+      <span class="trophy">❤️</span>
+      <h2>¡Lo lograste, querida estudiante!</h2>
+      <p>You have completed the full 2-hour QUERER course — mastering all conjugations across 5 tenses, all 9 uses from café orders to weather expressions, formal vs native register, cultural nuances across Spain and Latin America, pronunciation of every form, and a comprehensive 30-question practice worksheet with creative writing.</p>
+      <div class="score-ring"><span id="snum">—</span><span>Quiz Score</span></div>
+      <p style="margin-top:1rem;"><strong>Your next verb:</strong> TENER (to have) follows similar patterns. Then PODER (to be able to). Then SABER (to know). Master these three and you can express almost anything in Spanish. <em>¡Querer es poder!</em></p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:800;color:var(--lil-d);">Querida estudiante — ¡te quiero mucho y te deseo todo el éxito! 💜</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const TOTAL=6;let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('active');if(i===n-1)b.classList.add('active');});
+  document.getElementById('prog').style.width=((n-1)/7*100+14.2)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){btn.classList.add('ok');fb.textContent='✓ ¡Correcto! ¡Perfecto!';fb.className='qfb y';scores[id]=1;}
+  else{btn.classList.add('no');sec.querySelectorAll('.qopt').forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');});fb.textContent='✗ Not quite — correct answer highlighted above.';fb.className='qfb n';scores[id]=0;}
+}
+
+const ansA={a1:'quiero',a2:'quiere',a3:'queremos',a4:'quieres',a5:'quisieron',a6:'quería',a7:'quisiera',a8:'quiera',a9:'querré',a10:'quieren'};
+const ansB={b1:'4',b2:'3',b3:'7',b4:'6',b5:'8',b6:'5',b7:'1',b8:'2',b9:'9'};
+
+function checkA(){
+  let score=0,total=10,fb='';
+  for(let k in ansA){
+    const el=document.getElementById(k);
+    const val=el.value.trim().toLowerCase();
+    const correct=ansA[k];
+    if(val===correct){score++;el.style.borderColor='var(--grn-m)';el.style.background='var(--grn-l)';}
+    else{el.style.borderColor='var(--pnk-m)';el.style.background='var(--pnk-l)';}
+  }
+  document.getElementById('a-fb').textContent=`Score: ${score}/${total}. ${score===total?'¡Perfecto!':score>=7?'¡Muy bien!':score>=4?'¡Bien, sigue practicando!':'Review Module 2 conjugation tables.'} Check your wrong answers — correct forms shown in Module 2.`;
+  document.getElementById('a-fb').style.color=score>=8?'var(--grn-m)':'var(--pnk-d)';
+}
+function checkB(){
+  let score=0,total=9;
+  for(let k in ansB){
+    const el=document.getElementById(k);
+    const val=el.value.trim();
+    if(val===ansB[k]){score++;el.style.borderColor='var(--grn-m)';el.style.background='var(--grn-l)';}
+    else{el.style.borderColor='var(--pnk-m)';el.style.background='var(--pnk-l)';}
+  }
+  document.getElementById('b-fb').textContent=`Score: ${score}/${total}. ${score===total?'¡Excelente! You know all 9 uses!':score>=6?'¡Muy bien! Review the ones you missed.':'Go back and review Modules 3, 4 and 5.'}`;
+  document.getElementById('b-fb').style.color=score>=7?'var(--grn-m)':'var(--pnk-d)';
+}
+function checkC(){
+  document.getElementById('c-fb').innerHTML='<strong>Model answers:</strong><br>20. Quisiera una mesa cerca de la ventana, por favor.<br>21. Ella quiere que lleguemos antes de las 8.<br>22. ¿Qué quiere decir "madrugada"?<br>23. No quería decir eso — lo siento.<br>24. De niños, siempre queríamos jugar en el parque.<br>25. Querer es poder.';
+  document.getElementById('c-fb').style.color='var(--lil-d)';
+}
+function checkD(){
+  document.getElementById('d-fb').innerHTML='<strong>Corrections:</strong><br>26. Remove "a" → Quiero un café (no personal a with objects)<br>27. estudiar → estudies (que + subjunctive, not infinitive)<br>28. queremos → quiero (yo = quiero, not queremos)<br>29. viene → venga (after quisiera que: subjunctive "venga")<br>30. quiero → quiere (ella/3rd person = quiere)';
+  document.getElementById('d-fb').style.color='var(--lil-d)';
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>

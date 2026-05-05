@@ -1,0 +1,611 @@
+
+<style>
+  :root {
+    --pk1: #FBEAF0; --pk2: #F4C0D1; --pk3: #ED93B1; --pk4: #D4537E; --pk5: #993556; --pk6: #72243E; --pk7: #4B1528;
+    --co1: #FAECE7; --co2: #F5C4B3; --co3: #F0997B;
+    --pu1: #EEEDFE; --pu2: #CECBF6; --pu3: #AFA9EC; --pu4: #7F77DD;
+    --gr1: #F1EFE8; --gr2: #D3D1C7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, sans-serif); background: transparent; color: var(--color-text-primary); padding: 0.5rem 0; }
+
+  .hero { text-align: center; padding: 1.5rem 1rem 1rem; }
+  .hero-badge { display: inline-block; background: var(--pk2); color: var(--pk6); font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 20px; margin-bottom: 10px; letter-spacing: 0.04em; }
+  .hero h1 { font-size: 22px; font-weight: 500; color: var(--pk5); margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: var(--color-text-secondary); max-width: 540px; margin: 0 auto; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; padding: 0.75rem 1rem 0; }
+  .tab { padding: 6px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 1.5px solid var(--pk3); color: var(--pk5); background: transparent; transition: all 0.18s; font-weight: 400; }
+  .tab:hover { background: var(--pk1); }
+  .tab.active { background: var(--pk4); color: #fff; border-color: var(--pk4); font-weight: 500; }
+
+  .content { padding: 1rem; max-width: 780px; margin: 0 auto; }
+
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .phase-badge { background: var(--pk4); color: #fff; font-size: 12px; font-weight: 500; padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+  .phase-title { font-size: 18px; font-weight: 500; color: var(--pk5); }
+  .phase-sub { font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media(max-width: 560px) { .grid2,.grid3 { grid-template-columns: 1fr; } }
+
+  .card { background: var(--color-background-primary, #fff); border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; padding: 14px 16px; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--pk5); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .card-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--pk2); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .card-icon svg { width: 10px; height: 10px; fill: var(--pk5); }
+
+  ul.plain { list-style: none; }
+  ul.plain li { font-size: 13px; color: var(--color-text-secondary); padding: 3px 0; line-height: 1.5; }
+  ul.plain li::before { content: "·"; color: var(--pk3); font-weight: 700; margin-right: 6px; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 400; }
+  .pill-pink { background: var(--pk1); color: var(--pk6); border: 0.5px solid var(--pk3); }
+  .pill-pu { background: var(--pu1); color: #3C3489; border: 0.5px solid var(--pu3); }
+  .pill-co { background: var(--co1); color: #993C1D; border: 0.5px solid var(--co3); }
+
+  .dd-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media(max-width: 560px) { .dd-row { grid-template-columns: 1fr; } }
+  .do-card { background: #F0FDF4; border: 0.5px solid #86EFAC; border-radius: 12px; padding: 12px 14px; }
+  .dont-card { background: #FFF1F2; border: 0.5px solid #FCA5A5; border-radius: 12px; padding: 12px 14px; }
+  .do-title { font-size: 13px; font-weight: 500; color: #166534; margin-bottom: 8px; }
+  .dont-title { font-size: 13px; font-weight: 500; color: #9F1239; margin-bottom: 8px; }
+  .do-card li::before { color: #4ADE80 !important; }
+  .dont-card li::before { color: #F87171 !important; }
+  .do-card li, .dont-card li { color: var(--color-text-secondary) !important; }
+
+  .tip-box { background: var(--pk1); border-left: 3px solid var(--pk4); border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 10px; font-size: 13px; color: var(--pk6); line-height: 1.6; }
+
+  .progress-bar { height: 6px; background: var(--gr2); border-radius: 3px; margin-top: 6px; }
+  .progress-fill { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--pk3), var(--pk4)); }
+
+  .section-label { font-size: 11px; font-weight: 500; color: var(--pk4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; margin-top: 14px; }
+
+  .timeline { display: flex; gap: 0; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; justify-content: center; }
+  .tl-item { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 70px; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pk3); border: 2px solid var(--pk4); flex-shrink: 0; }
+  .tl-dot.active { background: var(--pk4); }
+  .tl-line { flex: 1; height: 2px; background: var(--pk2); margin-top: 5px; width: 100%; }
+  .tl-label { font-size: 11px; color: var(--pk5); margin-top: 4px; text-align: center; }
+
+  hr.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 12px 0; }
+</style>
+
+<div class="hero">
+  <span class="hero-badge">Tu hoja de ruta</span>
+  <h1>Spanish Fluency Roadmap</h1>
+  <p>From zero to conversational fluency — phase by phase, tool by tool, skill by skill.</p>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" onclick="show('phase1',this)">Phase 1 · Beginner</button>
+  <button class="tab" onclick="show('phase2',this)">Phase 2 · Elementary</button>
+  <button class="tab" onclick="show('phase3',this)">Phase 3 · Intermediate</button>
+  <button class="tab" onclick="show('phase4',this)">Phase 4 · Upper-Int</button>
+  <button class="tab" onclick="show('phase5',this)">Phase 5 · Fluency</button>
+  <button class="tab" onclick="show('dd',this)">Do's & Don'ts</button>
+  <button class="tab" onclick="show('materials',this)">All Materials</button>
+</div>
+
+<div class="content">
+
+<!-- PHASE 1 -->
+<div id="phase1" class="panel">
+  <div class="phase-header">
+    <span class="phase-badge">Phase 1</span>
+    <div>
+      <div class="phase-title">Absolute Beginner · A1</div>
+      <div class="phase-sub">Weeks 1–6 · ~30–45 min/day</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+  <div class="section-label">Skills to master</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Core Skills</div>
+      <ul class="plain">
+        <li>Alphabet & pronunciation rules</li>
+        <li>Numbers 1–100, days, months</li>
+        <li>Greetings & polite phrases</li>
+        <li>Ser vs Estar (basic use)</li>
+        <li>Gender & articles (el/la/un/una)</li>
+        <li>Present tense regular verbs (-ar/-er/-ir)</li>
+        <li>Colours, family, body parts vocabulary</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Lesson Plan</div>
+      <ul class="plain">
+        <li>Week 1 — Alphabet, vowels, greetings</li>
+        <li>Week 2 — Numbers, colours, articles</li>
+        <li>Week 3 — Ser/Estar, family vocab</li>
+        <li>Week 4 — Present tense regular verbs</li>
+        <li>Week 5 — Food, shopping, body vocab</li>
+        <li>Week 6 — Review + first mini conversations</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-label">Free tools & apps</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">Apps</div>
+      <div class="pill-row">
+        <span class="pill pill-pink">Duolingo</span>
+        <span class="pill pill-pink">Pimsleur (free tier)</span>
+        <span class="pill pill-pink">Drops</span>
+        <span class="pill pill-pink">Clozemaster</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Channels / Podcasts</div>
+      <div class="pill-row">
+        <span class="pill pill-pu">Dreaming Spanish (beginner)</span>
+        <span class="pill pill-pu">SpanishPod101 (YT)</span>
+        <span class="pill pill-pu">Butterfly Spanish (YT)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Websites</div>
+      <div class="pill-row">
+        <span class="pill pill-co">StudySpanish.com</span>
+        <span class="pill pill-co">Conjuguemos.com</span>
+        <span class="pill pill-co">Forvo (pronunciation)</span>
+      </div>
+    </div>
+  </div>
+  <div class="section-label">Daily practice</div>
+  <div class="card">
+    <ul class="plain">
+      <li>10 min Duolingo streak — vocabulary drills</li>
+      <li>10 min Pimsleur audio lesson — pronunciation focus</li>
+      <li>10 min SpanishPod101 or Butterfly Spanish video</li>
+      <li>Label 10 objects in your home in Spanish</li>
+      <li>Write 3 simple sentences (subject + verb + object)</li>
+    </ul>
+  </div>
+  <div class="tip-box">Milestone: Introduce yourself, say where you're from, count to 100, and name 50+ everyday words. ¡Tú puedes!</div>
+</div>
+
+<!-- PHASE 2 -->
+<div id="phase2" class="panel" style="display:none">
+  <div class="phase-header">
+    <span class="phase-badge">Phase 2</span>
+    <div>
+      <div class="phase-title">Elementary · A2</div>
+      <div class="phase-sub">Weeks 7–14 · ~45 min/day</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div>
+  <div class="section-label">Skills to master</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Core Skills</div>
+      <ul class="plain">
+        <li>Irregular present-tense verbs (ir, tener, hacer)</li>
+        <li>Preterite (past) tense regular & top 10 irregular</li>
+        <li>Direct & indirect object pronouns</li>
+        <li>Adjective agreement</li>
+        <li>Question formation (¿Qué/Cómo/Dónde/Cuándo?)</li>
+        <li>300–500 word vocabulary bank</li>
+        <li>Days, routines, weather, travel vocab</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Lesson Plan</div>
+      <ul class="plain">
+        <li>Week 7 — Preterite regular verbs</li>
+        <li>Week 8 — Irregular preterite (ser/ir/tener)</li>
+        <li>Week 9 — Object pronouns</li>
+        <li>Week 10 — Questions & negation</li>
+        <li>Week 11 — Travel & directions vocab</li>
+        <li>Week 12 — Weather, time expressions</li>
+        <li>Week 13 — Adjective agreement practice</li>
+        <li>Week 14 — Consolidation + short paragraph writing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-label">Free tools & apps</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">Apps</div>
+      <div class="pill-row">
+        <span class="pill pill-pink">Anki (free flashcards)</span>
+        <span class="pill pill-pink">HelloTalk</span>
+        <span class="pill pill-pink">Tandem (free tier)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Channels / Podcasts</div>
+      <div class="pill-row">
+        <span class="pill pill-pu">Dreaming Spanish (beginner+)</span>
+        <span class="pill pill-pu">Español con Juan (YT)</span>
+        <span class="pill pill-pu">Coffee Break Spanish (podcast)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Websites</div>
+      <div class="pill-row">
+        <span class="pill pill-co">Languagetools.io (grammar)</span>
+        <span class="pill pill-co">SpanishDict.com</span>
+        <span class="pill pill-co">BBC Mundo (easy news)</span>
+      </div>
+    </div>
+  </div>
+  <div class="section-label">Daily practice</div>
+  <div class="card">
+    <ul class="plain">
+      <li>15 min Anki deck — review new vocabulary daily</li>
+      <li>10 min Conjuguemos — verb drilling (preterite focus)</li>
+      <li>15 min Coffee Break Spanish — listen & repeat</li>
+      <li>Write a 4–6 sentence diary entry in Spanish each evening</li>
+      <li>Start a HelloTalk conversation once a week</li>
+    </ul>
+  </div>
+  <div class="tip-box">Milestone: Describe past events, ask and answer questions, hold a 2-minute chat about daily life.</div>
+</div>
+
+<!-- PHASE 3 -->
+<div id="phase3" class="panel" style="display:none">
+  <div class="phase-header">
+    <span class="phase-badge">Phase 3</span>
+    <div>
+      <div class="phase-title">Intermediate · B1</div>
+      <div class="phase-sub">Months 4–7 · 1 hr/day</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:52%"></div></div>
+  <div class="section-label">Skills to master</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Core Skills</div>
+      <ul class="plain">
+        <li>Imperfect tense & contrast with preterite</li>
+        <li>Future & conditional tense</li>
+        <li>Present subjunctive (intro)</li>
+        <li>Reflexive verbs fluently</li>
+        <li>1,000+ word vocabulary</li>
+        <li>Reading short texts & news articles</li>
+        <li>Listening comprehension at normal speed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Lesson Plan (monthly)</div>
+      <ul class="plain">
+        <li>Month 4 — Imperfect vs preterite deep dive</li>
+        <li>Month 5 — Future & conditional tenses</li>
+        <li>Month 6 — Subjunctive intro + reflexive verbs</li>
+        <li>Month 7 — Reading & listening immersion sprint</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-label">Free tools & apps</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">Apps</div>
+      <div class="pill-row">
+        <span class="pill pill-pink">Language Reactor (Netflix ext.)</span>
+        <span class="pill pill-pink">Clozemaster</span>
+        <span class="pill pill-pink">Anki (continue)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Channels / Podcasts</div>
+      <div class="pill-row">
+        <span class="pill pill-pu">Dreaming Spanish (intermediate)</span>
+        <span class="pill pill-pu">Notes in Spanish (podcast)</span>
+        <span class="pill pill-pu">Español con María (YT)</span>
+        <span class="pill pill-pu">Español Fácil (YT)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Websites / Media</div>
+      <div class="pill-row">
+        <span class="pill pill-co">RTVE (Spanish TV free)</span>
+        <span class="pill pill-co">News in Slow Spanish (podcast)</span>
+        <span class="pill pill-co">LingQ (free tier)</span>
+      </div>
+    </div>
+  </div>
+  <div class="section-label">Daily practice</div>
+  <div class="card">
+    <ul class="plain">
+      <li>20 min Dreaming Spanish — comprehensible input</li>
+      <li>20 min Language Reactor — watch a Spanish Netflix show</li>
+      <li>10 min Anki — vocab review (1,000 card deck)</li>
+      <li>10 min journaling in Spanish (full paragraphs)</li>
+      <li>Weekly 20-min language exchange on Tandem or HelloTalk</li>
+    </ul>
+  </div>
+  <div class="tip-box">Milestone: Follow a native podcast at ~75% comprehension, read graded readers without a dictionary, discuss past/future/hypothetical events.</div>
+</div>
+
+<!-- PHASE 4 -->
+<div id="phase4" class="panel" style="display:none">
+  <div class="phase-header">
+    <span class="phase-badge">Phase 4</span>
+    <div>
+      <div class="phase-title">Upper Intermediate · B2</div>
+      <div class="phase-sub">Months 8–12 · 1–1.5 hrs/day</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:74%"></div></div>
+  <div class="section-label">Skills to master</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Core Skills</div>
+      <ul class="plain">
+        <li>Subjunctive (present & imperfect) — full mastery</li>
+        <li>Passive voice & impersonal sentences</li>
+        <li>Advanced connectors & discourse markers</li>
+        <li>Regional accents (Mexican, Argentinian, Spanish)</li>
+        <li>2,000+ word vocabulary, idioms & slang</li>
+        <li>Debating opinions with nuance</li>
+        <li>Written essays, emails & formal register</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Lesson Plan (monthly)</div>
+      <ul class="plain">
+        <li>Month 8 — Subjunctive expansion (imperfect subj.)</li>
+        <li>Month 9 — Passive voice + formal writing</li>
+        <li>Month 10 — Idioms, slang, regional accents</li>
+        <li>Month 11 — Reading authentic books/newspapers</li>
+        <li>Month 12 — Speaking sprint: daily conversation practice</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-label">Free tools & apps</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">Apps</div>
+      <div class="pill-row">
+        <span class="pill pill-pink">iTalki (find free language partners)</span>
+        <span class="pill pill-pink">Speechling (free tier)</span>
+        <span class="pill pill-pink">Language Reactor</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Channels / Podcasts</div>
+      <div class="pill-row">
+        <span class="pill pill-pu">Español con Juan (advanced)</span>
+        <span class="pill pill-pu">RadioAmbulante (podcast)</span>
+        <span class="pill pill-pu">La Pizarra de Yasmina (YT)</span>
+        <span class="pill pill-pu">Hoy Hablamos (daily podcast)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Media & Books</div>
+      <div class="pill-row">
+        <span class="pill pill-co">El País (newspaper)</span>
+        <span class="pill pill-co">Graded readers level 3–4</span>
+        <span class="pill pill-co">Spanish subreddits (r/learnspanish)</span>
+      </div>
+    </div>
+  </div>
+  <div class="section-label">Daily practice</div>
+  <div class="card">
+    <ul class="plain">
+      <li>30 min authentic Spanish TV/film (no subtitles or Spanish subs only)</li>
+      <li>20 min Radio Ambulante podcast — real native speech</li>
+      <li>15 min grammar focus (subjunctive drills, essay writing)</li>
+      <li>15 min speaking aloud — describe your day, argue a point</li>
+      <li>2× weekly italki language exchange or tutoring</li>
+    </ul>
+  </div>
+  <div class="tip-box">Milestone: Hold a 30-min conversation on complex topics, understand native TV shows at 90%+, write a coherent 300-word essay.</div>
+</div>
+
+<!-- PHASE 5 -->
+<div id="phase5" class="panel" style="display:none">
+  <div class="phase-header">
+    <span class="phase-badge">Phase 5</span>
+    <div>
+      <div class="phase-title">Fluency · C1 & beyond</div>
+      <div class="phase-sub">Month 13+ · ongoing immersion</div>
+    </div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+  <div class="section-label">Skills to master</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Core Skills</div>
+      <ul class="plain">
+        <li>Think in Spanish without translating</li>
+        <li>Humour, sarcasm, irony in context</li>
+        <li>Cultural references & idiomatic expressions</li>
+        <li>Multiple regional varieties understood</li>
+        <li>Professional/academic Spanish register</li>
+        <li>5,000+ passive vocabulary</li>
+        <li>Spontaneous, fast conversation with no hesitation</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Fluency Sprint Plan</div>
+      <ul class="plain">
+        <li>Month 13 — Read a full novel in Spanish</li>
+        <li>Month 14 — Watch 1 Spanish-language film/week (no subs)</li>
+        <li>Month 15 — Follow a Spanish social media account daily</li>
+        <li>Month 16 — Start keeping all your journals in Spanish</li>
+        <li>Ongoing — Language exchange 3× per week</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-label">Free tools & immersion</div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-title">Apps & Communities</div>
+      <div class="pill-row">
+        <span class="pill pill-pink">HelloTalk advanced</span>
+        <span class="pill pill-pink">Reddit r/Spanish</span>
+        <span class="pill pill-pink">SpanishDict (reference)</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Channels / Podcasts</div>
+      <div class="pill-row">
+        <span class="pill pill-pu">Radio Ambulante</span>
+        <span class="pill pill-pu">El Hilo (podcast)</span>
+        <span class="pill pill-pu">Audiolibros (free audiobooks)</span>
+        <span class="pill pill-pu">RTVE A la carta</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Authentic Media</div>
+      <div class="pill-row">
+        <span class="pill pill-co">La Casa de Papel (Netflix)</span>
+        <span class="pill pill-co">Narcos (Spanish track)</span>
+        <span class="pill pill-co">García Márquez novels</span>
+        <span class="pill pill-co">El País / La Vanguardia</span>
+      </div>
+    </div>
+  </div>
+  <div class="section-label">Daily immersion</div>
+  <div class="card">
+    <ul class="plain">
+      <li>Switch your phone & apps to Spanish permanently</li>
+      <li>Think through your plans and ideas in Spanish each morning</li>
+      <li>Listen only to Spanish music, podcasts, or radio</li>
+      <li>30 min Spanish book, article, or essay reading</li>
+      <li>3× weekly authentic conversation with native speakers</li>
+    </ul>
+  </div>
+  <div class="tip-box">Milestone: Communicate effortlessly on any topic — culture, politics, emotion, humour — at native-like speed. ¡Lo lograste!</div>
+</div>
+
+<!-- DOS AND DONTS -->
+<div id="dd" class="panel" style="display:none">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:var(--pk5)">Rules</span>
+    <div>
+      <div class="phase-title">Do's & Don'ts</div>
+      <div class="phase-sub">What separates learners who succeed from those who plateau</div>
+    </div>
+  </div>
+  <div class="dd-row">
+    <div class="do-card">
+      <div class="do-title">✓ Do these</div>
+      <ul class="plain">
+        <li>Be consistent — 30 min daily beats 3 hr weekends</li>
+        <li>Speak from week one, even if imperfect</li>
+        <li>Embrace making mistakes — they are your teachers</li>
+        <li>Use comprehensible input (Dreaming Spanish)</li>
+        <li>Build vocabulary in context, not isolated lists</li>
+        <li>Mix listening, reading, speaking, and writing every week</li>
+        <li>Set a real-world goal (travel, job, film, book)</li>
+        <li>Find a language partner or exchange buddy</li>
+        <li>Celebrate small wins — each phase milestone matters</li>
+        <li>Use Anki for spaced repetition from day one</li>
+        <li>Watch Spanish media with Spanish subtitles (not English)</li>
+        <li>Journal in Spanish — even 3 sentences counts</li>
+      </ul>
+    </div>
+    <div class="dont-card">
+      <div class="dont-title">✗ Avoid these</div>
+      <ul class="plain">
+        <li>Relying only on Duolingo — it's a starter, not a full plan</li>
+        <li>Translating word-for-word in your head</li>
+        <li>Skipping speaking because you're "not ready"</li>
+        <li>Memorising grammar rules without using them</li>
+        <li>Grinding vocabulary lists without context</li>
+        <li>Using English subtitles on Spanish media</li>
+        <li>Studying for weeks, then disappearing for a month</li>
+        <li>Obsessing over perfecting one skill (e.g. only grammar)</li>
+        <li>Comparing your progress to others</li>
+        <li>Treating every unknown word as a stop sign</li>
+        <li>Skipping review — returning vocab fades fast without Anki</li>
+        <li>Giving up after a plateau — every learner hits one</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip-box">The #1 secret: consistency + comprehensible input + real speaking practice. There's no shortcut — but there is a fast lane.</div>
+</div>
+
+<!-- ALL MATERIALS -->
+<div id="materials" class="panel" style="display:none">
+  <div class="phase-header">
+    <span class="phase-badge" style="background:var(--pk5)">Toolkit</span>
+    <div>
+      <div class="phase-title">Complete Free Materials Library</div>
+      <div class="phase-sub">Every app, channel, podcast & site — zero cost</div>
+    </div>
+  </div>
+  <div class="section-label">Apps (all free or free tier)</div>
+  <div class="grid2">
+    <div class="card">
+      <ul class="plain">
+        <li>Duolingo — gamified daily habit builder</li>
+        <li>Anki — spaced repetition flashcards (best for vocab)</li>
+        <li>HelloTalk — live chat & voice with native speakers</li>
+        <li>Tandem — language exchange partners</li>
+        <li>Clozemaster — cloze tests in context sentences</li>
+      </ul>
+    </div>
+    <div class="card">
+      <ul class="plain">
+        <li>Language Reactor — browser ext. for Netflix dual subs</li>
+        <li>Drops — visual vocabulary building (5 min/day)</li>
+        <li>LingQ — read native texts with pop-up definitions</li>
+        <li>Speechling — pronunciation feedback (free tier)</li>
+        <li>Pimsleur — audio-first approach (1 free lesson/day)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="section-label">YouTube channels</div>
+  <div class="card">
+    <ul class="plain">
+      <li>Dreaming Spanish — comprehensible input, all levels (best overall)</li>
+      <li>Butterfly Spanish — grammar & pronunciation, friendly teaching style</li>
+      <li>SpanishPod101 — structured lessons, beginner to advanced</li>
+      <li>Español con Juan — conversational, intermediate–advanced</li>
+      <li>La Pizarra de Yasmina — grammar deep dives, upper intermediate</li>
+      <li>Español con María — everyday Spanish, intermediate level</li>
+      <li>Español Fácil — slow speech, ideal for B1</li>
+    </ul>
+  </div>
+  <div class="section-label">Podcasts</div>
+  <div class="card">
+    <ul class="plain">
+      <li>Coffee Break Spanish — structured beginner-to-advanced podcast</li>
+      <li>News in Slow Spanish — current news at learner pace</li>
+      <li>Notes in Spanish — real couple conversations, beginner + advanced</li>
+      <li>Hoy Hablamos — short daily episodes, intermediate</li>
+      <li>Radio Ambulante — NPR-style storytelling, native speed, advanced</li>
+      <li>El Hilo — Latin American news deep dives, advanced</li>
+    </ul>
+  </div>
+  <div class="section-label">Websites & references</div>
+  <div class="card">
+    <ul class="plain">
+      <li>SpanishDict.com — best free dictionary, conjugator & grammar reference</li>
+      <li>Conjuguemos.com — free verb conjugation drills</li>
+      <li>StudySpanish.com — free grammar guides and quizzes</li>
+      <li>Forvo.com — hear any word pronounced by native speakers</li>
+      <li>RTVE A la carta — free Spanish TV and radio (rtve.es/alacarta)</li>
+      <li>BBC Mundo — simple news articles, great for intermediate reading</li>
+      <li>El País (elpais.com) — authentic native newspaper, B2+</li>
+      <li>r/learnspanish & r/Spanish — community help and accountability</li>
+    </ul>
+  </div>
+  <div class="section-label">Authentic media (free sources)</div>
+  <div class="card">
+    <ul class="plain">
+      <li>Audiolibros en español (YouTube) — free Spanish audiobooks</li>
+      <li>Spotify — Spanish-language podcasts and music playlists</li>
+      <li>Netflix (with Language Reactor ext.) — Spanish shows with dual subs</li>
+      <li>Graded readers — A1–C1 level short novels (search "graded readers Spanish free PDF")</li>
+    </ul>
+  </div>
+  <div class="tip-box">You do not need to pay a single cent to reach B2 fluency. Every tool above is free or has a complete free tier. Invest time, not money.</div>
+</div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>

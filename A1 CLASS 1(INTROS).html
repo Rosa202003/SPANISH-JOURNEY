@@ -1,0 +1,1306 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@400;500;600;700&display=swap');
+
+:root {
+  --lilac: #c8b4e3;
+  --lilac-light: #e8d8f8;
+  --lilac-mid: #b09dd6;
+  --pink: #f2c4ce;
+  --pink-light: #fde8ed;
+  --pink-mid: #e8a0b0;
+  --blue: #b8d8f0;
+  --blue-light: #dceefa;
+  --blue-mid: #8dbfe8;
+  --white: #fffdf8;
+  --text: #3a2a4a;
+  --text-mid: #6a5a7a;
+  --text-soft: #9a8aaa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, var(--lilac-light) 0%, var(--pink-light) 40%, var(--blue-light) 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--lilac-mid) 0%, var(--pink-mid) 50%, var(--blue-mid) 100%);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -60px;
+  width: 200px; height: 200px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; right: -40px;
+  width: 160px; height: 160px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.35);
+  border: 1.5px solid rgba(255,255,255,0.6);
+  border-radius: 50px;
+  padding: 5px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 10px rgba(80,40,120,0.2);
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  color: rgba(255,255,255,0.92);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+}
+
+.course-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  background: rgba(255,255,255,0.3);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-icon { font-size: 15px; }
+
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.2);
+  border-radius: 50px;
+  height: 6px;
+  margin: 1.2rem 2rem 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: white;
+  border-radius: 50px;
+  transition: width 0.5s ease;
+}
+
+.nav {
+  display: flex;
+  gap: 6px;
+  padding: 1rem 1.5rem;
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(200,180,227,0.3);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-btn {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 1.5px solid var(--lilac-mid);
+  background: transparent;
+  color: var(--text-mid);
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-btn:hover { background: var(--lilac-light); }
+.nav-btn.active { background: var(--lilac-mid); color: white; border-color: var(--lilac-mid); }
+.nav-btn.done { background: var(--pink-light); border-color: var(--pink-mid); color: var(--pink-mid); }
+
+.content { padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+
+.module { display: none; animation: fadeIn 0.4s ease; }
+.module.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.module-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(200,180,227,0.4);
+}
+
+.module-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.module-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.module-header p {
+  font-size: 13px;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+.module-header .time-tag {
+  margin-left: auto;
+  background: var(--blue-light);
+  color: var(--blue-mid);
+  border-radius: 50px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid rgba(200,180,227,0.3);
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: var(--text);
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.formal-tag {
+  display: inline-block;
+  background: var(--lilac-light);
+  color: var(--lilac-mid);
+  border-radius: 50px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.native-tag {
+  display: inline-block;
+  background: var(--pink-light);
+  color: var(--pink-mid);
+  border-radius: 50px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.tip-tag {
+  display: inline-block;
+  background: var(--blue-light);
+  color: var(--blue-mid);
+  border-radius: 50px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.vocab-card {
+  background: linear-gradient(135deg, var(--lilac-light), var(--pink-light));
+  border-radius: 12px;
+  padding: 0.9rem;
+  border: 1px solid rgba(200,180,227,0.3);
+  transition: transform 0.2s;
+}
+
+.vocab-card:hover { transform: translateY(-2px); }
+
+.vocab-card .eng { font-size: 11px; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.vocab-card .esp { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+.vocab-card .pron { font-size: 12px; color: var(--text-mid); margin-top: 1px; font-style: italic; }
+.vocab-card .native-note { font-size: 11px; color: var(--pink-mid); margin-top: 4px; font-weight: 600; }
+
+.pictorial {
+  background: linear-gradient(135deg, var(--blue-light), var(--lilac-light));
+  border-radius: 14px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(184,216,240,0.4);
+}
+
+.pictorial-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue-mid);
+  margin-bottom: 0.8rem;
+}
+
+.pic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.pic-item {
+  background: white;
+  border-radius: 10px;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  border: 1px solid rgba(200,180,227,0.25);
+}
+
+.pic-emoji { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+.pic-esp { font-size: 13px; font-weight: 700; color: var(--text); }
+.pic-eng { font-size: 11px; color: var(--text-soft); }
+
+.compare-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.compare-left {
+  background: var(--lilac-light);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1.5px solid rgba(176,157,214,0.4);
+}
+
+.compare-right {
+  background: var(--pink-light);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1.5px solid rgba(232,160,176,0.4);
+}
+
+.compare-left h4 { color: var(--lilac-mid); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.compare-right h4 { color: var(--pink-mid); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+
+.phrase-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(200,180,227,0.3);
+  font-size: 14px;
+}
+
+.phrase-row:last-child { border-bottom: none; }
+.phrase-row .eng-side { color: var(--text-soft); font-size: 13px; }
+.phrase-row .esp-side { font-weight: 700; color: var(--text); }
+
+.quiz-btn {
+  background: linear-gradient(135deg, var(--lilac-mid), var(--pink-mid));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quiz-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.quiz-section {
+  background: white;
+  border-radius: 14px;
+  padding: 1.4rem;
+  margin-top: 1.2rem;
+  border: 1px solid rgba(200,180,227,0.3);
+}
+
+.quiz-q {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.8rem;
+}
+
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.q-opt {
+  background: var(--blue-light);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text);
+  text-align: left;
+}
+
+.q-opt:hover { border-color: var(--lilac-mid); background: var(--lilac-light); }
+.q-opt.correct { background: #d4f7e0; border-color: #6dbf8f; color: #2a6b47; }
+.q-opt.wrong { background: #fde8ed; border-color: var(--pink-mid); color: #a04060; }
+
+.feedback { margin-top: 0.8rem; font-size: 14px; font-weight: 600; min-height: 22px; }
+.feedback.good { color: #2a6b47; }
+.feedback.bad { color: #a04060; }
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 8px;
+}
+
+.alpha-card {
+  background: white;
+  border-radius: 10px;
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+  border: 1px solid rgba(200,180,227,0.25);
+}
+
+.alpha-card .letter { font-size: 1.4rem; font-weight: 700; color: var(--lilac-mid); font-family: 'Playfair Display', serif; }
+.alpha-card .sound { font-size: 11px; color: var(--text-soft); margin-top: 2px; }
+
+.conj-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 0.5rem;
+}
+
+.conj-table th {
+  background: var(--lilac-light);
+  color: var(--lilac-mid);
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.conj-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(200,180,227,0.2);
+  color: var(--text);
+}
+
+.conj-table td:last-child { font-weight: 700; color: var(--lilac-mid); }
+.conj-table tr:last-child td { border-bottom: none; }
+.conj-table tr:nth-child(even) td { background: rgba(248,240,255,0.5); }
+
+.next-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--blue-mid), var(--lilac-mid));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 28px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all 0.2s;
+}
+
+.next-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+.highlight-box {
+  background: linear-gradient(135deg, var(--pink-light), var(--lilac-light));
+  border-left: 4px solid var(--pink-mid);
+  border-radius: 0 12px 12px 0;
+  padding: 1rem 1.2rem;
+  margin: 0.8rem 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.highlight-box strong { color: var(--text); }
+
+.scenario-box {
+  background: var(--blue-light);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(184,216,240,0.5);
+}
+
+.scenario-title { font-size: 12px; font-weight: 800; color: var(--blue-mid); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.6rem; }
+
+.speech-bubble {
+  background: white;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 6px 0;
+  font-size: 14px;
+  border: 1px solid rgba(200,180,227,0.25);
+  position: relative;
+}
+
+.speech-bubble .speaker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.speech-bubble .sp-a .speaker { color: var(--lilac-mid); }
+.speech-bubble .sp-b .speaker { color: var(--pink-mid); }
+.speech-bubble .sp-a { }
+.speech-bubble.sp-b { margin-left: 24px; }
+
+.culture-note {
+  background: linear-gradient(135deg, #fff8e8, #ffeeff);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 0.8rem 0;
+  border: 1px solid rgba(255,200,100,0.3);
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.culture-note::before { content: '🌟 Culture Note: '; font-weight: 800; color: #c8843a; }
+
+.m1 .module-num { background: var(--lilac-light); color: var(--lilac-mid); }
+.m2 .module-num { background: var(--pink-light); color: var(--pink-mid); }
+.m3 .module-num { background: var(--blue-light); color: var(--blue-mid); }
+.m4 .module-num { background: var(--lilac-light); color: var(--lilac-mid); }
+.m5 .module-num { background: var(--pink-light); color: var(--pink-mid); }
+.m6 .module-num { background: var(--blue-light); color: var(--blue-mid); }
+
+.done-screen {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.done-screen h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: var(--text);
+  margin: 1rem 0 0.5rem;
+}
+
+.done-screen p { color: var(--text-mid); font-size: 15px; line-height: 1.7; }
+
+.medal { font-size: 4rem; display: block; margin-bottom: 0.5rem; }
+
+.score-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lilac-mid), var(--pink-mid));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: white;
+  margin: 1.5rem auto;
+}
+</style>
+
+<div class="hero">
+  <div class="hero-badge">✨ 2-Hour Language Course</div>
+  <h1>¡Hola! Spanish Basics</h1>
+  <p>A girl's guide to speaking Spanish — beautifully & naturally</p>
+  <div class="course-stats">
+    <span class="stat-pill"><span class="stat-icon">📚</span> 6 Modules</span>
+    <span class="stat-pill"><span class="stat-icon">⏱</span> ~2 Hours</span>
+    <span class="stat-pill"><span class="stat-icon">🎯</span> Beginner Friendly</span>
+    <span class="stat-pill"><span class="stat-icon">💬</span> Formal + Native</span>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-fill" id="progress" style="width: 16%"></div>
+  </div>
+</div>
+
+<div class="nav" id="moduleNav">
+  <button class="nav-btn active" onclick="showModule(1)">1 · Alphabet</button>
+  <button class="nav-btn" onclick="showModule(2)">2 · Greetings</button>
+  <button class="nav-btn" onclick="showModule(3)">3 · Numbers & Colors</button>
+  <button class="nav-btn" onclick="showModule(4)">4 · Everyday Words</button>
+  <button class="nav-btn" onclick="showModule(5)">5 · Basic Sentences</button>
+  <button class="nav-btn" onclick="showModule(6)">6 · Conversations</button>
+</div>
+
+<div class="content">
+
+<!-- MODULE 1: ALPHABET & PRONUNCIATION -->
+<div class="module m1 active" id="mod1">
+  <div class="module-header">
+    <div class="module-num">1</div>
+    <div>
+      <h2>The Spanish Alphabet & Pronunciation</h2>
+      <p>Learn how every letter sounds — your foundation for everything!</p>
+    </div>
+    <span class="time-tag">⏱ ~20 min</span>
+  </div>
+
+  <div class="section-label">Why Spanish Sounds Different</div>
+  <div class="card">
+    <p>Spanish is a <strong>phonetic language</strong> — almost every letter makes ONE consistent sound. Once you learn the sounds, you can read anything aloud! English has many exceptions; Spanish is beautifully reliable.</p>
+    <div class="highlight-box" style="margin-top: 0.8rem;">
+      <strong>Key difference:</strong> Spanish vowels (a, e, i, o, u) always sound the same. A is always "ah", E is always "eh", I is always "ee", O is always "oh", U is always "oo".
+    </div>
+  </div>
+
+  <div class="section-label">The Vowels — Master These First</div>
+  <div class="pictorial">
+    <div class="pictorial-title">🔤 Vowel Sounds with Examples</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">🅰️</span><span class="pic-esp">A = "ah"</span><span class="pic-eng">casa (house)</span></div>
+      <div class="pic-item"><span class="pic-emoji">🦅</span><span class="pic-esp">E = "eh"</span><span class="pic-eng">mesa (table)</span></div>
+      <div class="pic-item"><span class="pic-emoji">🦋</span><span class="pic-esp">I = "ee"</span><span class="pic-eng">isla (island)</span></div>
+      <div class="pic-item"><span class="pic-emoji">🐻</span><span class="pic-esp">O = "oh"</span><span class="pic-eng">oso (bear)</span></div>
+      <div class="pic-item"><span class="pic-emoji">🍇</span><span class="pic-esp">U = "oo"</span><span class="pic-eng">uva (grape)</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Special Spanish Letters</div>
+  <div class="card">
+    <div class="alphabet-grid">
+      <div class="alpha-card"><div class="letter">Ñ</div><div class="sound">"ny" sound</div></div>
+      <div class="alpha-card"><div class="letter">LL</div><div class="sound">"y" sound</div></div>
+      <div class="alpha-card"><div class="letter">RR</div><div class="sound">rolled R</div></div>
+      <div class="alpha-card"><div class="letter">CH</div><div class="sound">"ch" as chip</div></div>
+      <div class="alpha-card"><div class="letter">H</div><div class="sound">silent!</div></div>
+      <div class="alpha-card"><div class="letter">J</div><div class="sound">strong "h"</div></div>
+      <div class="alpha-card"><div class="letter">V</div><div class="sound">like "b"</div></div>
+      <div class="alpha-card"><div class="letter">Z</div><div class="sound">"s" in LatAm</div></div>
+    </div>
+  </div>
+
+  <div class="section-label">Formal vs Native Pronunciation Tips</div>
+  <div class="compare-box">
+    <div class="compare-left">
+      <h4>📖 Formal (Textbook)</h4>
+      <p style="font-size: 13px; color: var(--text-mid); line-height: 1.6;">Pronounce each syllable clearly. In Spain, Z and C (before e/i) sound like "th" (as in "think"). Used in academic and professional settings.</p>
+    </div>
+    <div class="compare-right">
+      <h4>💬 Native (Spoken)</h4>
+      <p style="font-size: 13px; color: var(--text-mid); line-height: 1.6;">In Latin America, Z always sounds like "s". Speech is fluid — words blend together. The S at the end of words is sometimes swallowed in Caribbean dialects.</p>
+    </div>
+  </div>
+
+  <div class="culture-note">The ñ (eñe) is unique to Spanish! Words like <strong>mañana</strong> (tomorrow), <strong>España</strong> (Spain), and <strong>niña</strong> (girl) use it. It sounds like "ny" in "canyon".</div>
+
+  <div class="section-label">Quick Pronunciation Quiz</div>
+  <div class="quiz-section" id="q1">
+    <div class="quiz-q">How do you pronounce the letter <strong>H</strong> in Spanish?</div>
+    <div class="quiz-options">
+      <button class="q-opt" onclick="checkQ('q1',this,'wrong')">Like English H (like "hat")</button>
+      <button class="q-opt" onclick="checkQ('q1',this,'correct')">It is completely silent</button>
+      <button class="q-opt" onclick="checkQ('q1',this,'wrong')">Like the letter J</button>
+      <button class="q-opt" onclick="checkQ('q1',this,'wrong')">Like the letter V</button>
+    </div>
+    <div class="feedback" id="q1-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="showModule(2)">Next: Greetings →</button>
+</div>
+
+<!-- MODULE 2: GREETINGS & INTRODUCTIONS -->
+<div class="module m2" id="mod2">
+  <div class="module-header">
+    <div class="module-num">2</div>
+    <div>
+      <h2>Greetings & Introductions</h2>
+      <p>Say hello, introduce yourself, and make a great first impression!</p>
+    </div>
+    <span class="time-tag">⏱ ~20 min</span>
+  </div>
+
+  <div class="section-label">Basic Greetings — Formal vs Native</div>
+  <div class="compare-box">
+    <div class="compare-left">
+      <h4>📖 Formal</h4>
+      <div class="phrase-row"><span class="esp-side">Buenos días</span><span class="eng-side">Good morning</span></div>
+      <div class="phrase-row"><span class="esp-side">Buenas tardes</span><span class="eng-side">Good afternoon</span></div>
+      <div class="phrase-row"><span class="esp-side">Buenas noches</span><span class="eng-side">Good evening</span></div>
+      <div class="phrase-row"><span class="esp-side">¿Cómo está usted?</span><span class="eng-side">How are you? (formal)</span></div>
+      <div class="phrase-row"><span class="esp-side">Mucho gusto</span><span class="eng-side">Pleased to meet you</span></div>
+    </div>
+    <div class="compare-right">
+      <h4>💬 Native / Casual</h4>
+      <div class="phrase-row"><span class="esp-side">¡Hola!</span><span class="eng-side">Hey! / Hi!</span></div>
+      <div class="phrase-row"><span class="esp-side">¡Buenas!</span><span class="eng-side">Hey! (short for any time)</span></div>
+      <div class="phrase-row"><span class="esp-side">¿Qué tal?</span><span class="eng-side">How's it going?</span></div>
+      <div class="phrase-row"><span class="esp-side">¿Qué onda?</span><span class="eng-side">What's up? (Mexico)</span></div>
+      <div class="phrase-row"><span class="esp-side">¿Todo bien?</span><span class="eng-side">All good?</span></div>
+    </div>
+  </div>
+
+  <div class="culture-note">Native speakers often shorten greetings. You'll hear <strong>¡Buenas!</strong> at any hour of the day — morning, afternoon, or night. It's the ultimate lazy-genius greeting!</div>
+
+  <div class="section-label">Visual: Time-Based Greetings</div>
+  <div class="pictorial">
+    <div class="pictorial-title">🕐 Greet by the Time of Day</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">🌅</span><span class="pic-esp">Buenos días</span><span class="pic-eng">Morning (6am-12pm)</span></div>
+      <div class="pic-item"><span class="pic-emoji">☀️</span><span class="pic-esp">Buenas tardes</span><span class="pic-eng">Afternoon (12-8pm)</span></div>
+      <div class="pic-item"><span class="pic-emoji">🌙</span><span class="pic-esp">Buenas noches</span><span class="pic-eng">Evening (8pm+)</span></div>
+      <div class="pic-item"><span class="pic-emoji">👋</span><span class="pic-esp">¡Buenas!</span><span class="pic-eng">Anytime!</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Introducing Yourself</div>
+  <div class="card">
+    <h3>How to say your name</h3>
+    <div class="compare-box" style="margin-top: 0.5rem;">
+      <div class="compare-left">
+        <h4>📖 Formal</h4>
+        <p style="font-size: 14px; color: var(--text-mid);">Me llamo María.<br><em>My name is María.</em></p>
+        <p style="font-size: 14px; color: var(--text-mid); margin-top: 8px;">Mi nombre es María.<br><em>My name is María.</em></p>
+      </div>
+      <div class="compare-right">
+        <h4>💬 Native</h4>
+        <p style="font-size: 14px; color: var(--text-mid);">Soy María.<br><em>I'm María. (most common!)</em></p>
+        <p style="font-size: 14px; color: var(--text-mid); margin-top: 8px;">Me dicen María.<br><em>They call me María.</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Asking & Answering "How are you?"</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">Very well</span><span class="esp">Muy bien</span><span class="pron">moo-ee bee-en</span></div>
+      <div class="vocab-card"><span class="eng">Good / Fine</span><span class="esp">Bien</span><span class="pron">bee-en</span></div>
+      <div class="vocab-card"><span class="eng">So-so</span><span class="esp">Más o menos</span><span class="pron">mas oh men-os</span></div>
+      <div class="vocab-card"><span class="eng">Not well</span><span class="esp">Mal</span><span class="pron">mal</span></div>
+      <div class="vocab-card"><span class="eng">Tired</span><span class="esp">Cansada</span><span class="pron">kan-SAH-dah</span><span class="native-note">♀ female form</span></div>
+      <div class="vocab-card"><span class="eng">Happy</span><span class="esp">Feliz / Contenta</span><span class="pron">feh-LEES</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Real Conversation — Listen & Learn</div>
+  <div class="scenario-box">
+    <div class="scenario-title">📍 Scene: Meeting someone new at a café</div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">Person A</div>¡Hola! ¿Cómo te llamas? <em style="color: var(--text-soft); font-size: 12px;">(Hi! What's your name?)</em></div>
+    <div class="speech-bubble sp-b" style="margin-left: 24px;"><div class="speaker" style="color: #e8a0b0;">Person B</div>Me llamo Sofía. ¿Y tú? <em style="color: var(--text-soft); font-size: 12px;">(My name is Sofía. And you?)</em></div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">Person A</div>Soy Carlos. Mucho gusto. <em style="color: var(--text-soft); font-size: 12px;">(I'm Carlos. Nice to meet you.)</em></div>
+    <div class="speech-bubble" style="margin-left: 24px;"><div class="speaker" style="color: #e8a0b0;">Person B</div>Igualmente. ¿De dónde eres? <em style="color: var(--text-soft); font-size: 12px;">(Likewise. Where are you from?)</em></div>
+  </div>
+
+  <div class="section-label">Farewell Phrases</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">Goodbye (formal)</span><span class="esp">Adiós</span><span class="pron">ah-DYOS</span></div>
+      <div class="vocab-card"><span class="eng">See you later</span><span class="esp">Hasta luego</span><span class="pron">as-tah loo-EH-go</span></div>
+      <div class="vocab-card"><span class="eng">See you soon</span><span class="esp">Hasta pronto</span><span class="pron">as-tah PRON-toh</span></div>
+      <div class="vocab-card"><span class="eng">See you tomorrow</span><span class="esp">Hasta mañana</span><span class="pron">as-tah mah-NYAH-nah</span></div>
+      <div class="vocab-card"><span class="eng">Bye! (native/quick)</span><span class="esp">¡Chao! / ¡Nos vemos!</span><span class="pron">chow / nos VEH-mos</span></div>
+      <div class="vocab-card"><span class="eng">Take care</span><span class="esp">Cuídate</span><span class="pron">KWEE-dah-teh</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Quiz Time!</div>
+  <div class="quiz-section" id="q2">
+    <div class="quiz-q">How would a native Spanish speaker say "What's up?" in Mexico?</div>
+    <div class="quiz-options">
+      <button class="q-opt" onclick="checkQ('q2',this,'wrong')">¿Cómo está usted?</button>
+      <button class="q-opt" onclick="checkQ('q2',this,'correct')">¿Qué onda?</button>
+      <button class="q-opt" onclick="checkQ('q2',this,'wrong')">Buenos días</button>
+      <button class="q-opt" onclick="checkQ('q2',this,'wrong')">Hasta luego</button>
+    </div>
+    <div class="feedback" id="q2-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="showModule(3)">Next: Numbers & Colors →</button>
+</div>
+
+<!-- MODULE 3: NUMBERS & COLORS -->
+<div class="module m3" id="mod3">
+  <div class="module-header">
+    <div class="module-num">3</div>
+    <div>
+      <h2>Numbers & Colors</h2>
+      <p>Count confidently and describe the world around you in color!</p>
+    </div>
+    <span class="time-tag">⏱ ~20 min</span>
+  </div>
+
+  <div class="section-label">Numbers 1–20</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">1</span><span class="esp">uno/una</span><span class="pron">OO-noh</span></div>
+      <div class="vocab-card"><span class="eng">2</span><span class="esp">dos</span><span class="pron">dos</span></div>
+      <div class="vocab-card"><span class="eng">3</span><span class="esp">tres</span><span class="pron">tres</span></div>
+      <div class="vocab-card"><span class="eng">4</span><span class="esp">cuatro</span><span class="pron">KWA-troh</span></div>
+      <div class="vocab-card"><span class="eng">5</span><span class="esp">cinco</span><span class="pron">SEEN-koh</span></div>
+      <div class="vocab-card"><span class="eng">6</span><span class="esp">seis</span><span class="pron">seys</span></div>
+      <div class="vocab-card"><span class="eng">7</span><span class="esp">siete</span><span class="pron">SYEH-teh</span></div>
+      <div class="vocab-card"><span class="eng">8</span><span class="esp">ocho</span><span class="pron">OH-choh</span></div>
+      <div class="vocab-card"><span class="eng">9</span><span class="esp">nueve</span><span class="pron">NWEH-veh</span></div>
+      <div class="vocab-card"><span class="eng">10</span><span class="esp">diez</span><span class="pron">dyez</span></div>
+      <div class="vocab-card"><span class="eng">11</span><span class="esp">once</span><span class="pron">ON-seh</span></div>
+      <div class="vocab-card"><span class="eng">12</span><span class="esp">doce</span><span class="pron">DOH-seh</span></div>
+      <div class="vocab-card"><span class="eng">15</span><span class="esp">quince</span><span class="pron">KEEN-seh</span></div>
+      <div class="vocab-card"><span class="eng">20</span><span class="esp">veinte</span><span class="pron">VEYN-teh</span></div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <strong>Native tip:</strong> When counting, natives often say numbers quickly and link them together. "Veintiuno" (21) is one word, not two! Numbers 16-19 are also single words: dieciséis, diecisiete, dieciocho, diecinueve.
+  </div>
+
+  <div class="section-label">Big Numbers</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">30</span><span class="esp">treinta</span><span class="pron">TREYN-tah</span></div>
+      <div class="vocab-card"><span class="eng">40</span><span class="esp">cuarenta</span><span class="pron">kwa-REN-tah</span></div>
+      <div class="vocab-card"><span class="eng">50</span><span class="esp">cincuenta</span><span class="pron">seen-KWEN-tah</span></div>
+      <div class="vocab-card"><span class="eng">100</span><span class="esp">cien / ciento</span><span class="pron">syen</span></div>
+      <div class="vocab-card"><span class="eng">1000</span><span class="esp">mil</span><span class="pron">meel</span></div>
+      <div class="vocab-card"><span class="eng">1,000,000</span><span class="esp">un millón</span><span class="pron">mee-YON</span></div>
+    </div>
+    <div class="highlight-box" style="margin-top: 0.8rem;"><strong>Formation rule:</strong> Tens + y (and) + units. Example: 35 = treinta <strong>y</strong> cinco. 47 = cuarenta <strong>y</strong> siete. Easy!</div>
+  </div>
+
+  <div class="section-label">Colors — Los Colores</div>
+  <div class="pictorial">
+    <div class="pictorial-title">🎨 Colors with Visuals</div>
+    <div class="pic-grid">
+      <div class="pic-item" style="border-top: 4px solid #e74c3c;"><span class="pic-emoji">🔴</span><span class="pic-esp">rojo</span><span class="pic-eng">red</span></div>
+      <div class="pic-item" style="border-top: 4px solid #3498db;"><span class="pic-emoji">🔵</span><span class="pic-esp">azul</span><span class="pic-eng">blue</span></div>
+      <div class="pic-item" style="border-top: 4px solid #2ecc71;"><span class="pic-emoji">🟢</span><span class="pic-esp">verde</span><span class="pic-eng">green</span></div>
+      <div class="pic-item" style="border-top: 4px solid #f1c40f;"><span class="pic-emoji">🟡</span><span class="pic-esp">amarillo</span><span class="pic-eng">yellow</span></div>
+      <div class="pic-item" style="border-top: 4px solid #e67e22;"><span class="pic-emoji">🟠</span><span class="pic-esp">naranja</span><span class="pic-eng">orange</span></div>
+      <div class="pic-item" style="border-top: 4px solid #9b59b6;"><span class="pic-emoji">🟣</span><span class="pic-esp">morado</span><span class="pic-eng">purple</span></div>
+      <div class="pic-item" style="border-top: 4px solid #1a1a1a;"><span class="pic-emoji">⚫</span><span class="pic-esp">negro</span><span class="pic-eng">black</span></div>
+      <div class="pic-item" style="border-top: 4px solid #ecf0f1; border: 1px solid #ddd;"><span class="pic-emoji">⚪</span><span class="pic-esp">blanco</span><span class="pic-eng">white</span></div>
+      <div class="pic-item" style="border-top: 4px solid #ff69b4;"><span class="pic-emoji">🩷</span><span class="pic-esp">rosado/rosa</span><span class="pic-eng">pink</span></div>
+      <div class="pic-item" style="border-top: 4px solid #8b6914;"><span class="pic-emoji">🟫</span><span class="pic-esp">marrón/café</span><span class="pic-eng">brown</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How to use colors in sentences — Gender matters!</h3>
+    <p style="font-size: 14px; color: var(--text-mid); margin-bottom: 0.8rem;">In Spanish, adjectives (including colors) must agree with the gender of the noun they describe!</p>
+    <div class="compare-box">
+      <div class="compare-left">
+        <h4>Masculine (el)</h4>
+        <p style="font-size: 14px; color: var(--text-mid);">el carro <strong>rojo</strong> — the red car<br>el vestido <strong>azul</strong> — the blue dress<br>el bolso <strong>negro</strong> — the black bag</p>
+      </div>
+      <div class="compare-right">
+        <h4>Feminine (la)</h4>
+        <p style="font-size: 14px; color: var(--text-mid);">la casa <strong>roja</strong> — the red house<br>la flor <strong>azul</strong> — the blue flower<br>la camisa <strong>negra</strong> — the black shirt</p>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top: 0.8rem;"><strong>Tip:</strong> Colors ending in -o change to -a for feminine. Colors ending in a consonant or -e stay the same! (azul → azul, verde → verde)</div>
+  </div>
+
+  <div class="section-label">Quiz: Colors & Numbers</div>
+  <div class="quiz-section" id="q3">
+    <div class="quiz-q">What is the correct way to say "the red house" in Spanish?</div>
+    <div class="quiz-options">
+      <button class="q-opt" onclick="checkQ('q3',this,'wrong')">la casa rojo</button>
+      <button class="q-opt" onclick="checkQ('q3',this,'correct')">la casa roja</button>
+      <button class="q-opt" onclick="checkQ('q3',this,'wrong')">el casa roja</button>
+      <button class="q-opt" onclick="checkQ('q3',this,'wrong')">la roja casa</button>
+    </div>
+    <div class="feedback" id="q3-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="showModule(4)">Next: Everyday Words →</button>
+</div>
+
+<!-- MODULE 4: EVERYDAY VOCABULARY -->
+<div class="module m4" id="mod4">
+  <div class="module-header">
+    <div class="module-num">4</div>
+    <div>
+      <h2>Everyday Words & Vocabulary</h2>
+      <p>Food, family, body, home — the words you'll use every single day!</p>
+    </div>
+    <span class="time-tag">⏱ ~25 min</span>
+  </div>
+
+  <div class="section-label">Family Members — La Familia</div>
+  <div class="pictorial">
+    <div class="pictorial-title">👨‍👩‍👧 Family Tree Vocabulary</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">👨</span><span class="pic-esp">padre</span><span class="pic-eng">father</span></div>
+      <div class="pic-item"><span class="pic-emoji">👩</span><span class="pic-esp">madre</span><span class="pic-eng">mother</span></div>
+      <div class="pic-item"><span class="pic-emoji">👦</span><span class="pic-esp">hermano</span><span class="pic-eng">brother</span></div>
+      <div class="pic-item"><span class="pic-emoji">👧</span><span class="pic-esp">hermana</span><span class="pic-eng">sister</span></div>
+      <div class="pic-item"><span class="pic-emoji">👴</span><span class="pic-esp">abuelo</span><span class="pic-eng">grandfather</span></div>
+      <div class="pic-item"><span class="pic-emoji">👵</span><span class="pic-esp">abuela</span><span class="pic-eng">grandmother</span></div>
+      <div class="pic-item"><span class="pic-emoji">👶</span><span class="pic-esp">bebé</span><span class="pic-eng">baby</span></div>
+      <div class="pic-item"><span class="pic-emoji">👫</span><span class="pic-esp">pareja</span><span class="pic-eng">partner/couple</span></div>
+    </div>
+  </div>
+
+  <div class="culture-note"><strong>La familia</strong> is central to Spanish-speaking cultures! You'll often hear <em>mija/mijo</em> (my daughter/son, used affectionately even to non-relatives), and <em>abuelita/abuelito</em> as the loving diminutive for grandparents.</div>
+
+  <div class="section-label">Food & Drinks — Comida y Bebidas</div>
+  <div class="pictorial">
+    <div class="pictorial-title">🍽️ Common Food Vocabulary</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">🍞</span><span class="pic-esp">pan</span><span class="pic-eng">bread</span></div>
+      <div class="pic-item"><span class="pic-emoji">🍚</span><span class="pic-esp">arroz</span><span class="pic-eng">rice</span></div>
+      <div class="pic-item"><span class="pic-emoji">🍖</span><span class="pic-esp">carne</span><span class="pic-eng">meat</span></div>
+      <div class="pic-item"><span class="pic-emoji">🐟</span><span class="pic-esp">pescado</span><span class="pic-eng">fish</span></div>
+      <div class="pic-item"><span class="pic-emoji">🥚</span><span class="pic-esp">huevo</span><span class="pic-eng">egg</span></div>
+      <div class="pic-item"><span class="pic-emoji">🥛</span><span class="pic-esp">leche</span><span class="pic-eng">milk</span></div>
+      <div class="pic-item"><span class="pic-emoji">🍎</span><span class="pic-esp">manzana</span><span class="pic-eng">apple</span></div>
+      <div class="pic-item"><span class="pic-emoji">🍌</span><span class="pic-esp">plátano</span><span class="pic-eng">banana</span></div>
+      <div class="pic-item"><span class="pic-emoji">💧</span><span class="pic-esp">agua</span><span class="pic-eng">water</span></div>
+      <div class="pic-item"><span class="pic-emoji">☕</span><span class="pic-esp">café</span><span class="pic-eng">coffee</span></div>
+      <div class="pic-item"><span class="pic-emoji">🧃</span><span class="pic-esp">jugo</span><span class="pic-eng">juice</span></div>
+      <div class="pic-item"><span class="pic-emoji">🫖</span><span class="pic-esp">té</span><span class="pic-eng">tea</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">At the Restaurant — Formal vs Native</div>
+  <div class="compare-box">
+    <div class="compare-left">
+      <h4>📖 Formal</h4>
+      <div class="phrase-row"><span class="esp-side">Quisiera ordenar</span><span class="eng-side">I would like to order</span></div>
+      <div class="phrase-row"><span class="esp-side">¿Me podría traer...?</span><span class="eng-side">Could you bring me...?</span></div>
+      <div class="phrase-row"><span class="esp-side">La cuenta, por favor</span><span class="eng-side">The check, please</span></div>
+      <div class="phrase-row"><span class="esp-side">Está delicioso</span><span class="eng-side">It is delicious</span></div>
+    </div>
+    <div class="compare-right">
+      <h4>💬 Native</h4>
+      <div class="phrase-row"><span class="esp-side">Me pone / Me da...</span><span class="eng-side">Give me... (ordering)</span></div>
+      <div class="phrase-row"><span class="esp-side">¿Me trae...?</span><span class="eng-side">Can you bring me...?</span></div>
+      <div class="phrase-row"><span class="esp-side">¡La cuenta!</span><span class="eng-side">Check please! (direct)</span></div>
+      <div class="phrase-row"><span class="esp-side">¡Está riquísimo!</span><span class="eng-side">It's super delicious!</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">The Body — El Cuerpo</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">Head</span><span class="esp">la cabeza</span><span class="pron">kah-BEH-sah</span></div>
+      <div class="vocab-card"><span class="eng">Eye(s)</span><span class="esp">el ojo / los ojos</span><span class="pron">OH-hoh</span></div>
+      <div class="vocab-card"><span class="eng">Mouth</span><span class="esp">la boca</span><span class="pron">BOH-kah</span></div>
+      <div class="vocab-card"><span class="eng">Hand</span><span class="esp">la mano</span><span class="pron">MAH-noh</span></div>
+      <div class="vocab-card"><span class="eng">Foot</span><span class="esp">el pie</span><span class="pron">pyeh</span></div>
+      <div class="vocab-card"><span class="eng">Heart</span><span class="esp">el corazón</span><span class="pron">koh-rah-SON</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Around the House — La Casa</div>
+  <div class="pictorial">
+    <div class="pictorial-title">🏠 Rooms & Objects</div>
+    <div class="pic-grid">
+      <div class="pic-item"><span class="pic-emoji">🛏️</span><span class="pic-esp">dormitorio</span><span class="pic-eng">bedroom</span></div>
+      <div class="pic-item"><span class="pic-emoji">🍳</span><span class="pic-esp">cocina</span><span class="pic-eng">kitchen</span></div>
+      <div class="pic-item"><span class="pic-emoji">🛋️</span><span class="pic-esp">sala</span><span class="pic-eng">living room</span></div>
+      <div class="pic-item"><span class="pic-emoji">🚿</span><span class="pic-esp">baño</span><span class="pic-eng">bathroom</span></div>
+      <div class="pic-item"><span class="pic-emoji">🪟</span><span class="pic-esp">ventana</span><span class="pic-eng">window</span></div>
+      <div class="pic-item"><span class="pic-emoji">🚪</span><span class="pic-esp">puerta</span><span class="pic-eng">door</span></div>
+      <div class="pic-item"><span class="pic-emoji">🪑</span><span class="pic-esp">silla</span><span class="pic-eng">chair</span></div>
+      <div class="pic-item"><span class="pic-emoji">🛁</span><span class="pic-esp">bañera</span><span class="pic-eng">bathtub</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Quiz: Everyday Vocabulary</div>
+  <div class="quiz-section" id="q4">
+    <div class="quiz-q">What does "abuela" mean in English?</div>
+    <div class="quiz-options">
+      <button class="q-opt" onclick="checkQ('q4',this,'wrong')">Mother</button>
+      <button class="q-opt" onclick="checkQ('q4',this,'wrong')">Sister</button>
+      <button class="q-opt" onclick="checkQ('q4',this,'correct')">Grandmother</button>
+      <button class="q-opt" onclick="checkQ('q4',this,'wrong')">Daughter</button>
+    </div>
+    <div class="feedback" id="q4-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="showModule(5)">Next: Basic Sentences →</button>
+</div>
+
+<!-- MODULE 5: BASIC SENTENCES & VERBS -->
+<div class="module m5" id="mod5">
+  <div class="module-header">
+    <div class="module-num">5</div>
+    <div>
+      <h2>Basic Sentences & Core Verbs</h2>
+      <p>Build real sentences! Learn SER, ESTAR, TENER, and key action verbs.</p>
+    </div>
+    <span class="time-tag">⏱ ~25 min</span>
+  </div>
+
+  <div class="section-label">Subject Pronouns — Who Is Doing the Action?</div>
+  <div class="card">
+    <div class="compare-box">
+      <div class="compare-left">
+        <h4>📖 Formal</h4>
+        <table style="font-size: 13px; width: 100%;">
+          <tr><td style="padding: 4px 0;">yo</td><td style="color: var(--text-soft);">I</td></tr>
+          <tr><td style="padding: 4px 0;">tú</td><td style="color: var(--text-soft);">you (informal)</td></tr>
+          <tr><td style="padding: 4px 0;">usted</td><td style="color: var(--text-soft);">you (formal)</td></tr>
+          <tr><td style="padding: 4px 0;">él / ella</td><td style="color: var(--text-soft);">he / she</td></tr>
+          <tr><td style="padding: 4px 0;">nosotros/as</td><td style="color: var(--text-soft);">we</td></tr>
+          <tr><td style="padding: 4px 0;">ellos/ellas</td><td style="color: var(--text-soft);">they</td></tr>
+          <tr><td style="padding: 4px 0;">ustedes</td><td style="color: var(--text-soft);">you all</td></tr>
+        </table>
+      </div>
+      <div class="compare-right">
+        <h4>💬 Native Note</h4>
+        <p style="font-size: 13px; color: var(--text-mid); line-height: 1.8;">In Latin America, <strong>ustedes</strong> is used for both formal and informal "you all." In Spain, <strong>vosotros</strong> is used informally for groups. In Argentina, <strong>vos</strong> replaces tú!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">SER vs ESTAR — Both Mean "To Be"!</div>
+  <div class="highlight-box">
+    This is one of the trickiest parts of Spanish. Both words mean "to be" but are used differently. <strong>SER</strong> = permanent traits. <strong>ESTAR</strong> = temporary states or locations.
+  </div>
+
+  <div class="compare-box" style="margin-top: 0.8rem;">
+    <div class="compare-left">
+      <h4>SER — Permanent</h4>
+      <p style="font-size: 13px; color: var(--text-mid); line-height: 1.8;">Identity, origin, personality, profession:<br>Soy colombiana. (I'm Colombian.)<br>Eres inteligente. (You're smart.)<br>Él es médico. (He's a doctor.)</p>
+    </div>
+    <div class="compare-right">
+      <h4>ESTAR — Temporary</h4>
+      <p style="font-size: 13px; color: var(--text-mid); line-height: 1.8;">Location, feeling, condition:<br>Estoy cansada. (I'm tired.)<br>Estás en casa. (You're at home.)<br>Está enfermo. (He's sick.)</p>
+    </div>
+  </div>
+
+  <div class="section-label">SER Conjugation — Present Tense</div>
+  <div class="card">
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>English</th><th>SER form</th></tr>
+      <tr><td>yo</td><td>I am</td><td>soy</td></tr>
+      <tr><td>tú</td><td>you are</td><td>eres</td></tr>
+      <tr><td>él/ella/usted</td><td>he/she/you (formal) is</td><td>es</td></tr>
+      <tr><td>nosotros</td><td>we are</td><td>somos</td></tr>
+      <tr><td>ellos/ustedes</td><td>they/you all are</td><td>son</td></tr>
+    </table>
+  </div>
+
+  <div class="section-label">ESTAR Conjugation — Present Tense</div>
+  <div class="card">
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>English</th><th>ESTAR form</th></tr>
+      <tr><td>yo</td><td>I am</td><td>estoy</td></tr>
+      <tr><td>tú</td><td>you are</td><td>estás</td></tr>
+      <tr><td>él/ella/usted</td><td>he/she/you is</td><td>está</td></tr>
+      <tr><td>nosotros</td><td>we are</td><td>estamos</td></tr>
+      <tr><td>ellos/ustedes</td><td>they/you all are</td><td>están</td></tr>
+    </table>
+  </div>
+
+  <div class="section-label">TENER — "To Have"</div>
+  <div class="card">
+    <p style="font-size: 14px; color: var(--text-mid); margin-bottom: 0.8rem;">TENER is super versatile! It means "to have" but is also used for age and feelings:</p>
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">I have</span><span class="esp">Yo tengo</span></div>
+      <div class="vocab-card"><span class="eng">You have</span><span class="esp">Tú tienes</span></div>
+      <div class="vocab-card"><span class="eng">I'm hungry</span><span class="esp">Tengo hambre</span><span class="native-note">lit. "I have hunger"</span></div>
+      <div class="vocab-card"><span class="eng">I'm thirsty</span><span class="esp">Tengo sed</span><span class="native-note">lit. "I have thirst"</span></div>
+      <div class="vocab-card"><span class="eng">I'm 25 years old</span><span class="esp">Tengo 25 años</span><span class="native-note">lit. "I have 25 years"</span></div>
+      <div class="vocab-card"><span class="eng">I'm scared</span><span class="esp">Tengo miedo</span><span class="native-note">lit. "I have fear"</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Essential Action Verbs</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">to speak</span><span class="esp">hablar</span><span class="pron">ah-BLAR</span></div>
+      <div class="vocab-card"><span class="eng">to eat</span><span class="esp">comer</span><span class="pron">koh-MER</span></div>
+      <div class="vocab-card"><span class="eng">to drink</span><span class="esp">beber / tomar</span><span class="pron"></span></div>
+      <div class="vocab-card"><span class="eng">to go</span><span class="esp">ir</span><span class="pron">eer</span></div>
+      <div class="vocab-card"><span class="eng">to come</span><span class="esp">venir</span><span class="pron">veh-NEER</span></div>
+      <div class="vocab-card"><span class="eng">to want</span><span class="esp">querer</span><span class="pron">keh-RER</span></div>
+      <div class="vocab-card"><span class="eng">to like</span><span class="esp">gustar</span><span class="pron">goos-TAR</span></div>
+      <div class="vocab-card"><span class="eng">to know</span><span class="esp">saber / conocer</span><span class="pron"></span></div>
+    </div>
+    <div class="highlight-box" style="margin-top: 0.8rem;"><strong>Native tip:</strong> "Tomar" is used for drinking in many countries (¡Vamos a tomar algo! = Let's go grab a drink!). "Beber" is more textbook-formal.</div>
+  </div>
+
+  <div class="section-label">Useful Sentence Starters</div>
+  <div class="card">
+    <div class="phrase-row"><span class="esp-side">Quiero...</span><span class="eng-side">I want... (native/direct)</span></div>
+    <div class="phrase-row"><span class="esp-side">Quisiera...</span><span class="eng-side">I would like... (formal/polite)</span></div>
+    <div class="phrase-row"><span class="esp-side">Necesito...</span><span class="eng-side">I need...</span></div>
+    <div class="phrase-row"><span class="esp-side">Me gusta...</span><span class="eng-side">I like... (literally: it pleases me)</span></div>
+    <div class="phrase-row"><span class="esp-side">No entiendo</span><span class="eng-side">I don't understand</span></div>
+    <div class="phrase-row"><span class="esp-side">¿Puede repetir?</span><span class="eng-side">Can you repeat? (formal)</span></div>
+    <div class="phrase-row"><span class="esp-side">¿Cómo se dice...?</span><span class="eng-side">How do you say...?</span></div>
+    <div class="phrase-row"><span class="esp-side">Habla más despacio</span><span class="eng-side">Speak more slowly</span></div>
+  </div>
+
+  <div class="section-label">Quiz: Ser or Estar?</div>
+  <div class="quiz-section" id="q5">
+    <div class="quiz-q">Which verb do you use to say: "I am from Spain" (origin)?</div>
+    <div class="quiz-options">
+      <button class="q-opt" onclick="checkQ('q5',this,'correct')">SER → Soy de España</button>
+      <button class="q-opt" onclick="checkQ('q5',this,'wrong')">ESTAR → Estoy de España</button>
+      <button class="q-opt" onclick="checkQ('q5',this,'wrong')">TENER → Tengo de España</button>
+      <button class="q-opt" onclick="checkQ('q5',this,'wrong')">IR → Voy de España</button>
+    </div>
+    <div class="feedback" id="q5-fb"></div>
+  </div>
+
+  <button class="next-btn" onclick="showModule(6)">Next: Real Conversations →</button>
+</div>
+
+<!-- MODULE 6: CONVERSATIONS -->
+<div class="module m6" id="mod6">
+  <div class="module-header">
+    <div class="module-num">6</div>
+    <div>
+      <h2>Real Conversations</h2>
+      <p>Put it all together! Navigate real-life Spanish scenarios with confidence.</p>
+    </div>
+    <span class="time-tag">⏱ ~30 min</span>
+  </div>
+
+  <div class="section-label">Scenario 1: At the Market / Shop</div>
+  <div class="scenario-box">
+    <div class="scenario-title">🛒 Buying Something</div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">Customer</div>Hola, ¿cuánto cuesta esto? <em style="color: var(--text-soft); font-size: 12px;">(Hi, how much does this cost?)</em></div>
+    <div class="speech-bubble sp-b" style="margin-left: 24px;"><div class="speaker" style="color: #e8a0b0;">Seller</div>Cuesta veinte pesos. <em style="color: var(--text-soft); font-size: 12px;">(It costs twenty pesos.)</em></div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">Customer</div>¿Tiene algo más barato? <em style="color: var(--text-soft); font-size: 12px;">(Do you have something cheaper?)</em></div>
+    <div class="speech-bubble" style="margin-left: 24px;"><div class="speaker" style="color: #e8a0b0;">Seller</div>Sí, este cuesta quince. <em style="color: var(--text-soft); font-size: 12px;">(Yes, this one costs fifteen.)</em></div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">Customer</div>¡Perfecto! Me lo llevo. <em style="color: var(--text-soft); font-size: 12px;">(Perfect! I'll take it.)</em></div>
+  </div>
+
+  <div class="compare-box" style="margin-bottom: 1rem;">
+    <div class="compare-left">
+      <h4>📖 Formal Shopping</h4>
+      <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¿Cuánto cuesta?</span><span class="eng-side">How much is it?</span></div>
+      <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¿Me podría mostrar...?</span><span class="eng-side">Could you show me...?</span></div>
+      <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¿Aceptan tarjeta?</span><span class="eng-side">Do you accept cards?</span></div>
+    </div>
+    <div class="compare-right">
+      <h4>💬 Native Shopping</h4>
+      <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¿A cómo está?</span><span class="eng-side">How much is it? (native)</span></div>
+      <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¿Me lo puede dejar en...?</span><span class="eng-side">Can you give it to me for...?</span></div>
+      <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¿Con tarjeta o efectivo?</span><span class="eng-side">Card or cash?</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Scenario 2: Getting Directions</div>
+  <div class="scenario-box">
+    <div class="scenario-title">📍 Asking for Directions</div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">You</div>Perdona, ¿dónde está el banco? <em style="color: var(--text-soft); font-size: 12px;">(Excuse me, where is the bank?)</em></div>
+    <div class="speech-bubble" style="margin-left: 24px;"><div class="speaker" style="color: #e8a0b0;">Local</div>Sigue todo recto y gira a la derecha. <em style="color: var(--text-soft); font-size: 12px;">(Go straight and turn right.)</em></div>
+    <div class="speech-bubble sp-a"><div class="speaker" style="color: #b09dd6;">You</div>¿Está lejos de aquí? <em style="color: var(--text-soft); font-size: 12px;">(Is it far from here?)</em></div>
+    <div class="speech-bubble" style="margin-left: 24px;"><div class="speaker" style="color: #e8a0b0;">Local</div>No, está a dos minutos caminando. <em style="color: var(--text-soft); font-size: 12px;">(No, it's two minutes walking.)</em></div>
+  </div>
+
+  <div class="card">
+    <h3>Key Direction Words</h3>
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">right</span><span class="esp">la derecha</span></div>
+      <div class="vocab-card"><span class="eng">left</span><span class="esp">la izquierda</span></div>
+      <div class="vocab-card"><span class="eng">straight ahead</span><span class="esp">todo recto</span></div>
+      <div class="vocab-card"><span class="eng">near</span><span class="esp">cerca</span></div>
+      <div class="vocab-card"><span class="eng">far</span><span class="esp">lejos</span></div>
+      <div class="vocab-card"><span class="eng">next to</span><span class="esp">al lado de</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Scenario 3: Talking About Yourself</div>
+  <div class="card">
+    <h3>Your Personal Introduction Script</h3>
+    <div class="scenario-box" style="margin-top: 0.5rem;">
+      <div class="scenario-title">🌸 Template — Fill in with Your Details</div>
+      <p style="font-size: 14px; color: var(--text-mid); line-height: 2;">
+        <strong>Hola, me llamo ___.</strong> (Hello, my name is ___)<br>
+        <strong>Soy de ___.</strong> (I'm from ___)<br>
+        <strong>Tengo ___ años.</strong> (I'm ___ years old)<br>
+        <strong>Estudio / Trabajo en ___.</strong> (I study/work at ___)<br>
+        <strong>Me gusta ___ y ___.</strong> (I like ___ and ___)<br>
+        <strong>Estoy aprendiendo español.</strong> (I'm learning Spanish)<br>
+        <strong>¡Encantada de conocerte!</strong> (So nice to meet you! — said by a woman)
+      </p>
+    </div>
+  </div>
+
+  <div class="section-label">Essential Polite Phrases</div>
+  <div class="card">
+    <div class="compare-box">
+      <div class="compare-left">
+        <h4>📖 Formal</h4>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">Por favor</span><span class="eng-side">Please</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">Gracias</span><span class="eng-side">Thank you</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">De nada</span><span class="eng-side">You're welcome</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">Disculpe</span><span class="eng-side">Excuse me (formal)</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">Lo siento mucho</span><span class="eng-side">I'm very sorry</span></div>
+      </div>
+      <div class="compare-right">
+        <h4>💬 Native</h4>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¡Gracias!</span><span class="eng-side">Thanks!</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¡Muchas gracias!</span><span class="eng-side">Thanks a lot!</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¡Con mucho gusto!</span><span class="eng-side">With pleasure!</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">Perdona / Oye</span><span class="eng-side">Hey / Excuse me (casual)</span></div>
+        <div class="phrase-row" style="font-size: 13px;"><span class="esp-side">¡Qué pena!</span><span class="eng-side">What a shame! / So sorry!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Bonus: Fun Native Expressions</div>
+  <div class="card">
+    <div class="vocab-grid">
+      <div class="vocab-card"><span class="eng">Cool! / Awesome!</span><span class="esp">¡Qué chévere!</span><span class="pron">Venezuela/Colombia</span></div>
+      <div class="vocab-card"><span class="eng">Cool! (Mexico)</span><span class="esp">¡Qué padre!</span><span class="pron">lit. "how father!"</span></div>
+      <div class="vocab-card"><span class="eng">Let's go!</span><span class="esp">¡Vamos!</span><span class="pron">VAH-mos</span></div>
+      <div class="vocab-card"><span class="eng">Of course!</span><span class="esp">¡Claro que sí!</span><span class="pron">KLA-roh</span></div>
+      <div class="vocab-card"><span class="eng">I swear! (really!)</span><span class="esp">¡En serio!</span><span class="pron">en-SEHR-yo</span></div>
+      <div class="vocab-card"><span class="eng">No problem</span><span class="esp">No hay problema</span><span class="pron">noh eye pro-BLEH-mah</span></div>
+    </div>
+  </div>
+
+  <div class="culture-note">Spanish varies by country! <strong>¡Qué chévere!</strong> is Venezuelan/Colombian, <strong>¡Qué padre!</strong> is Mexican, <strong>¡Qué guay!</strong> is Spanish. Same language, many flavors — embrace them all!</div>
+
+  <div class="section-label">Final Quiz!</div>
+  <div class="quiz-section" id="q6">
+    <div class="quiz-q">How would a woman introduce herself and say she's learning Spanish?</div>
+    <div class="quiz-options">
+      <button class="q-opt" onclick="checkQ('q6',this,'wrong')">Soy estudiante de francés</button>
+      <button class="q-opt" onclick="checkQ('q6',this,'correct')">Estoy aprendiendo español. ¡Encantada!</button>
+      <button class="q-opt" onclick="checkQ('q6',this,'wrong')">Tengo español en la escuela</button>
+      <button class="q-opt" onclick="checkQ('q6',this,'wrong')">Soy profesora de español</button>
+    </div>
+    <div class="feedback" id="q6-fb"></div>
+  </div>
+
+  <div id="completionSection" style="display:none;">
+    <div class="done-screen">
+      <span class="medal">🌸</span>
+      <h2>¡Felicidades! You Did It!</h2>
+      <p>You've completed your 2-hour Spanish Basics course! You now know the alphabet, greetings, numbers, colors, everyday vocabulary, core grammar, and real conversation skills — in both formal and native Spanish.</p>
+      <div class="score-circle" id="scoreCircle">100%</div>
+      <p style="margin-top: 1rem;"><strong>Your next steps:</strong> Practice daily greetings, watch Spanish telenovelas, listen to reggaeton and try to follow the lyrics, and find a language partner on apps like Tandem or HelloTalk.</p>
+      <p style="margin-top: 0.8rem; color: var(--lilac-mid); font-weight: 700; font-size: 1.1rem;">¡Tú puedes hacerlo! You can do it! 💜</p>
+    </div>
+  </div>
+
+  <button class="next-btn" onclick="completeCourse()" id="finishBtn">Finish Course & Get Your Badge! 🌸</button>
+</div>
+
+</div>
+
+<script>
+let completed = {};
+let quizScores = {};
+
+function showModule(n) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.getElementById('mod' + n).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b, i) => {
+    b.classList.remove('active');
+    if (i === n - 1) b.classList.add('active');
+  });
+  document.getElementById('progress').style.width = (n / 6 * 100) + '%';
+  window.scrollTo(0, 0);
+}
+
+function checkQ(qid, btn, type) {
+  const section = document.getElementById(qid);
+  const opts = section.querySelectorAll('.q-opt');
+  opts.forEach(o => { o.disabled = true; });
+
+  const fb = document.getElementById(qid + '-fb');
+  if (type === 'correct') {
+    btn.classList.add('correct');
+    fb.textContent = '✓ ¡Correcto! Excellent work!';
+    fb.className = 'feedback good';
+    quizScores[qid] = 1;
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes("'correct'")) o.classList.add('correct');
+    });
+    fb.textContent = '✗ Not quite — see the correct answer highlighted above.';
+    fb.className = 'feedback bad';
+    quizScores[qid] = 0;
+  }
+}
+
+function completeCourse() {
+  document.getElementById('completionSection').style.display = 'block';
+  document.getElementById('finishBtn').style.display = 'none';
+  const total = Object.values(quizScores).length;
+  const correct = Object.values(quizScores).filter(v => v === 1).length;
+  const pct = total > 0 ? Math.round(correct / 6 * 100) : 100;
+  document.getElementById('scoreCircle').textContent = pct + '%';
+  document.getElementById('progress').style.width = '100%';
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.add('done'));
+}
+</script>

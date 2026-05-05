@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Patrones! — Spanish Word Patterns, Cognates & Sentence Structure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#f0e8ff;--lil-m:#a98fd4;--lil-d:#6e48b8;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#b84d6e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#2f7ab8;
+  --grn:#a8e6cf;--grn-l:#e6f9f1;--grn-m:#52c496;--grn-d:#1a7a50;
+  --gold:#f5c842;--amber:#fff8e6;--cream:#fefcf8;
+  --tx:#1a1028;--tx-m:#4a3660;--tx-s:#8a7a9a;
+  --bdr:rgba(200,180,227,.22);--sh:0 4px 32px rgba(120,80,180,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--tx);}
+
+/* ═══ HERO ═══ */
+.hero{background:linear-gradient(145deg,#cdb5f0 0%,#f5ccd8 40%,#a8d8f5 100%);padding:3.8rem 2rem 3.2rem;text-align:center;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;opacity:.09;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.6);border-radius:100px;padding:5px 20px;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:1rem;position:relative;z-index:1;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5.5vw,3.6rem);color:#fff;text-shadow:0 3px 24px rgba(70,20,120,.2);line-height:1.1;margin-bottom:.5rem;position:relative;z-index:1;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.92);max-width:600px;margin:.5rem auto 1.5rem;line-height:1.65;position:relative;z-index:1;}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.4rem;position:relative;z-index:1;}
+.hp{background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.44);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;color:#fff;display:flex;align-items:center;gap:4px;}
+.prog-bg{background:rgba(255,255,255,.2);border-radius:100px;height:6px;max-width:700px;width:100%;overflow:hidden;margin:0 auto;position:relative;z-index:1;}
+.prog-fill{height:100%;background:rgba(255,255,255,.85);border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1);width:9%;}
+
+/* ═══ NAV ═══ */
+.tnav{display:flex;gap:4px;padding:.8rem 1.2rem;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);flex-wrap:wrap;position:sticky;top:0;z-index:300;}
+.nb{padding:5px 11px;border-radius:100px;border:1.5px solid var(--lil-m);background:transparent;color:var(--tx-m);font-family:'Nunito',sans-serif;font-size:10.5px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+/* ═══ LAYOUT ═══ */
+.pg{padding:2rem 1.5rem;max-width:980px;margin:0 auto;}
+.mod{display:none;animation:fu .4s ease;}
+.mod.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ MODULE HEADER ═══ */
+.mhd{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;padding:1.5rem 1.7rem;background:#fff;border-radius:22px;border:1px solid var(--bdr);box-shadow:var(--sh);position:relative;overflow:hidden;}
+.mhd::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:22px 0 0 22px;}
+.m1 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--pnk-m));}
+.m2 .mhd::before{background:linear-gradient(180deg,var(--pnk-m),var(--blu-m));}
+.m3 .mhd::before{background:linear-gradient(180deg,var(--blu-m),var(--lil-m));}
+.m4 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--grn-m));}
+.m5 .mhd::before{background:linear-gradient(180deg,var(--grn-m),var(--pnk-m));}
+.m6 .mhd::before{background:linear-gradient(180deg,var(--pnk-m),var(--blu-m));}
+.m7 .mhd::before{background:linear-gradient(180deg,var(--blu-m),var(--lil-m));}
+.m8 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--pnk-m));}
+.m9 .mhd::before{background:linear-gradient(180deg,var(--pnk-m),var(--grn-m));}
+.m10 .mhd::before{background:linear-gradient(180deg,var(--grn-m),var(--lil-m));}
+.m11 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--pnk-m));}
+.micon{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.75rem;flex-shrink:0;margin-left:6px;}
+.mhd-info h2{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--tx);line-height:1.2;}
+.mhd-info p{font-size:13px;color:var(--tx-s);margin-top:4px;line-height:1.5;}
+.mmeta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ltag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+/* ═══ SECTION LABEL ═══ */
+.sl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx-s);margin:2rem 0 .85rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* ═══ SENTENCE DIAGRAM (SVG) ═══ */
+.illus{border-radius:18px;overflow:hidden;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);}
+
+/* ═══ COGNATE CARD ═══ */
+.cog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:.5rem 0 1.2rem;}
+.cog{background:#fff;border-radius:15px;padding:1rem 1.1rem;border:1px solid var(--bdr);box-shadow:var(--sh);display:flex;flex-direction:column;gap:3px;transition:transform .2s;}
+.cog:hover{transform:translateY(-2px);}
+.cog-en{font-size:1rem;font-weight:800;color:var(--tx);}
+.cog-es{font-size:1rem;font-weight:800;color:var(--lil-d);}
+.cog-arrow{font-size:1.1rem;color:var(--pnk-m);text-align:center;line-height:1;}
+.cog-type{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:2px 9px;font-size:10px;font-weight:700;margin-top:2px;}
+.cog-note{font-size:11px;color:var(--tx-s);margin-top:2px;}
+.cog-diff{display:inline-block;background:var(--pnk-l);color:var(--pnk-d);border-radius:100px;padding:2px 9px;font-size:10px;font-weight:700;margin-top:2px;}
+
+/* ═══ PATTERN CARD ═══ */
+.pattern-box{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:18px;padding:1.4rem 1.5rem;margin:.8rem 0 1.2rem;border:1px solid rgba(200,180,227,.3);}
+.pattern-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--lil-d);margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem;}
+.pattern-rule{font-size:13.5px;color:var(--tx-m);margin-bottom:.8rem;line-height:1.7;}
+.pattern-rule strong{color:var(--tx);}
+.pattern-examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;}
+.pe-card{background:#fff;border-radius:11px;padding:.75rem .85rem;border:1px solid rgba(200,180,227,.2);}
+.pe-card .en{font-size:11px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+.pe-card .es{font-size:1rem;font-weight:800;color:var(--lil-d);margin-top:2px;display:block;}
+.pe-card .pr{font-size:10.5px;color:var(--blu-d);font-style:italic;margin-top:1px;display:block;}
+
+/* ═══ SENTENCE BLOCKS ═══ */
+.sent-builder{background:#fff;border-radius:18px;border:1px solid var(--bdr);padding:1.4rem 1.6rem;margin:.8rem 0 1.2rem;box-shadow:var(--sh);}
+.sent-builder h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--tx);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;}
+.sent-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.6rem 0;padding:.6rem;background:var(--cream);border-radius:10px;}
+.sblk{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:800;line-height:1.2;text-align:center;}
+.sblk.sub{background:var(--lil-l);color:var(--lil-d);border:1.5px solid rgba(169,143,212,.4);}
+.sblk.vrb{background:var(--pnk-l);color:var(--pnk-d);border:1.5px solid rgba(224,145,168,.4);}
+.sblk.obj{background:var(--blu-l);color:var(--blu-d);border:1.5px solid rgba(125,184,224,.4);}
+.sblk.adj{background:var(--grn-l);color:var(--grn-d);border:1.5px solid rgba(82,196,150,.4);}
+.sblk.adv{background:var(--amber);color:#a06818;border:1.5px solid rgba(200,150,80,.4);}
+.sblk.art{background:#f0f0ff;color:#555;border:1.5px solid #ddd;}
+.sblk.prep{background:#fff5e6;color:#c4600a;border:1.5px solid rgba(200,120,80,.4);}
+.sblk.eq{background:transparent;color:var(--tx-s);font-weight:400;font-size:1rem;border:none;padding:0 4px;}
+.sent-label{font-size:10.5px;font-weight:700;color:var(--tx-s);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.sent-trans{font-size:13px;color:var(--tx-s);font-style:italic;margin-top:4px;padding:0 8px;}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--bdr);}
+.lg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--tx-s);}
+.lg-dot{width:12px;height:12px;border-radius:3px;}
+
+/* ═══ VOCAB TABLE ═══ */
+.tw{overflow-x:auto;margin:.5rem 0 1.1rem;}
+.vt{width:100%;border-collapse:collapse;font-size:13.5px;}
+.vt th{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);padding:9px 13px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.vt td{padding:9px 13px;border-bottom:1px solid rgba(200,180,227,.18);color:var(--tx);vertical-align:top;}
+.vt td.hil{font-weight:800;color:var(--lil-d);}
+.vt td.pc2{color:var(--blu-d);font-style:italic;font-size:12px;}
+.vt td.nt{color:var(--pnk-d);font-size:12px;font-weight:700;}
+.vt td.grn{color:var(--grn-d);font-weight:700;font-size:12px;}
+.vt tr:nth-child(even) td{background:rgba(237,228,248,.22);}
+.vt tr:last-child td{border-bottom:none;}
+
+/* ═══ HIGHLIGHT / PRON / CULTURE / TIP ═══ */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 13px 13px 0;padding:.9rem 1.1rem;margin:.7rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+.hl.g{background:linear-gradient(135deg,var(--grn-l),var(--blu-l));border-left-color:var(--grn-m);}
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(122,160,220,.25);}
+.plbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:5px;}
+.plbl::before{content:'🔊';}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:#fff;border:1px solid var(--blu-l);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.tip{background:linear-gradient(135deg,var(--amber),#fff9e0);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.3);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.tip::before{content:'💡 TIP: ';font-weight:800;color:#a06818;}
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 ';font-size:.95rem;}
+.warn{background:linear-gradient(135deg,#fff0f0,#fce8ed);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(224,145,168,.4);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.warn::before{content:'⚠️ FALSE FRIEND: ';font-weight:800;color:var(--pnk-d);}
+.next-step{background:linear-gradient(135deg,var(--grn-l),var(--blu-l));border-radius:14px;padding:1.1rem 1.3rem;margin:.7rem 0;border:1px solid rgba(82,196,150,.3);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.next-step::before{content:'🚀 NEXT STEP: ';font-weight:800;color:var(--grn-d);}
+
+/* ═══ PICTORIAL ═══ */
+.pic-board{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l) 50%,var(--blu-l));border-radius:18px;padding:1.3rem;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);}
+.pic-title{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--lil-d);margin-bottom:.9rem;}
+.pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;}
+.pc2{background:#fff;border-radius:13px;padding:.75rem .4rem;text-align:center;border:1px solid rgba(200,180,227,.18);transition:transform .2s;cursor:default;}
+.pc2:hover{transform:translateY(-2px);}
+.pc2-em{font-size:1.8rem;display:block;margin-bottom:4px;line-height:1;}
+.pc2-es{font-size:11.5px;font-weight:800;color:var(--tx);display:block;}
+.pc2-en{font-size:10px;color:var(--tx-s);display:block;margin-top:1px;}
+.pc2-pr{font-size:9.5px;color:var(--blu-d);font-style:italic;display:block;margin-top:1px;}
+
+/* ═══ COMPARE ═══ */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.28);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.28);}
+.cl h4{color:var(--lil-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cr h4{color:var(--pnk-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cl p,.cr p{font-size:13px;color:var(--tx-m);line-height:1.7;}
+
+/* ═══ PRACTICE BLOCK ═══ */
+.practice{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-radius:14px;padding:1.2rem 1.4rem;margin:.8rem 0;}
+.prac-title{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--pnk-d);margin-bottom:.7rem;}
+.prac-item{padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.3);font-size:13.5px;color:var(--tx-m);display:flex;gap:8px;align-items:flex-start;line-height:1.6;}
+.prac-item:last-child{border-bottom:none;}
+.prac-item::before{content:'✏️';font-size:.8rem;flex-shrink:0;margin-top:2px;}
+
+/* ═══ QUIZ ═══ */
+.qc{background:#fff;border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.3rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.qbdg{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:800;margin-bottom:.8rem;}
+.qq{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a5c38;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#9c2e4e;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:700;min-height:20px;}
+.qfb.y{color:#1a5c38;}.qfb.n{color:#9c2e4e;}
+
+/* ═══ NEXT BTN ═══ */
+.nxt{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blu-m),var(--lil-m));color:#fff;border:none;border-radius:100px;padding:13px 30px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:2rem;transition:all .25s;box-shadow:0 4px 20px rgba(130,90,190,.22);}
+.nxt:hover{transform:translateY(-2px);box-shadow:0 7px 24px rgba(130,90,190,.32);}
+
+/* ═══ ROAD MAP ═══ */
+.roadmap{background:#fff;border-radius:18px;border:1px solid var(--bdr);padding:1.5rem;margin:.8rem 0 1.2rem;box-shadow:var(--sh);}
+.roadmap h4{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--tx);margin-bottom:1rem;}
+.rm-item{display:flex;align-items:flex-start;gap:.9rem;padding:.8rem 0;border-bottom:1px dashed var(--bdr);}
+.rm-item:last-child{border-bottom:none;}
+.rm-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;flex-shrink:0;}
+.rm-info h5{font-size:13.5px;font-weight:800;color:var(--tx);margin-bottom:2px;}
+.rm-info p{font-size:12.5px;color:var(--tx-s);line-height:1.55;}
+.rm-time{font-size:10.5px;color:var(--blu-d);font-weight:700;white-space:nowrap;margin-top:2px;}
+
+/* ═══ COMPLETION ═══ */
+.done{text-align:center;padding:3rem 1.5rem 2rem;animation:fu .5s ease;}
+.done .trophy{font-size:4.5rem;display:block;margin-bottom:.5rem;}
+.done h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--tx);margin:.5rem 0;}
+.done p{font-size:15px;color:var(--tx-m);line-height:1.75;max-width:560px;margin:0 auto;}
+.score-ring{width:115px;height:115px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;color:#fff;margin:1.5rem auto;box-shadow:0 8px 32px rgba(169,143,212,.45);}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+
+/* ═══ BIG COUNTER ═══ */
+.big-stat{text-align:center;padding:1.2rem;background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:16px;border:1px solid rgba(200,180,227,.3);}
+.big-stat .number{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--lil-d);line-height:1;}
+.big-stat .label{font-size:12px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+
+/* ═══ SUFFIX/PREFIX CARD ═══ */
+.affix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:9px;margin:.5rem 0 1rem;}
+.affix{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.9rem 1rem;border:1px solid rgba(200,180,227,.2);transition:transform .2s;}
+.affix:hover{transform:translateY(-2px);}
+.affix-en{font-size:10px;color:var(--tx-s);font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.affix-fix{font-size:1.1rem;font-weight:800;color:var(--lil-d);margin:2px 0;display:block;}
+.affix-mean{font-size:12px;color:var(--tx-m);display:block;}
+.affix-ex{font-size:11px;color:var(--blu-d);font-style:italic;margin-top:3px;display:block;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:640px){
+  .cmp,.qo{grid-template-columns:1fr;}
+  .mhd{flex-wrap:wrap;}
+  .mmeta{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <svg class="hero-bg" viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="80" r="150" fill="#c8b4e3"/>
+    <circle cx="1100" cy="260" r="120" fill="#f2c4ce"/>
+    <circle cx="600" cy="30" r="90" fill="#b8d8f0"/>
+    <circle cx="280" cy="300" r="70" fill="#a8e6cf"/>
+    <circle cx="900" cy="80" r="80" fill="#e091a8"/>
+    <rect x="800" y="200" width="60" height="60" rx="12" fill="#c8b4e3" transform="rotate(25 830 230)"/>
+    <rect x="150" y="220" width="50" height="50" rx="10" fill="#7db8e0" transform="rotate(-18 175 245)"/>
+    <rect x="500" y="260" width="45" height="45" rx="10" fill="#f5c842" transform="rotate(10 522 282)"/>
+  </svg>
+  <div class="hero-badge">🧠 6-Hour Mastery Course — Patterns · Cognates · Sentence Structure</div>
+  <h1>¡Patrones!<br><em>Spanish Wording Patterns, Cognates &amp; Sentence Structure</em></h1>
+  <p class="hero-sub">Unlock Spanish vocabulary by the hundreds using patterns, recognise thousands of words from English, and build real sentences from day one — the systematic approach to fluency.</p>
+  <div class="hero-pills">
+    <span class="hp">📚 11 Modules</span>
+    <span class="hp">⏱ ~6 Hours</span>
+    <span class="hp">🔗 1000+ Cognates</span>
+    <span class="hp">🏗 Sentence Structure</span>
+    <span class="hp">🔤 Word Patterns</span>
+    <span class="hp">🚀 Next Steps Guide</span>
+    <span class="hp">🎨 Illustrated</span>
+  </div>
+  <div class="prog-bg"><div class="prog-fill" id="prog"></div></div>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · Why Patterns</button>
+  <button class="nb" onclick="go(2)">2 · Sentence Structure</button>
+  <button class="nb" onclick="go(3)">3 · Noun Patterns</button>
+  <button class="nb" onclick="go(4)">4 · Verb Patterns</button>
+  <button class="nb" onclick="go(5)">5 · Adjective Patterns</button>
+  <button class="nb" onclick="go(6)">6 · -tion/-ción Cognates</button>
+  <button class="nb" onclick="go(7)">7 · -al/-ous/-ful Cognates</button>
+  <button class="nb" onclick="go(8)">8 · False Friends ⚠️</button>
+  <button class="nb" onclick="go(9)">9 · Prefix Patterns</button>
+  <button class="nb" onclick="go(10)">10 · Advanced Patterns</button>
+  <button class="nb" onclick="go(11)">11 · Your Roadmap</button>
+</div>
+
+<div class="pg">
+
+<!-- ══════════════════════ MODULE 1 ══════════════════════ -->
+<div class="mod m1 active" id="mod1">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">🧠</div>
+    <div class="mhd-info">
+      <h2>Módulo 1: Why Patterns Are Your Superpower</h2>
+      <p>Understand the relationship between English and Spanish — why you already know more Spanish than you think, and how patterns multiply your vocabulary exponentially.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Foundation</span>
+    </div>
+  </div>
+
+  <div class="sl">The English–Spanish Connection — A 1,000-Year Story</div>
+
+  <!-- SVG Language Tree Illustration -->
+  <div class="illus">
+    <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#f5f0ff,#fff5f8,#eef7ff);">
+      <rect x="0" y="0" width="900" height="32" fill="rgba(169,143,212,.12)"/>
+      <text x="450" y="21" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🌳 The Language Family Tree — Why English &amp; Spanish Are Cousins</text>
+      <!-- Proto-Indo-European root -->
+      <rect x="355" y="42" width="190" height="36" rx="10" fill="#e8ddf8" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="450" y="65" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">Proto-Indo-European</text>
+      <!-- Line down -->
+      <line x1="450" y1="78" x2="450" y2="105" stroke="#c8b4e3" stroke-width="2"/>
+      <!-- Latin node -->
+      <rect x="355" y="105" width="190" height="36" rx="10" fill="#fce8ed" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="450" y="128" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">LATIN (Rome 27BC–476AD)</text>
+      <!-- Lines to Spanish and Norman French -->
+      <line x1="300" y1="141" x2="200" y2="175" stroke="#c8b4e3" stroke-width="2"/>
+      <line x1="500" y1="141" x2="550" y2="175" stroke="#c8b4e3" stroke-width="2"/>
+      <!-- Norman French -->
+      <rect x="460" y="175" width="185" height="36" rx="10" fill="#dceefa" stroke="#7db8e0" stroke-width="1.5"/>
+      <text x="552" y="195" text-anchor="middle" font-size="11" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">Norman French (1066)</text>
+      <text x="552" y="208" text-anchor="middle" font-size="9.5" fill="#2f7ab8" font-family="Nunito,Arial">invaded England → mixed with Anglo-Saxon</text>
+      <!-- Spanish node -->
+      <rect x="100" y="175" width="190" height="36" rx="10" fill="#d5f5e3" stroke="#52c496" stroke-width="1.5"/>
+      <text x="195" y="198" text-anchor="middle" font-size="12" fill="#1a7a50" font-weight="bold" font-family="Nunito,Arial">SPANISH 🇪🇸</text>
+      <text x="195" y="211" text-anchor="middle" font-size="9.5" fill="#1a7a50" font-family="Nunito,Arial">Direct Latin descendant</text>
+      <!-- English node -->
+      <line x1="630" y1="211" x2="720" y2="240" stroke="#c8b4e3" stroke-width="2"/>
+      <rect x="650" y="240" width="200" height="36" rx="10" fill="#fff9e6" stroke="#f5c842" stroke-width="1.5"/>
+      <text x="750" y="263" text-anchor="middle" font-size="12" fill="#a06818" font-weight="bold" font-family="Nunito,Arial">ENGLISH 🇬🇧</text>
+      <text x="750" y="276" text-anchor="middle" font-size="9" fill="#a06818" font-family="Nunito,Arial">60% vocabulary from Latin/French!</text>
+      <!-- Connection arrow -->
+      <line x1="290" y1="193" x2="650" y2="258" stroke="#e091a8" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="450" y="248" text-anchor="middle" font-size="10" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">~10,000+ shared words!</text>
+    </svg>
+  </div>
+
+  <div class="hl b"><strong>The incredible truth:</strong> Because English absorbed massive amounts of Latin and French vocabulary (from the 1066 Norman invasion), and Spanish is a direct descendant of Latin, English and Spanish share over <strong>10,000 cognate words</strong> — words that look similar AND mean the same thing. If you speak English, you already have a huge Spanish vocabulary, you just don't know it yet.</div>
+
+  <div class="sl">How Many Words Do You Know Right Now? — A Demonstration</div>
+
+  <div class="sent-builder">
+    <h4>🎯 Try Reading These Spanish Sentences — Without Any Study</h4>
+    <div style="margin:.5rem 0 1rem;">
+      <div class="sent-label">Sentence 1:</div>
+      <div class="sent-row">
+        <span class="sblk sub">La</span>
+        <span class="sblk sub">familia</span>
+        <span class="sblk vrb">celebra</span>
+        <span class="sblk adj">una</span>
+        <span class="sblk obj">ocasión</span>
+        <span class="sblk adj">especial</span>
+        <span class="sblk adv">con</span>
+        <span class="sblk obj">música</span>
+        <span class="sblk adv">y</span>
+        <span class="sblk obj">danza</span>
+      </div>
+      <div class="sent-trans">The family celebrates a special occasion with music and dance.</div>
+    </div>
+    <div style="margin:.5rem 0 1rem;">
+      <div class="sent-label">Sentence 2:</div>
+      <div class="sent-row">
+        <span class="sblk sub">La</span>
+        <span class="sblk sub">universidad</span>
+        <span class="sblk vrb">ofrece</span>
+        <span class="sblk obj">programas</span>
+        <span class="sblk adj">de</span>
+        <span class="sblk obj">ciencias</span>
+        <span class="sblk adv">y</span>
+        <span class="sblk obj">artes</span>
+      </div>
+      <div class="sent-trans">The university offers programmes of sciences and arts.</div>
+    </div>
+    <div style="margin:.5rem 0 1rem;">
+      <div class="sent-label">Sentence 3:</div>
+      <div class="sent-row">
+        <span class="sblk sub">El</span>
+        <span class="sblk sub">hospital</span>
+        <span class="sblk vrb">necesita</span>
+        <span class="sblk obj">voluntarios</span>
+        <span class="sblk adj">para</span>
+        <span class="sblk obj">actividades</span>
+        <span class="sblk adj">sociales</span>
+      </div>
+      <div class="sent-trans">The hospital needs volunteers for social activities.</div>
+    </div>
+    <div class="hl g" style="margin-top:.8rem;"><strong>You could read those!</strong> familia, celebra, ocasión, especial, música, danza, universidad, programas, ciencias, artes, hospital, necesita, voluntarios, actividades, sociales — ALL are cognates. You recognised them immediately because of their shared Latin origin.</div>
+  </div>
+
+  <div class="sl">The Six Pattern Categories We'll Master</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Pattern Type</th><th>English → Spanish Rule</th><th>Examples</th><th>Words Unlocked</th></tr>
+      <tr><td class="hil">-tion → -ción</td><td>Most English -tion words become -ción</td><td class="pc2">nation→nación · education→educación</td><td class="grn">~2,000+ words</td></tr>
+      <tr><td class="hil">-ty → -dad/-tad</td><td>English -ty abstract nouns</td><td class="pc2">liberty→libertad · university→universidad</td><td class="grn">~800 words</td></tr>
+      <tr><td class="hil">-al → -al</td><td>English -al adjectives (identical!)</td><td class="pc2">natural→natural · total→total</td><td class="grn">~500 words</td></tr>
+      <tr><td class="hil">-ous → -oso/-osa</td><td>English -ous adjectives</td><td class="pc2">famous→famoso · curious→curioso</td><td class="grn">~600 words</td></tr>
+      <tr><td class="hil">-ist → -ista</td><td>Person + profession words</td><td class="pc2">artist→artista · tourist→turista</td><td class="grn">~400 words</td></tr>
+      <tr><td class="hil">-ment → -mento/-mente</td><td>Abstract nouns / manner adverbs</td><td class="pc2">moment→momento · perfectly→perfectamente</td><td class="grn">~500 words</td></tr>
+    </table>
+  </div>
+
+  <div class="tip">The single most powerful thing you can do as an English speaker learning Spanish: <strong>look for the pattern first, not the individual word.</strong> When you see an unknown Spanish word, ask: does this look like an English word? What pattern does it follow? 80% of the time, you can guess the meaning accurately!</div>
+
+  <div class="qc" id="q1">
+    <div class="qbdg">Module 1 Quiz</div>
+    <div class="qq">What is the most important reason English speakers have an advantage learning Spanish vocabulary?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">English and Spanish have the same grammar rules</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">Both languages share 10,000+ cognates from their shared Latin and French roots</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Spanish uses the same alphabet with minor additions</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Many Spanish words were borrowed directly from English</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(2)">Next: Sentence Structure →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 2 ══════════════════════ -->
+<div class="mod m2" id="mod2">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">🏗️</div>
+    <div class="mhd-info">
+      <h2>Módulo 2: Spanish Sentence Structure — From Zero to Sentences</h2>
+      <p>How Spanish sentences are built — word order, the role of verbs, adjective placement, negation, questions, and the key differences from English.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~38 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Structure — Essential</span>
+    </div>
+  </div>
+
+  <div class="sl">The DNA of a Spanish Sentence</div>
+
+  <!-- SVG SVO Diagram -->
+  <div class="illus">
+    <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#fef8ff,#f0f8ff);">
+      <rect x="0" y="0" width="900" height="30" fill="rgba(169,143,212,.12)"/>
+      <text x="450" y="21" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🏗 Spanish Sentence DNA — The SVO Structure with Key Differences</text>
+      <!-- English SVO -->
+      <rect x="20" y="40" width="420" height="70" rx="12" fill="rgba(245,240,255,.8)" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="230" y="58" text-anchor="middle" font-size="10.5" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🇬🇧 ENGLISH</text>
+      <rect x="35" y="65" width="90" height="34" rx="8" fill="#e8ddf8" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="80" y="86" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">SUBJECT</text>
+      <rect x="145" y="65" width="90" height="34" rx="8" fill="#fce8ed" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="190" y="86" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">VERB</text>
+      <rect x="255" y="65" width="90" height="34" rx="8" fill="#dceefa" stroke="#7db8e0" stroke-width="1.5"/>
+      <text x="300" y="86" text-anchor="middle" font-size="12" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">OBJECT</text>
+      <rect x="365" y="65" width="60" height="34" rx="8" fill="#e6f9f1" stroke="#52c496" stroke-width="1.5"/>
+      <text x="395" y="86" text-anchor="middle" font-size="11" fill="#1a7a50" font-weight="bold" font-family="Nunito,Arial">ADJ.</text>
+      <text x="230" y="120" text-anchor="middle" font-size="11" fill="#4a3660" font-family="Nunito,Arial">The beautiful red house...</text>
+      <!-- Spanish SVO -->
+      <rect x="460" y="40" width="420" height="70" rx="12" fill="rgba(255,245,248,.8)" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="670" y="58" text-anchor="middle" font-size="10.5" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">🇪🇸 SPANISH (key differences!)</text>
+      <rect x="475" y="65" width="90" height="34" rx="8" fill="#e8ddf8" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="520" y="86" text-anchor="middle" font-size="11.5" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">SUBJECT</text>
+      <rect x="575" y="65" width="90" height="34" rx="8" fill="#fce8ed" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="620" y="86" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">VERB</text>
+      <rect x="675" y="65" width="90" height="34" rx="8" fill="#dceefa" stroke="#7db8e0" stroke-width="1.5"/>
+      <text x="720" y="86" text-anchor="middle" font-size="12" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">OBJECT</text>
+      <rect x="775" y="65" width="90" height="34" rx="8" fill="#e6f9f1" stroke="#52c496" stroke-width="1.5"/>
+      <text x="820" y="80" text-anchor="middle" font-size="11" fill="#1a7a50" font-weight="bold" font-family="Nunito,Arial">ADJ.</text>
+      <text x="820" y="93" text-anchor="middle" font-size="9" fill="#1a7a50" font-family="Nunito,Arial">AFTER noun!</text>
+      <text x="670" y="120" text-anchor="middle" font-size="11" fill="#4a3660" font-family="Nunito,Arial">La casa roja hermosa... (adj AFTER)</text>
+      <!-- Optional label -->
+      <rect x="475" y="65" width="90" height="34" rx="8" fill="rgba(237,228,248,.5)"/>
+      <text x="520" y="80" text-anchor="middle" font-size="11.5" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">SUBJECT</text>
+      <text x="520" y="93" text-anchor="middle" font-size="9" fill="#6e48b8" font-family="Nunito,Arial">(often omitted!)</text>
+      <!-- Key difference arrows -->
+      <text x="450" y="160" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">⚡ KEY DIFFERENCE: Adjectives usually FOLLOW the noun in Spanish!</text>
+      <text x="450" y="178" text-anchor="middle" font-size="11" fill="#6e48b8" font-family="Nunito,Arial">English: "a beautiful house" → Spanish: "una casa hermosa" (a house beautiful)</text>
+    </svg>
+  </div>
+
+  <div class="sl">The 7 Core Rules of Spanish Sentence Structure</div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 1: Subject-Verb-Object (SVO) — Same as English!</h4>
+    <div class="sent-row">
+      <span class="sblk sub">María</span>
+      <span class="sblk vrb">come</span>
+      <span class="sblk obj">una manzana</span>
+    </div>
+    <div class="sent-trans">María eats an apple. — EXACTLY the same word order as English!</div>
+    <div class="sent-row">
+      <span class="sblk sub">El perro</span>
+      <span class="sblk vrb">bebe</span>
+      <span class="sblk obj">agua</span>
+    </div>
+    <div class="sent-trans">The dog drinks water.</div>
+    <div class="hl" style="margin-top:.6rem;"><strong>Good news!</strong> Spanish and English share the SVO word order for basic statements. This means your instinct for word order is mostly correct from day one.</div>
+  </div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 2: The Subject is Often INVISIBLE — Verb Endings Do the Work</h4>
+    <div style="margin:.5rem 0;">
+      <div class="sent-label">English (subject required):</div>
+      <div class="sent-row">
+        <span class="sblk sub">I</span><span class="sblk vrb">eat</span><span class="sblk adv">&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+        <span class="sblk sub">You</span><span class="sblk vrb">eat</span><span class="sblk adv">&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+        <span class="sblk sub">She</span><span class="sblk vrb">eats</span>
+      </div>
+    </div>
+    <div style="margin:.5rem 0;">
+      <div class="sent-label">Spanish (subject shown in verb ending):</div>
+      <div class="sent-row">
+        <span class="sblk vrb">Com<strong style="font-size:1.1em">o</strong></span><span class="sblk adj">= I eat</span>
+        <span class="sblk adv">&nbsp;·&nbsp;</span>
+        <span class="sblk vrb">Com<strong style="font-size:1.1em">es</strong></span><span class="sblk adj">= You eat</span>
+        <span class="sblk adv">&nbsp;·&nbsp;</span>
+        <span class="sblk vrb">Com<strong style="font-size:1.1em">e</strong></span><span class="sblk adj">= She eats</span>
+      </div>
+    </div>
+    <div class="hl p"><strong>Implication:</strong> In Spanish, <em>"Como arroz"</em> means "I eat rice" — the <em>yo</em> (I) is invisible because the <strong>-o</strong> ending tells you it's the speaker. You only say <em>"Yo como"</em> for emphasis: "I (personally) eat" vs "she eats." Drop the subject pronoun in normal speech!</div>
+  </div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 3: Adjectives FOLLOW the Noun (the Big Flip!)</h4>
+    <div class="cmp" style="margin-top:.6rem;">
+      <div class="cl">
+        <h4>🇬🇧 English — Adjective BEFORE</h4>
+        <p>
+          a <strong>red</strong> car → el carro <strong>rojo</strong><br>
+          a <strong>beautiful</strong> woman → una mujer <strong>hermosa</strong><br>
+          a <strong>big</strong> house → una casa <strong>grande</strong><br>
+          the <strong>cold</strong> water → el agua <strong>fría</strong><br>
+          a <strong>modern</strong> building → un edificio <strong>moderno</strong>
+        </p>
+      </div>
+      <div class="cr">
+        <h4>🇪🇸 Spanish — Adjective AFTER (usually)</h4>
+        <p>
+          ⚠️ SOME adjectives go BEFORE for emphasis or meaning:<br>
+          <em>una <strong>gran</strong> mujer</em> = a great woman (different from grande after)<br>
+          <em>el <strong>pobre</strong> hombre</em> = the poor/pitiful man (emotional)<br>
+          <em>un <strong>viejo</strong> amigo</em> = an old (long-time) friend<br>
+          Numbers, possessives ALWAYS before: <em>mis dos hijos</em>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 4: Negation — Just Add NO Before the Verb</h4>
+    <div class="sent-row">
+      <span class="sblk sub">Ella</span>
+      <span class="sblk vrb" style="background:#fde8ed;border-color:#e091a8;">no</span>
+      <span class="sblk vrb">come</span>
+      <span class="sblk obj">carne</span>
+    </div>
+    <div class="sent-trans">She doesn't eat meat. (Literally: She NOT eats meat — no "doesn't" needed!)</div>
+    <div class="sent-row">
+      <span class="sblk sub">Yo</span>
+      <span class="sblk vrb" style="background:#fde8ed;border-color:#e091a8;">no</span>
+      <span class="sblk vrb">hablo</span>
+      <span class="sblk obj">alemán</span>
+    </div>
+    <div class="sent-trans">I don't speak German. (No "do/doesn't" helper verb required!)</div>
+    <div class="hl g"><strong>Negation is beautifully simple in Spanish!</strong> Just put <strong>NO</strong> before the verb. No "do/does/don't/doesn't" — Spanish never needs these helper verbs.</div>
+  </div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 5: Questions — Inversion or Just Intonation (↑)</h4>
+    <div style="margin:.5rem 0;">
+      <div class="sent-label">Statement → Question (just raise your voice at the end):</div>
+      <div class="sent-row">
+        <span class="sblk sub">Tú</span><span class="sblk vrb">hablas</span><span class="sblk obj">español</span><span class="sblk eq">→</span>
+        <span class="sblk sub">¿Tú</span><span class="sblk vrb">hablas</span><span class="sblk obj">español?</span>
+      </div>
+      <div class="sent-trans">You speak Spanish → Do you speak Spanish? (no word order change needed!)</div>
+    </div>
+    <div style="margin:.5rem 0;">
+      <div class="sent-label">Question words come FIRST:</div>
+      <div class="sent-row">
+        <span class="sblk adv">¿Dónde</span><span class="sblk vrb">vives</span><span class="sblk sub">tú</span><span class="sblk obj">?</span>
+      </div>
+      <div class="sent-trans">Where do you live? (¿Dónde first, then verb, then optional subject)</div>
+    </div>
+    <div class="hl b"><strong>Spanish upside-down question mark:</strong> Always open questions and exclamations with ¿ and ¡ respectively. This signals to the reader that a question is coming — very elegant!</div>
+  </div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 6: Article Agreement — Everything Must Match Gender + Number</h4>
+
+    <!-- SVG Agreement Diagram -->
+    <svg viewBox="0 0 800 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;margin:.5rem 0;">
+      <rect x="0" y="0" width="800" height="160" fill="#fefcf8" rx="10"/>
+      <!-- el libro -->
+      <rect x="20" y="20" width="160" height="60" rx="10" fill="#e8ddf8" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="100" y="45" text-anchor="middle" font-size="18" font-weight="bold" fill="#6e48b8" font-family="Nunito,Arial">el libro</text>
+      <text x="100" y="68" text-anchor="middle" font-size="10" fill="#6e48b8" font-family="Nunito,Arial">MASC SING → el · un</text>
+      <text x="100" y="95" text-anchor="middle" font-size="11" fill="#4a3660" font-family="Nunito,Arial">el libro rojo</text>
+      <text x="100" y="110" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">the red book</text>
+      <!-- la casa -->
+      <rect x="210" y="20" width="160" height="60" rx="10" fill="#fce8ed" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="290" y="45" text-anchor="middle" font-size="18" font-weight="bold" fill="#b84d6e" font-family="Nunito,Arial">la casa</text>
+      <text x="290" y="68" text-anchor="middle" font-size="10" fill="#b84d6e" font-family="Nunito,Arial">FEM SING → la · una</text>
+      <text x="290" y="95" text-anchor="middle" font-size="11" fill="#4a3660" font-family="Nunito,Arial">la casa roja</text>
+      <text x="290" y="110" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">the red house</text>
+      <!-- los libros -->
+      <rect x="400" y="20" width="170" height="60" rx="10" fill="#e8ddf8" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="485" y="45" text-anchor="middle" font-size="18" font-weight="bold" fill="#6e48b8" font-family="Nunito,Arial">los libros</text>
+      <text x="485" y="68" text-anchor="middle" font-size="10" fill="#6e48b8" font-family="Nunito,Arial">MASC PLUR → los · unos</text>
+      <text x="485" y="95" text-anchor="middle" font-size="11" fill="#4a3660" font-family="Nunito,Arial">los libros rojos</text>
+      <text x="485" y="110" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">the red books</text>
+      <!-- las casas -->
+      <rect x="600" y="20" width="175" height="60" rx="10" fill="#fce8ed" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="687" y="45" text-anchor="middle" font-size="18" font-weight="bold" fill="#b84d6e" font-family="Nunito,Arial">las casas</text>
+      <text x="687" y="68" text-anchor="middle" font-size="10" fill="#b84d6e" font-family="Nunito,Arial">FEM PLUR → las · unas</text>
+      <text x="687" y="95" text-anchor="middle" font-size="11" fill="#4a3660" font-family="Nunito,Arial">las casas rojas</text>
+      <text x="687" y="110" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">the red houses</text>
+      <!-- Rule at bottom -->
+      <text x="400" y="145" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">🔑 Article + Noun + Adjective must ALL agree in gender (m/f) AND number (sing/plural)</text>
+    </svg>
+  </div>
+
+  <div class="sent-builder">
+    <h4>📌 Rule 7: The Verb Tells You Everything — Conjugation Summary</h4>
+    <!-- SVG Verb Wheel -->
+    <svg viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;margin:.5rem 0;">
+      <rect x="0" y="0" width="800" height="200" fill="#fefcf8" rx="10"/>
+      <circle cx="200" cy="100" r="85" fill="#f5f0ff" stroke="#c8b4e3" stroke-width="2"/>
+      <text x="200" y="90" text-anchor="middle" font-size="22" font-weight="bold" fill="#6e48b8" font-family="Nunito,Arial">HABLAR</text>
+      <text x="200" y="112" text-anchor="middle" font-size="13" fill="#a98fd4" font-family="Nunito,Arial">to speak</text>
+      <!-- spokes -->
+      <line x1="200" y1="15" x2="200" y2="30" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="200" y="12" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">habl-O (yo)</text>
+      <line x1="278" y1="35" x2="265" y2="47" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="295" y="34" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">habl-AS (tú)</text>
+      <line x1="285" y1="100" x2="270" y2="100" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="310" y="105" text-anchor="middle" font-size="12" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">habl-A (él)</text>
+      <line x1="278" y1="165" x2="265" y2="153" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="308" y="178" text-anchor="middle" font-size="11" fill="#1a7a50" font-weight="bold" font-family="Nunito,Arial">habl-AN (ellos)</text>
+      <line x1="122" y1="165" x2="135" y2="153" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="90" y="178" text-anchor="middle" font-size="11" fill="#a06818" font-weight="bold" font-family="Nunito,Arial">habl-AMOS (nos.)</text>
+      <!-- English comparison box -->
+      <rect x="430" y="20" width="345" height="160" rx="12" fill="rgba(245,245,255,.8)" stroke="#c8b4e3" stroke-width="1.5"/>
+      <text x="602" y="44" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🇬🇧 English vs 🇪🇸 Spanish Verb Info</text>
+      <text x="445" y="68" font-size="10.5" fill="#4a3660" font-family="Nunito,Arial">English "speak": speak, speak, speaks (3 forms only)</text>
+      <text x="445" y="86" font-size="10.5" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">Spanish "hablar": 6 distinct forms = 6 pieces of info</text>
+      <text x="445" y="104" font-size="10" fill="#4a3660" font-family="Nunito,Arial">hablo = I speak  hablas = you(inf) speak</text>
+      <text x="445" y="120" font-size="10" fill="#4a3660" font-family="Nunito,Arial">habla = he/she speaks  hablamos = we speak</text>
+      <text x="445" y="136" font-size="10" fill="#4a3660" font-family="Nunito,Arial">habláis = you all (Spain) speak  hablan = they speak</text>
+      <text x="445" y="158" font-size="10" fill="#1a7a50" font-weight="bold" font-family="Nunito,Arial">Each ending = WHO is doing the action. No pronouns needed!</text>
+    </svg>
+  </div>
+
+  <div class="sl">Full Sentence Building — Progressive Examples</div>
+  <div class="sent-builder">
+    <h4>🏗 Build Complexity Step by Step</h4>
+    <!-- Step 1 -->
+    <div class="sent-label">Step 1 — Minimal (noun + verb):</div>
+    <div class="sent-row">
+      <span class="sblk sub">Ana</span><span class="sblk vrb">canta</span>
+    </div>
+    <div class="sent-trans">Ana sings.</div>
+    <!-- Step 2 -->
+    <div class="sent-label" style="margin-top:.8rem;">Step 2 — Add adjective (after noun!):</div>
+    <div class="sent-row">
+      <span class="sblk art">La</span><span class="sblk sub">chica</span><span class="sblk adj">joven</span><span class="sblk vrb">canta</span>
+    </div>
+    <div class="sent-trans">The young girl sings. (joven = young, placed AFTER chica)</div>
+    <!-- Step 3 -->
+    <div class="sent-label" style="margin-top:.8rem;">Step 3 — Add object:</div>
+    <div class="sent-row">
+      <span class="sblk art">La</span><span class="sblk sub">chica</span><span class="sblk adj">joven</span><span class="sblk vrb">canta</span><span class="sblk art">una</span><span class="sblk obj">canción</span><span class="sblk adj">hermosa</span>
+    </div>
+    <div class="sent-trans">The young girl sings a beautiful song. (hermosa after canción!)</div>
+    <!-- Step 4 -->
+    <div class="sent-label" style="margin-top:.8rem;">Step 4 — Add adverb/time:</div>
+    <div class="sent-row">
+      <span class="sblk art">La</span><span class="sblk sub">chica</span><span class="sblk adj">joven</span><span class="sblk vrb">canta</span><span class="sblk art">una</span><span class="sblk obj">canción</span><span class="sblk adj">hermosa</span><span class="sblk adv">cada</span><span class="sblk adv">mañana</span>
+    </div>
+    <div class="sent-trans">The young girl sings a beautiful song every morning.</div>
+    <!-- Step 5 -->
+    <div class="sent-label" style="margin-top:.8rem;">Step 5 — Make it a question:</div>
+    <div class="sent-row">
+      <span class="sblk adv">¿Por qué</span><span class="sblk vrb">canta</span><span class="sblk art">la</span><span class="sblk sub">chica</span><span class="sblk obj">canciones</span><span class="sblk adj">hermosas</span><span class="sblk adv">cada mañana?</span>
+    </div>
+    <div class="sent-trans">Why does the young girl sing beautiful songs every morning?</div>
+    <!-- Legend -->
+    <div class="legend">
+      <div class="lg-item"><div class="lg-dot" style="background:#e8ddf8;border:1px solid #a98fd4;"></div>Subject / Noun</div>
+      <div class="lg-item"><div class="lg-dot" style="background:#fce8ed;border:1px solid #e091a8;"></div>Verb</div>
+      <div class="lg-item"><div class="lg-dot" style="background:#dceefa;border:1px solid #7db8e0;"></div>Object</div>
+      <div class="lg-item"><div class="lg-dot" style="background:#e6f9f1;border:1px solid #52c496;"></div>Adjective</div>
+      <div class="lg-item"><div class="lg-dot" style="background:#fff8e6;border:1px solid #f5c842;"></div>Adverb / Time</div>
+      <div class="lg-item"><div class="lg-dot" style="background:#f0f0ff;border:1px solid #ddd;"></div>Article</div>
+    </div>
+  </div>
+
+  <div class="sl">The 5 Key Structural Differences — English vs Spanish</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>#</th><th>Feature</th><th>English</th><th>Spanish</th><th>Example</th></tr>
+      <tr><td>1</td><td class="hil">Adjective placement</td><td>BEFORE noun (usually)</td><td>AFTER noun (usually)</td><td class="pc2">red house → casa roja</td></tr>
+      <tr><td>2</td><td class="hil">Subject pronouns</td><td>REQUIRED always</td><td>Usually OMITTED</td><td class="pc2">I speak → hablo (yo implied)</td></tr>
+      <tr><td>3</td><td class="hil">Negation</td><td>Do/Don't + verb</td><td>NO + verb</td><td class="pc2">I don't eat → no como</td></tr>
+      <tr><td>4</td><td class="hil">Questions</td><td>Do/Does + subject + verb</td><td>Inversion or just ↑ intonation</td><td class="pc2">¿Hablas inglés?</td></tr>
+      <tr><td>5</td><td class="hil">Gender agreement</td><td>No gender for nouns</td><td>All nouns are m. or f.</td><td class="pc2">el libro / la casa (book/house)</td></tr>
+    </table>
+  </div>
+
+  <div class="practice">
+    <div class="prac-title">✏️ Practice — Build These Sentences</div>
+    <div class="prac-item">Build: "The old woman drinks cold coffee every morning." Use: vieja, toma, café frío, cada mañana, la mujer</div>
+    <div class="prac-item">Negate: "Ella habla español." → Make it negative using just ONE word before the verb.</div>
+    <div class="prac-item">Question-ify: "Tú vives en Madrid." → Turn this statement into a question two ways: (1) intonation only, (2) ¿Dónde...?</div>
+    <div class="prac-item">Agreement: Correct this sentence: "Tengo un libro roja y una casa rojo." — What's wrong?</div>
+  </div>
+
+  <div class="qc" id="q2">
+    <div class="qbdg">Module 2 Quiz</div>
+    <div class="qq">How do you say "I don't speak French" in Spanish? (Choose the correct structure)</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">Yo no hablo no francés.</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">No hablo francés. (No + verb — subject "yo" dropped!)</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">No hablo el francés yo.</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">Yo don't hablo francés.</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(3)">Next: Noun Patterns →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 3 ══════════════════════ -->
+<div class="mod m3" id="mod3">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">📦</div>
+    <div class="mhd-info">
+      <h2>Módulo 3: Noun Ending Patterns — Unlock 3,000 Nouns</h2>
+      <p>The four most powerful noun-ending patterns that let you convert English words to Spanish instantly — -tion, -ty, -ist, and more.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~34 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Nouns — Power Patterns</span>
+    </div>
+  </div>
+
+  <div class="sl">Pattern 1: -tion → -ción (The Mother of All Patterns!)</div>
+
+  <div class="pattern-box">
+    <div class="pattern-title">🏆 -TION → -CIÓN — ~2,000 words instantly!</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English words ending in <strong>-tion</strong> almost always become <strong>-ción</strong> in Spanish. They are ALL feminine (la ___ción). The stress always falls on the -CIÓN. Pronunciation: <span class="ipa">syon</span></div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">nation</span><span class="es">la nación</span><span class="pr">na-SYON</span></div>
+      <div class="pe-card"><span class="en">education</span><span class="es">la educación</span><span class="pr">e-doo-ka-SYON</span></div>
+      <div class="pe-card"><span class="en">communication</span><span class="es">la comunicación</span><span class="pr">ko-moo-nee-ka-SYON</span></div>
+      <div class="pe-card"><span class="en">information</span><span class="es">la información</span><span class="pr">een-for-ma-SYON</span></div>
+      <div class="pe-card"><span class="en">generation</span><span class="es">la generación</span><span class="pr">he-ne-ra-SYON</span></div>
+      <div class="pe-card"><span class="en">situation</span><span class="es">la situación</span><span class="pr">see-twa-SYON</span></div>
+      <div class="pe-card"><span class="en">organisation</span><span class="es">la organización</span><span class="pr">or-ga-nee-sa-SYON</span></div>
+      <div class="pe-card"><span class="en">conversation</span><span class="es">la conversación</span><span class="pr">kon-ver-sa-SYON</span></div>
+      <div class="pe-card"><span class="en">population</span><span class="es">la población</span><span class="pr">po-bla-SYON</span></div>
+      <div class="pe-card"><span class="en">celebration</span><span class="es">la celebración</span><span class="pr">se-le-bra-SYON</span></div>
+      <div class="pe-card"><span class="en">imagination</span><span class="es">la imaginación</span><span class="pr">ee-ma-hee-na-SYON</span></div>
+      <div class="pe-card"><span class="en">concentration</span><span class="es">la concentración</span><span class="pr">kon-sen-tra-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="hl"><strong>Important exception:</strong> -ssion in English → -sión in Spanish: passion→pasión, mission→misión, expression→expresión, profession→profesión. <strong>-tion and -sion both become -(s)ión</strong> — the pattern holds!</div>
+
+  <div class="sl">Pattern 2: -ty → -dad / -tad (Abstract Nouns)</div>
+  <div class="pattern-box">
+    <div class="pattern-title">🔑 -TY → -DAD / -TAD — ~800 words!</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English abstract nouns ending in <strong>-ty</strong> become <strong>-dad</strong> or <strong>-tad</strong> in Spanish. ALL are feminine. The -dad ending is stressed on the LAST syllable.</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">liberty</span><span class="es">la libertad</span><span class="pr">lee-ber-TAD</span></div>
+      <div class="pe-card"><span class="en">university</span><span class="es">la universidad</span><span class="pr">oo-nee-ver-see-DAD</span></div>
+      <div class="pe-card"><span class="en">quality</span><span class="es">la calidad</span><span class="pr">ka-lee-DAD</span></div>
+      <div class="pe-card"><span class="en">city</span><span class="es">la ciudad</span><span class="pr">syoo-DAD</span></div>
+      <div class="pe-card"><span class="en">capacity</span><span class="es">la capacidad</span><span class="pr">ka-pa-see-DAD</span></div>
+      <div class="pe-card"><span class="en">creativity</span><span class="es">la creatividad</span><span class="pr">kre-a-tee-vee-DAD</span></div>
+      <div class="pe-card"><span class="en">activity</span><span class="es">la actividad</span><span class="pr">ak-tee-vee-DAD</span></div>
+      <div class="pe-card"><span class="en">equality</span><span class="es">la igualdad</span><span class="pr">ee-gwal-DAD</span></div>
+      <div class="pe-card"><span class="en">reality</span><span class="es">la realidad</span><span class="pr">re-a-lee-DAD</span></div>
+      <div class="pe-card"><span class="en">possibility</span><span class="es">la posibilidad</span><span class="pr">po-see-bee-lee-DAD</span></div>
+      <div class="pe-card"><span class="en">community</span><span class="es">la comunidad</span><span class="pr">ko-moo-nee-DAD</span></div>
+      <div class="pe-card"><span class="en">society</span><span class="es">la sociedad</span><span class="pr">so-sye-DAD</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Pattern 3: -ist / -or / -er → -ista / -or / Person Words</div>
+  <div class="pattern-box">
+    <div class="pattern-title">👤 Person/Profession Patterns</div>
+    <div class="pattern-rule"><strong>-ist → -ista:</strong> These words are <strong>gender-neutral!</strong> The same word works for men and women — only the article changes (el artista / la artista). <br><strong>-tion → -dor/-sor:</strong> Many -or words from English stay -or or become -dor.</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">artist</span><span class="es">el/la artista</span><span class="pr">ar-TEES-ta</span></div>
+      <div class="pe-card"><span class="en">tourist</span><span class="es">el/la turista</span><span class="pr">too-REES-ta</span></div>
+      <div class="pe-card"><span class="en">journalist</span><span class="es">el/la periodista</span><span class="pr">pe-ryo-DEES-ta</span></div>
+      <div class="pe-card"><span class="en">specialist</span><span class="es">el/la especialista</span><span class="pr">es-pe-sya-LEES-ta</span></div>
+      <div class="pe-card"><span class="en">finalist</span><span class="es">el/la finalista</span><span class="pr">fee-na-LEES-ta</span></div>
+      <div class="pe-card"><span class="en">optimist</span><span class="es">el/la optimista</span><span class="pr">op-tee-MEES-ta</span></div>
+      <div class="pe-card"><span class="en">professor</span><span class="es">el/la profesor/a</span><span class="pr">pro-fe-SOR</span></div>
+      <div class="pe-card"><span class="en">director</span><span class="es">el/la director/a</span><span class="pr">dee-rek-TOR</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Pattern 4: -ment → -mento/-amiento/-imiento</div>
+  <div class="pattern-box">
+    <div class="pattern-title">📌 -MENT → -MENTO / -MIENTO</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English -ment nouns often have Spanish equivalents in -mento or -miento. These are ALL masculine.</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">moment</span><span class="es">el momento</span><span class="pr">mo-MEN-to</span></div>
+      <div class="pe-card"><span class="en">element</span><span class="es">el elemento</span><span class="pr">e-le-MEN-to</span></div>
+      <div class="pe-card"><span class="en">document</span><span class="es">el documento</span><span class="pr">do-koo-MEN-to</span></div>
+      <div class="pe-card"><span class="en">movement</span><span class="es">el movimiento</span><span class="pr">mo-vee-MYEN-to</span></div>
+      <div class="pe-card"><span class="en">argument</span><span class="es">el argumento</span><span class="pr">ar-goo-MEN-to</span></div>
+      <div class="pe-card"><span class="en">monument</span><span class="es">el monumento</span><span class="pr">mo-noo-MEN-to</span></div>
+      <div class="pe-card"><span class="en">treatment</span><span class="es">el tratamiento</span><span class="pr">tra-ta-MYEN-to</span></div>
+      <div class="pe-card"><span class="en">nourishment</span><span class="es">el nutrimiento</span><span class="pr">noo-tree-MYEN-to</span></div>
+    </div>
+  </div>
+
+  <div class="practice">
+    <div class="prac-title">✏️ Pattern Practice — Convert These English Words</div>
+    <div class="prac-item">Apply -tion → -ción: station · foundation · destination · pronunciation · motivation · admiration</div>
+    <div class="prac-item">Apply -ty → -dad: dignity · diversity · authority · humanity · velocity · identity</div>
+    <div class="prac-item">Apply -ist → -ista: pianist · guitarist · capitalist · naturalist · realist</div>
+    <div class="prac-item">Write a sentence using at least 3 cognates from this module.</div>
+  </div>
+
+  <div class="qc" id="q3">
+    <div class="qbdg">Module 3 Quiz</div>
+    <div class="qq">What is the Spanish word for "possibility" and what grammatical gender is it?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">el posibilidad — masculine (ends in -dad)</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">la posibilidad — feminine (all -dad words are feminine!)</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">el possible — no -idad ending used</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">la posibilitation — combines two patterns</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(4)">Next: Verb Patterns →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 4 ══════════════════════ -->
+<div class="mod m4" id="mod4">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));">⚡</div>
+    <div class="mhd-info">
+      <h2>Módulo 4: Verb Ending Patterns — Recognise Hundreds of Verbs</h2>
+      <p>English verbs that predictably become Spanish -AR, -ER or -IR verbs — plus the -ment → -mente adverb pattern that multiplies adjectives into adverbs.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~32 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Verbs — Patterns</span>
+    </div>
+  </div>
+
+  <div class="sl">Verbs Ending in -ate → -ar (The Biggest Verb Pattern)</div>
+  <div class="pattern-box">
+    <div class="pattern-title">🔥 -ATE → -AR — Hundreds of instant verbs!</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English verbs ending in <strong>-ate</strong> almost always become <strong>-ar</strong> verbs in Spanish. This is one of the most reliable patterns in the entire language.</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">celebrate</span><span class="es">celebrar</span><span class="pr">se-le-BRAR</span></div>
+      <div class="pe-card"><span class="en">communicate</span><span class="es">comunicar</span><span class="pr">ko-moo-nee-KAR</span></div>
+      <div class="pe-card"><span class="en">create</span><span class="es">crear</span><span class="pr">kre-AR</span></div>
+      <div class="pe-card"><span class="en">demonstrate</span><span class="es">demostrar</span><span class="pr">de-mos-TRAR</span></div>
+      <div class="pe-card"><span class="en">educate</span><span class="es">educar</span><span class="pr">e-doo-KAR</span></div>
+      <div class="pe-card"><span class="en">eliminate</span><span class="es">eliminar</span><span class="pr">e-lee-mee-NAR</span></div>
+      <div class="pe-card"><span class="en">evaluate</span><span class="es">evaluar</span><span class="pr">e-va-LWAR</span></div>
+      <div class="pe-card"><span class="en">generate</span><span class="es">generar</span><span class="pr">he-ne-RAR</span></div>
+      <div class="pe-card"><span class="en">innovate</span><span class="es">innovar</span><span class="pr">ee-no-VAR</span></div>
+      <div class="pe-card"><span class="en">integrate</span><span class="es">integrar</span><span class="pr">een-te-GRAR</span></div>
+      <div class="pe-card"><span class="en">participate</span><span class="es">participar</span><span class="pr">par-tee-see-PAR</span></div>
+      <div class="pe-card"><span class="en">tolerate</span><span class="es">tolerar</span><span class="pr">to-le-RAR</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Verbs Ending in -ify → -ificar / -er → -er</div>
+  <div class="pattern-box">
+    <div class="pattern-title">🔑 -IFY → -IFICAR · -ERE → -ERIR/-ERAR</div>
+    <div class="pattern-rule"><strong>-ify → -ificar:</strong> These become -ar verbs. <strong>Many -er verbs</strong> in English have cognate -er verbs in Spanish!</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">classify</span><span class="es">clasificar</span><span class="pr">kla-see-fee-KAR</span></div>
+      <div class="pe-card"><span class="en">justify</span><span class="es">justificar</span><span class="pr">hoos-tee-fee-KAR</span></div>
+      <div class="pe-card"><span class="en">modify</span><span class="es">modificar</span><span class="pr">mo-dee-fee-KAR</span></div>
+      <div class="pe-card"><span class="en">notify</span><span class="es">notificar</span><span class="pr">no-tee-fee-KAR</span></div>
+      <div class="pe-card"><span class="en">respond</span><span class="es">responder</span><span class="pr">res-pon-DER</span></div>
+      <div class="pe-card"><span class="en">depend</span><span class="es">depender</span><span class="pr">de-pen-DER</span></div>
+      <div class="pe-card"><span class="en">comprehend</span><span class="es">comprender</span><span class="pr">kom-pren-DER</span></div>
+      <div class="pe-card"><span class="en">suspend</span><span class="es">suspender</span><span class="pr">soos-pen-DER</span></div>
+    </div>
+  </div>
+
+  <div class="sl">The Mega Adverb Pattern: -ly → -mente</div>
+  <div class="pattern-box">
+    <div class="pattern-title">🚀 -LY → -MENTE — Turn ANY adjective into an adverb!</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English adverbs ending in <strong>-ly</strong> become <strong>-mente</strong> in Spanish. You simply take the FEMININE form of the adjective and add -mente. This generates hundreds of adverbs instantly!<br>perfect → perfecta → <strong>perfectamente</strong> · natural → natural → <strong>naturalmente</strong> · rapid → rápida → <strong>rápidamente</strong></div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">perfectly</span><span class="es">perfectamente</span><span class="pr">per-fek-ta-MEN-te</span></div>
+      <div class="pe-card"><span class="en">naturally</span><span class="es">naturalmente</span><span class="pr">na-too-ral-MEN-te</span></div>
+      <div class="pe-card"><span class="en">rapidly</span><span class="es">rápidamente</span><span class="pr">RA-pee-da-MEN-te</span></div>
+      <div class="pe-card"><span class="en">basically</span><span class="es">básicamente</span><span class="pr">BA-see-ka-MEN-te</span></div>
+      <div class="pe-card"><span class="en">absolutely</span><span class="es">absolutamente</span><span class="pr">ab-so-LOO-ta-MEN-te</span></div>
+      <div class="pe-card"><span class="en">essentially</span><span class="es">esencialmente</span><span class="pr">e-sen-syal-MEN-te</span></div>
+      <div class="pe-card"><span class="en">normally</span><span class="es">normalmente</span><span class="pr">nor-mal-MEN-te</span></div>
+      <div class="pe-card"><span class="en">completely</span><span class="es">completamente</span><span class="pr">kom-ple-ta-MEN-te</span></div>
+      <div class="pe-card"><span class="en">certainly</span><span class="es">ciertamente</span><span class="pr">syer-ta-MEN-te</span></div>
+      <div class="pe-card"><span class="en">directly</span><span class="es">directamente</span><span class="pr">dee-rek-ta-MEN-te</span></div>
+      <div class="pe-card"><span class="en">constantly</span><span class="es">constantemente</span><span class="pr">kons-tan-te-MEN-te</span></div>
+      <div class="pe-card"><span class="en">fortunately</span><span class="es">afortunadamente</span><span class="pr">a-for-too-na-da-MEN-te</span></div>
+    </div>
+  </div>
+
+  <div class="hl p"><strong>Native tip:</strong> In spoken Spanish, using a long -mente adverb makes you sound sophisticated and educated. <em>"Absolutamente"</em> is one of the most satisfying words to say in Spanish. Try it: <span class="ipa">ab-so-LOO-ta-MEN-te</span>. Always stress the second-to-last syllable of MEN-te.</div>
+
+  <div class="qc" id="q4">
+    <div class="qbdg">Module 4 Quiz</div>
+    <div class="qq">How do you form the Spanish adverb for "rapidly" using the -mente pattern?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">rápido + mente = rápidomente</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">Feminine form: rápida + mente = rápidamente</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">rápidos + mente = rápidosmente</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">The verb rápidizar + -ly ending</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(5)">Next: Adjective Patterns →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 5 ══════════════════════ -->
+<div class="mod m5" id="mod5">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--pnk-l),var(--blu-l));">🎨</div>
+    <div class="mhd-info">
+      <h2>Módulo 5: Adjective Patterns — -ous, -al, -ive, -ible</h2>
+      <p>The four most powerful adjective patterns that convert English adjectives to Spanish instantly — with full agreement rules and examples.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~30 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Adjectives</span>
+    </div>
+  </div>
+
+  <div class="sl">Pattern: -ous → -oso/-osa (~600 adjectives)</div>
+  <div class="pattern-box">
+    <div class="pattern-title">🌟 -OUS → -OSO/-OSA</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English adjectives ending in <strong>-ous</strong> become <strong>-oso</strong> (masculine) or <strong>-osa</strong> (feminine) in Spanish. These describe rich, full qualities.</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">famous</span><span class="es">famoso/famosa</span><span class="pr">fa-MO-so</span></div>
+      <div class="pe-card"><span class="en">curious</span><span class="es">curioso/curiosa</span><span class="pr">koo-RYO-so</span></div>
+      <div class="pe-card"><span class="en">generous</span><span class="es">generoso/generosa</span><span class="pr">he-ne-RO-so</span></div>
+      <div class="pe-card"><span class="en">nervous</span><span class="es">nervioso/nerviosa</span><span class="pr">ner-VYO-so</span></div>
+      <div class="pe-card"><span class="en">glorious</span><span class="es">glorioso/gloriosa</span><span class="pr">glo-RYO-so</span></div>
+      <div class="pe-card"><span class="en">vicious</span><span class="es">vicioso/viciosa</span><span class="pr">vee-SYO-so</span></div>
+      <div class="pe-card"><span class="en">laborious</span><span class="es">laborioso</span><span class="pr">la-bo-RYO-so</span></div>
+      <div class="pe-card"><span class="en">luxurious</span><span class="es">lujoso/lujosa</span><span class="pr">loo-HO-so</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Pattern: -al → -al (Identical! ~500 adjectives)</div>
+  <div class="pattern-box">
+    <div class="pattern-title">✨ -AL → -AL — Identical! No change needed for m./f.!</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English adjectives ending in <strong>-al</strong> stay <strong>-al</strong> in Spanish. These adjectives do NOT change for gender (they only add -es for plural). This is the easiest pattern!</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">natural</span><span class="es">natural</span><span class="pr">na-too-RAL</span></div>
+      <div class="pe-card"><span class="en">total</span><span class="es">total</span><span class="pr">to-TAL</span></div>
+      <div class="pe-card"><span class="en">normal</span><span class="es">normal</span><span class="pr">nor-MAL</span></div>
+      <div class="pe-card"><span class="en">final</span><span class="es">final</span><span class="pr">fee-NAL</span></div>
+      <div class="pe-card"><span class="en">local</span><span class="es">local</span><span class="pr">lo-KAL</span></div>
+      <div class="pe-card"><span class="en">personal</span><span class="es">personal</span><span class="pr">per-so-NAL</span></div>
+      <div class="pe-card"><span class="en">universal</span><span class="es">universal</span><span class="pr">oo-nee-ver-SAL</span></div>
+      <div class="pe-card"><span class="en">emotional</span><span class="es">emocional</span><span class="pr">e-mo-syo-NAL</span></div>
+      <div class="pe-card"><span class="en">professional</span><span class="es">profesional</span><span class="pr">pro-fe-syo-NAL</span></div>
+      <div class="pe-card"><span class="en">cultural</span><span class="es">cultural</span><span class="pr">kool-too-RAL</span></div>
+      <div class="pe-card"><span class="en">national</span><span class="es">nacional</span><span class="pr">na-syo-NAL</span></div>
+      <div class="pe-card"><span class="en">additional</span><span class="es">adicional</span><span class="pr">a-dee-syo-NAL</span></div>
+    </div>
+  </div>
+
+  <div class="sl">Pattern: -ive → -ivo/-iva · -ible → -ible · -ic → -ico</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>English Pattern</th><th>Spanish Pattern</th><th>Examples</th><th>Pronunciation note</th></tr>
+      <tr><td class="hil">-ive</td><td>-ivo/-iva</td><td class="pc2">active→activo · creative→creativo · positive→positivo · massive→masivo · native→nativo · sensitive→sensible (⚠️ irregular!)</td><td class="nt">stress: ak-TEE-vo · kre-a-TEE-vo</td></tr>
+      <tr><td class="hil">-ible</td><td>-ible (identical!)</td><td class="pc2">possible→posible · impossible→imposible · incredible→increíble · visible→visible · flexible→flexible</td><td class="nt">po-SEE-ble · eem-po-SEE-ble</td></tr>
+      <tr><td class="hil">-able</td><td>-able (identical!)</td><td class="pc2">notable→notable · capable→capaz · adorable→adorable · comfortable→cómodo (irregular!) · remarkable→notable</td><td class="nt">no-TA-ble · a-do-RA-ble</td></tr>
+      <tr><td class="hil">-ic</td><td>-ico/-ica</td><td class="pc2">magic→mágico · romantic→romántico · dramatic→dramático · exotic→exótico · academic→académico</td><td class="nt">MA-hee-ko · ro-MAN-tee-ko</td></tr>
+    </table>
+  </div>
+
+  <div class="cul">A beautiful pattern within a pattern: English <strong>-ical</strong> → Spanish <strong>-ico</strong>: historical→histórico · musical→musical (stays!) · political→político · practical→práctico · logical→lógico · magical→mágico. Every -ical English word has a Spanish twin!</div>
+
+  <div class="qc" id="q5">
+    <div class="qbdg">Module 5 Quiz</div>
+    <div class="qq">An -al adjective in Spanish: "una solución natural" — does "natural" change to "naturala" for feminine agreement?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">Yes — natural → naturala (feminine)</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">No — -al adjectives do NOT change for gender. "Natural" stays "natural" for both masculine and feminine.</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">Yes — natural → naturale for any noun</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">It depends on whether the noun is animate or inanimate</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(6)">Next: -tion/-ción Cognates Deep Dive →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 6 ══════════════════════ -->
+<div class="mod m6" id="mod6">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">🔗</div>
+    <div class="mhd-info">
+      <h2>Módulo 6: -tion/-ción Cognate Deep Dive — 500 Words in 30 Minutes</h2>
+      <p>The single most productive vocabulary session you'll ever have. Master the -ción family by semantic category, pronunciation patterns, and context sentences.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~35 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Cognates — -ción</span>
+    </div>
+  </div>
+
+  <div class="sl">-ción Words by Theme — Learn in Semantic Clusters</div>
+
+  <div class="pic-board">
+    <div class="pic-title">🎓 Academic & Learning — Palabras de estudio</div>
+    <div class="pic-grid">
+      <div class="pc2"><span class="pc2-em">📚</span><span class="pc2-es">la educación</span><span class="pc2-en">education</span><span class="pc2-pr">e-doo-ka-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🔬</span><span class="pc2-es">la investigación</span><span class="pc2-en">investigation</span><span class="pc2-pr">een-ves-tee-ga-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">💡</span><span class="pc2-es">la innovación</span><span class="pc2-en">innovation</span><span class="pc2-pr">ee-no-va-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">📋</span><span class="pc2-es">la explicación</span><span class="pc2-en">explanation</span><span class="pc2-pr">eks-plee-ka-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🧪</span><span class="pc2-es">la experimentación</span><span class="pc2-en">experimentation</span><span class="pc2-pr">eks-pe-ree-men-ta-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">📊</span><span class="pc2-es">la evaluación</span><span class="pc2-en">evaluation</span><span class="pc2-pr">e-va-lwa-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🎓</span><span class="pc2-es">la graduación</span><span class="pc2-en">graduation</span><span class="pc2-pr">gra-dwa-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">📜</span><span class="pc2-es">la certificación</span><span class="pc2-en">certification</span><span class="pc2-pr">ser-tee-fee-ka-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="pic-board">
+    <div class="pic-title">💼 Business & Work — Palabras de trabajo</div>
+    <div class="pic-grid">
+      <div class="pc2"><span class="pc2-em">📈</span><span class="pc2-es">la organización</span><span class="pc2-en">organisation</span><span class="pc2-pr">or-ga-nee-sa-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🤝</span><span class="pc2-es">la negociación</span><span class="pc2-en">negotiation</span><span class="pc2-pr">ne-go-sya-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">💰</span><span class="pc2-es">la inversión</span><span class="pc2-en">investment</span><span class="pc2-pr">een-ver-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">📊</span><span class="pc2-es">la presentación</span><span class="pc2-en">presentation</span><span class="pc2-pr">pre-sen-ta-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🏢</span><span class="pc2-es">la corporación</span><span class="pc2-en">corporation</span><span class="pc2-pr">kor-po-ra-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">📱</span><span class="pc2-es">la comunicación</span><span class="pc2-en">communication</span><span class="pc2-pr">ko-moo-nee-ka-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🎯</span><span class="pc2-es">la planificación</span><span class="pc2-en">planning</span><span class="pc2-pr">pla-nee-fee-ka-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🔄</span><span class="pc2-es">la renovación</span><span class="pc2-en">renovation</span><span class="pc2-pr">re-no-va-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="pic-board">
+    <div class="pic-title">🌍 Society & Politics — Palabras sociales</div>
+    <div class="pic-grid">
+      <div class="pc2"><span class="pc2-em">🗳️</span><span class="pc2-es">la elección</span><span class="pc2-en">election</span><span class="pc2-pr">e-LEK-syon</span></div>
+      <div class="pc2"><span class="pc2-em">⚖️</span><span class="pc2-es">la constitución</span><span class="pc2-en">constitution</span><span class="pc2-pr">kons-tee-too-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🕊️</span><span class="pc2-es">la revolución</span><span class="pc2-en">revolution</span><span class="pc2-pr">re-vo-loo-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🌐</span><span class="pc2-es">la globalización</span><span class="pc2-en">globalisation</span><span class="pc2-pr">glo-ba-lee-sa-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🤲</span><span class="pc2-es">la contribución</span><span class="pc2-en">contribution</span><span class="pc2-pr">kon-tree-boo-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🏛️</span><span class="pc2-es">la administración</span><span class="pc2-en">administration</span><span class="pc2-pr">ad-mee-nees-tra-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">📜</span><span class="pc2-es">la declaración</span><span class="pc2-en">declaration</span><span class="pc2-pr">de-kla-ra-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🌱</span><span class="pc2-es">la preservación</span><span class="pc2-en">preservation</span><span class="pc2-pr">pre-ser-va-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="pic-board">
+    <div class="pic-title">💊 Health & Science — Palabras de salud</div>
+    <div class="pic-grid">
+      <div class="pc2"><span class="pc2-em">💉</span><span class="pc2-es">la vacunación</span><span class="pc2-en">vaccination</span><span class="pc2-pr">va-koo-na-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🔬</span><span class="pc2-es">la investigación</span><span class="pc2-en">research/investigation</span><span class="pc2-pr">een-ves-tee-ga-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🏥</span><span class="pc2-es">la operación</span><span class="pc2-en">operation</span><span class="pc2-pr">o-pe-ra-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🧬</span><span class="pc2-es">la mutación</span><span class="pc2-en">mutation</span><span class="pc2-pr">moo-ta-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">💊</span><span class="pc2-es">la medicación</span><span class="pc2-en">medication</span><span class="pc2-pr">me-dee-ka-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🩺</span><span class="pc2-es">la consulta/ción</span><span class="pc2-en">consultation</span><span class="pc2-pr">kon-sool-ta-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🦠</span><span class="pc2-es">la infección</span><span class="pc2-en">infection</span><span class="pc2-pr">een-fek-SYON</span></div>
+      <div class="pc2"><span class="pc2-em">🧪</span><span class="pc2-es">la reacción</span><span class="pc2-en">reaction</span><span class="pc2-pr">re-ak-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">Pronouncing ALL -ción Words — One Rule Rules All</div>
+    <div class="ptxt">
+      <strong>Every single -ción word is stressed on the -CIÓN:</strong><br>
+      na-<span class="ipa">SYON</span> · e-doo-ka-<span class="ipa">SYON</span> · or-ga-nee-sa-<span class="ipa">SYON</span> · ko-moo-nee-ka-<span class="ipa">SYON</span><br><br>
+      The accent mark on the Ó tells you: stress here, always. The -ción itself sounds like <span class="ipa">SYON</span> — "s" + "yon" in one quick syllable.<br><br>
+      <strong>Practice run:</strong> Say these building up: <em>na</em> · <em>na-syon</em> · <em>in-for-ma-syon</em> · <em>ko-moo-nee-ka-syon</em> · <em>or-ga-nee-sa-syon</em>
+    </div>
+  </div>
+
+  <div class="qc" id="q6">
+    <div class="qbdg">Module 6 Quiz</div>
+    <div class="qq">What are two key grammatical facts true of ALL Spanish -ción words?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">All masculine · stress on first syllable</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">All feminine (la ___ción) · always stressed on the -CIÓN ending</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">All neuter · stress varies by word</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Gender varies · always stressed on first syllable</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(7)">Next: -al/-ous/-ful Cognates →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 7 ══════════════════════ -->
+<div class="mod m7" id="mod7">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">🔤</div>
+    <div class="mhd-info">
+      <h2>Módulo 7: More Cognate Families — -al, -ous, -ible, Nouns & Verbs</h2>
+      <p>Hundreds more cognates organised by ending — adjectives, nouns, verbs, and a massive combined table with sentences.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~32 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Cognates — Expanded</span>
+    </div>
+  </div>
+
+  <div class="sl">The 100 Most Useful Cognates — Organised by Ending</div>
+
+  <div class="tw">
+    <table class="vt">
+      <tr><th>English</th><th>Spanish</th><th>Type</th><th>Pronunciation</th><th>Use in a Sentence</th></tr>
+      <tr><td>hospital</td><td class="hil">el hospital</td><td>Noun -al</td><td class="pc2">os-pee-TAL</td><td><em>El hospital está en el centro.</em></td></tr>
+      <tr><td>animal</td><td class="hil">el animal</td><td>Noun -al</td><td class="pc2">a-nee-MAL</td><td><em>El animal más famoso es el jaguar.</em></td></tr>
+      <tr><td>capital</td><td class="hil">la capital</td><td>Noun -al</td><td class="pc2">ka-pee-TAL</td><td><em>Madrid es la capital de España.</em></td></tr>
+      <tr><td>festival</td><td class="hil">el festival</td><td>Noun -al</td><td class="pc2">fes-tee-VAL</td><td><em>El festival de música es increíble.</em></td></tr>
+      <tr><td>scandal</td><td class="hil">el escándalo</td><td>Noun</td><td class="pc2">es-KAN-da-lo</td><td><em>El escándalo político es grave.</em></td></tr>
+      <tr><td>famous</td><td class="hil">famoso/a</td><td>Adj -oso</td><td class="pc2">fa-MO-so</td><td><em>Es una pintora famosa.</em></td></tr>
+      <tr><td>generous</td><td class="hil">generoso/a</td><td>Adj -oso</td><td class="pc2">he-ne-RO-so</td><td><em>Mi familia es muy generosa.</em></td></tr>
+      <tr><td>furious</td><td class="hil">furioso/a</td><td>Adj -oso</td><td class="pc2">foo-RYO-so</td><td><em>Está furiosa con la situación.</em></td></tr>
+      <tr><td>possible</td><td class="hil">posible</td><td>Adj -ible</td><td class="pc2">po-SEE-ble</td><td><em>¿Es posible cambiar la fecha?</em></td></tr>
+      <tr><td>incredible</td><td class="hil">increíble</td><td>Adj -ible</td><td class="pc2">een-kre-EE-ble</td><td><em>¡Esta comida está increíble!</em></div></td></tr>
+      <tr><td>invisible</td><td class="hil">invisible</td><td>Adj -ible</td><td class="pc2">een-vee-SEE-ble</td><td><em>El viento es invisible pero real.</em></td></tr>
+      <tr><td>responsible</td><td class="hil">responsable</td><td>Adj -able</td><td class="pc2">res-pon-SA-ble</td><td><em>Eres una persona responsable.</em></td></tr>
+      <tr><td>comfortable</td><td class="hil">cómodo/a</td><td>Adj (diff!)</td><td class="pc2">KO-mo-do</td><td class="nt">⚠️ Not "confortable" — cómodo!</td></tr>
+      <tr><td>active</td><td class="hil">activo/a</td><td>Adj -ivo</td><td class="pc2">ak-TEE-vo</td><td><em>Llevo una vida activa.</em></td></tr>
+      <tr><td>creative</td><td class="hil">creativo/a</td><td>Adj -ivo</td><td class="pc2">kre-a-TEE-vo</td><td><em>Es un diseñador muy creativo.</em></td></tr>
+      <tr><td>aggressive</td><td class="hil">agresivo/a</td><td>Adj -ivo</td><td class="pc2">a-gre-SEE-vo</td><td><em>Su comportamiento es agresivo.</em></td></tr>
+      <tr><td>music</td><td class="hil">la música</td><td>Noun -ic(a)</td><td class="pc2">MOO-see-ka</td><td><em>Me encanta la música latina.</em></td></tr>
+      <tr><td>magic</td><td class="hil">la magia</td><td>Noun</td><td class="pc2">MA-hya</td><td><em>Hay magia en este lugar.</em></td></tr>
+      <tr><td>romantic</td><td class="hil">romántico/a</td><td>Adj -ico</td><td class="pc2">ro-MAN-tee-ko</td><td><em>Es una historia romántica.</em></td></tr>
+      <tr><td>fantastic</td><td class="hil">fantástico/a</td><td>Adj -ico</td><td class="pc2">fan-TAS-tee-ko</td><td><em>¡Qué idea tan fantástica!</em></td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Cognate Sentences — Read, Understand, Absorb</div>
+  <div class="sent-builder">
+    <h4>🎯 Real Sentences Loaded with Cognates — Understand 80-90% at a Glance</h4>
+    <div class="sent-row">
+      <span class="sblk art">La</span><span class="sblk sub">organización</span><span class="sblk adj">internacional</span><span class="sblk vrb">celebra</span><span class="sblk art">la</span><span class="sblk obj">educación</span><span class="sblk adj">universal</span>
+    </div>
+    <div class="sent-trans">The international organisation celebrates universal education. (7/7 words are cognates!)</div>
+
+    <div class="sent-row" style="margin-top:.6rem;">
+      <span class="sblk sub">El</span><span class="sblk sub">hospital</span><span class="sblk adj">regional</span><span class="sblk vrb">necesita</span><span class="sblk obj">voluntarios</span><span class="sblk adj">responsables</span><span class="sblk adv">y</span><span class="sblk obj">profesionales</span>
+    </div>
+    <div class="sent-trans">The regional hospital needs responsible and professional volunteers.</div>
+
+    <div class="sent-row" style="margin-top:.6rem;">
+      <span class="sblk art">La</span><span class="sblk sub">comunicación</span><span class="sblk adj">eficiente</span><span class="sblk vrb">es</span><span class="sblk obj">fundamental</span><span class="sblk prep">para</span><span class="sblk art">el</span><span class="sblk obj">progreso</span><span class="sblk adj">social</span>
+    </div>
+    <div class="sent-trans">Efficient communication is fundamental for social progress.</div>
+
+    <div class="sent-row" style="margin-top:.6rem;">
+      <span class="sblk art">El</span><span class="sblk sub">artista</span><span class="sblk adj">famoso</span><span class="sblk vrb">usa</span><span class="sblk obj">técnicas</span><span class="sblk adj">innovadoras</span><span class="sblk prep">en</span><span class="sblk art">su</span><span class="sblk obj">arte</span><span class="sblk adj">digital</span>
+    </div>
+    <div class="sent-trans">The famous artist uses innovative techniques in their digital art.</div>
+  </div>
+
+  <div class="qc" id="q7">
+    <div class="qbdg">Module 7 Quiz</div>
+    <div class="qq">What does "La situación internacional es imposible de ignorar completamente" mean?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q7',this,'w')">The international organisation is possible to ignore nationally</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">The international situation is impossible to ignore completely</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">The international city is possible to see completely</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">International education is impossible to complete nationally</button>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(8)">Next: False Friends ⚠️ →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 8 ══════════════════════ -->
+<div class="mod m8" id="mod8">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">⚠️</div>
+    <div class="mhd-info">
+      <h2>Módulo 8: False Friends — The Words That Will Trick You</h2>
+      <p>Falsos amigos — words that look identical to English but mean something completely different. Knowing these prevents embarrassing and sometimes hilarious mistakes.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~28 min</span>
+      <span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">⚠️ Critical</span>
+    </div>
+  </div>
+
+  <div class="sl">The Most Dangerous False Friends — Memorise These!</div>
+
+  <!-- SVG False Friends Visual -->
+  <div class="illus">
+    <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#fce8ed,#f5f0ff);">
+      <rect x="0" y="0" width="900" height="32" fill="rgba(224,145,168,.2)"/>
+      <text x="450" y="21" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">⚠️ FALSOS AMIGOS — False Friends: They Look the Same but Mean Something Different!</text>
+      <!-- embarrassed -->
+      <rect x="15" y="42" width="165" height="145" rx="12" fill="#fff0f5" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="97" y="65" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">embarrassed</text>
+      <text x="97" y="82" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">= ashamed/red-faced</text>
+      <line x1="97" y1="90" x2="97" y2="105" stroke="#e091a8" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="97" y="118" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">embarazada</text>
+      <text x="97" y="135" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">= PREGNANT!</text>
+      <text x="97" y="160" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Correct: avergonzada</text>
+      <!-- exitoso -->
+      <rect x="195" y="42" width="155" height="145" rx="12" fill="#fff0f5" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="272" y="65" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">excited</text>
+      <text x="272" y="82" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">= thrilled/eager</text>
+      <line x1="272" y1="90" x2="272" y2="105" stroke="#e091a8" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="272" y="118" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">exitado</text>
+      <text x="272" y="135" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">= aroused 🚫</text>
+      <text x="272" y="160" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Correct: emocionada</text>
+      <!-- library -->
+      <rect x="365" y="42" width="155" height="145" rx="12" fill="#fff0f5" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="442" y="65" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">library</text>
+      <text x="442" y="82" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">= place of books</text>
+      <line x1="442" y1="90" x2="442" y2="105" stroke="#e091a8" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="442" y="118" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">librería</text>
+      <text x="442" y="135" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">= BOOKSHOP!</text>
+      <text x="442" y="160" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Correct: biblioteca</text>
+      <!-- carpet -->
+      <rect x="535" y="42" width="155" height="145" rx="12" fill="#fff0f5" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="612" y="65" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">carpet</text>
+      <text x="612" y="82" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">= floor covering</text>
+      <line x1="612" y1="90" x2="612" y2="105" stroke="#e091a8" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="612" y="118" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">carpeta</text>
+      <text x="612" y="135" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">= FOLDER!</text>
+      <text x="612" y="160" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Correct: alfombra</text>
+      <!-- sensible -->
+      <rect x="705" y="42" width="180" height="145" rx="12" fill="#fff0f5" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="795" y="65" text-anchor="middle" font-size="11" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">sensible</text>
+      <text x="795" y="82" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">= reasonable/wise</text>
+      <line x1="795" y1="90" x2="795" y2="105" stroke="#e091a8" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="795" y="118" text-anchor="middle" font-size="12" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">sensible</text>
+      <text x="795" y="135" text-anchor="middle" font-size="11" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">= SENSITIVE!</text>
+      <text x="795" y="160" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Correct: sensato/a</text>
+    </svg>
+  </div>
+
+  <div class="sl">The Complete False Friends Master List</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>English Word</th><th>Looks Like Spanish...</th><th>Spanish Word Means</th><th>Correct Spanish Word</th></tr>
+      <tr><td>embarrassed</td><td class="hil">embarazada</td><td class="nt">PREGNANT!</td><td class="grn">avergonzada (ashamed)</td></tr>
+      <tr><td>excited</td><td class="hil">exitado/a</td><td class="nt">sexually aroused 🚫</td><td class="grn">emocionado/a or entusiasmado/a</td></tr>
+      <tr><td>library</td><td class="hil">librería</td><td class="nt">bookshop / bookstore</td><td class="grn">la biblioteca</td></tr>
+      <tr><td>carpet</td><td class="hil">carpeta</td><td class="nt">folder / binder</td><td class="grn">la alfombra</td></tr>
+      <tr><td>sensible</td><td class="hil">sensible</td><td class="nt">sensitive (emotional)</td><td class="grn">sensato/a (wise, reasonable)</td></tr>
+      <tr><td>actually</td><td class="hil">actualmente</td><td class="nt">currently / nowadays</td><td class="grn">en realidad / de hecho</td></tr>
+      <tr><td>eventually</td><td class="hil">eventualmente</td><td class="nt">possibly / occasionally</td><td class="grn">finalmente / al final</td></tr>
+      <tr><td>success</td><td class="hil">suceso</td><td class="nt">event / happening</td><td class="grn">el éxito (success)</td></tr>
+      <tr><td>exit</td><td class="hil">éxito</td><td class="nt">SUCCESS! 🎉</td><td class="grn">la salida (exit/door)</td></tr>
+      <tr><td>large</td><td class="hil">largo/a</td><td class="nt">long (length)</td><td class="grn">grande (big/large)</td></tr>
+      <tr><td>introduce</td><td class="hil">introducir</td><td class="nt">to insert / bring in</td><td class="grn">presentar (introduce a person)</td></tr>
+      <tr><td>lecture</td><td class="hil">lectura</td><td class="nt">reading (the act of)</td><td class="grn">la conferencia / charla</td></tr>
+      <tr><td>fabric</td><td class="hil">fábrica</td><td class="nt">factory / manufacturing plant</td><td class="grn">la tela / el tejido</td></tr>
+      <tr><td>collar</td><td class="hil">collar</td><td class="nt">necklace! (not collar)</td><td class="grn">el cuello (neck/shirt collar)</td></tr>
+      <tr><td>pretend</td><td class="hil">pretender</td><td class="nt">to try to / to aspire to</td><td class="grn">fingir / hacer como si</td></tr>
+      <tr><td>constipated</td><td class="hil">constipado</td><td class="nt">having a COLD (head cold)</td><td class="grn">estreñido (constipated medically)</td></tr>
+    </table>
+  </div>
+
+  <div class="warn"><strong>The "éxito" trap — THE most common mistake:</strong> English speakers see "éxito" and think EXIT door. But <em>éxito</em> means SUCCESS! The opposite trap: "exit" in Spanish is <em>la salida</em> (literally: the exit/departure). So when you see a sign saying "ÉXITO" in a store, they're saying "SUCCESS!" (it's actually a Colombian supermarket chain too!)</div>
+
+  <div class="qc" id="q8">
+    <div class="qbdg">Module 8 Quiz</div>
+    <div class="qq">You want to tell someone "I'm excited about the trip!" — which word do you NOT use and why?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q8',this,'w')">Estoy contenta — wrong register</button>
+      <button class="qopt" onclick="chk('q8',this,'c')">NOT "exitada" — it means aroused (false friend!). Say "emocionada" or "entusiasmada"</button>
+      <button class="qopt" onclick="chk('q8',this,'w')">Estoy nerviosa — too negative</button>
+      <button class="qopt" onclick="chk('q8',this,'w')">Estoy feliz — wrong tense</button>
+    </div>
+    <div class="qfb" id="q8-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(9)">Next: Prefix Patterns →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 9 ══════════════════════ -->
+<div class="mod m9" id="mod9">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">🔮</div>
+    <div class="mhd-info">
+      <h2>Módulo 9: Prefix & Suffix Patterns — Build Words Infinitely</h2>
+      <p>Master Spanish prefixes and suffixes to not just recognise words but CONSTRUCT new ones — the key to truly generative vocabulary.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~34 min</span>
+      <span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Word Building</span>
+    </div>
+  </div>
+
+  <div class="sl">Spanish Prefixes That Mirror English</div>
+  <div class="affix-grid">
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">re-</span><span class="affix-mean">again / back (same as English!)</span><span class="affix-ex">re-hacer (redo) · re-leer (reread) · re-gresar (return)</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">des- / in-</span><span class="affix-mean">un- / dis- / not (negation)</span><span class="affix-ex">des-hacer (undo) · in-feliz (unhappy) · des-cansar (to rest = un-tire)</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">pre-</span><span class="affix-mean">before / pre- (same!)</span><span class="affix-ex">pre-parar (prepare) · pre-ver (foresee) · pre-histórico</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">inter-</span><span class="affix-mean">between / inter- (same!)</span><span class="affix-ex">inter-nacional · inter-net · inter-venir (intervene)</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">super- / sobre-</span><span class="affix-mean">above / super (same!)</span><span class="affix-ex">super-héroe · super-mercado · sobre-vivir (survive)</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">auto-</span><span class="affix-mean">self / auto- (same!)</span><span class="affix-ex">auto-móvil (car) · auto-retrato (self-portrait) · auto-maticamente</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">bi- / tri-</span><span class="affix-mean">two / three (same!)</span><span class="affix-ex">bi-lingüe (bilingual) · tri-angular · bi-ciclo (bicycle)</span></div>
+    <div class="affix"><span class="affix-en">Prefix</span><span class="affix-fix">anti-</span><span class="affix-mean">against / anti- (same!)</span><span class="affix-ex">anti-biótico (antibiotic) · anti-cuado (old-fashioned)</span></div>
+  </div>
+
+  <div class="sl">Power Suffixes — Build New Words from Known Roots</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Suffix</th><th>Meaning</th><th>Examples</th><th>Pronunciation</th></tr>
+      <tr><td class="hil">-ito / -ita</td><td>small / affectionate (diminutive)</td><td class="pc2">perro→perrito (little dog) · casa→casita (little house) · café→cafecito (dear little coffee)</td><td class="nt">Most used native suffix! Shows affection</td></tr>
+      <tr><td class="hil">-ísimo / -ísima</td><td>very/extremely (superlative)</td><td class="pc2">rico→riquísimo (very delicious!) · bueno→buenísimo · grande→grandísimo</td><td class="nt">Add to any adjective for maximum emphasis</td></tr>
+      <tr><td class="hil">-ero / -era</td><td>person who makes/does + place</td><td class="pc2">pan→panadero (baker) · café→cafetero (coffee grower) · zapato→zapatero (shoemaker)</td><td class="nt">Very productive pattern</td></tr>
+      <tr><td class="hil">-ería</td><td>shop / profession</td><td class="pc2">pan→panadería (bakery) · zapato→zapatería (shoe shop) · carne→carnicería (butcher)</td><td class="nt">Always a place or shop</td></tr>
+      <tr><td class="hil">-mente</td><td>adverb maker (-ly)</td><td class="pc2">rápido→rápidamente · normal→normalmente · triste→tristemente</td><td class="nt">Already covered — use it everywhere!</td></tr>
+      <tr><td class="hil">-dor / -dora</td><td>agent / doer (person or machine)</td><td class="pc2">nadar→nadador (swimmer) · trabajar→trabajador (worker) · lavar→lavadora (washing machine)</td><td class="nt">Also applies to machines!</td></tr>
+      <tr><td class="hil">-ción / -sión</td><td>abstract noun (process/state)</td><td class="pc2">comunicar→comunicación · expresar→expresión · hablar→hablación (rare)</td><td class="nt">Already covered — but also applies to verbs!</td></tr>
+      <tr><td class="hil">-mente (2)</td><td>Used with body/quality +mente</td><td class="pc2">cuerpo→corporalmente · espíritu→espiritualmente · mente→mentalmente</td><td class="nt">Mind, body, spirit in -mente!</td></tr>
+    </table>
+  </div>
+
+  <div class="hl g"><strong>The -ísimo superpower:</strong> Any adjective + -ísimo = SUPER version. <em>rico → riquísimo</em> (very delicious!) · <em>guapo → guapísimo</em> (extremely handsome) · <em>importante → importantísimo</em>. Native speakers use this constantly instead of saying "muy muy." <em>¡Está buenísimo!</em> sounds 100× more natural than <em>¡Está muy muy bueno!</em></div>
+
+  <div class="qc" id="q9">
+    <div class="qbdg">Module 9 Quiz</div>
+    <div class="qq">Using the suffix -ería, what would you call a place that sells flowers (flores)?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q9',this,'w')">la floral</button>
+      <button class="qopt" onclick="chk('q9',this,'c')">la floristería (flower shop) — flores/florista + -ería</button>
+      <button class="qopt" onclick="chk('q9',this,'w')">la florístico</button>
+      <button class="qopt" onclick="chk('q9',this,'w')">el florero (that means vase!)</button>
+    </div>
+    <div class="qfb" id="q9-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(10)">Next: Advanced Patterns →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 10 ══════════════════════ -->
+<div class="mod m10" id="mod10">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--lil-l),var(--grn-l));">🔬</div>
+    <div class="mhd-info">
+      <h2>Módulo 10: Advanced Patterns — Sound Shifts & Spanish Quirks</h2>
+      <p>The more subtle patterns: how English F becomes Spanish H, how Latin roots survived differently, and the phonological clues that make guessing words scientific.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~32 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Advanced</span>
+    </div>
+  </div>
+
+  <div class="sl">Sound Shift Patterns — English F → Spanish H (Medieval Sound Change)</div>
+  <div class="pattern-box">
+    <div class="pattern-title">🔀 English F/PH → Spanish H (Silent!) — A Medieval Sound Shift</div>
+    <div class="pattern-rule"><strong>The historical rule:</strong> Latin words starting with F- underwent a shift in Spanish: the F became H (which is SILENT). This is why English keeps the F sound (via French), while Spanish has the silent H. Once you know this, many words unlock!</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">son (Latin: filius)</span><span class="es">el hijo</span><span class="pr">EE-ho (H silent!)</span></div>
+      <div class="pe-card"><span class="en">daughter (filia)</span><span class="es">la hija</span><span class="pr">EE-ha (H silent!)</span></div>
+      <div class="pe-card"><span class="en">speak (fabulare)</span><span class="es">hablar</span><span class="pr">a-BLAR</span></div>
+      <div class="pe-card"><span class="en">flour (farina)</span><span class="es">la harina</span><span class="pr">a-REE-na</span></div>
+      <div class="pe-card"><span class="en">iron (ferrum)</span><span class="es">el hierro</span><span class="pr">YEH-rro</span></div>
+      <div class="pe-card"><span class="en">fig (ficus)</span><span class="es">el higo</span><span class="pr">EE-go</span></div>
+    </div>
+  </div>
+
+  <div class="sl">The -ct- Pattern: English keeps -ct-, Spanish drops the C</div>
+  <div class="pattern-box">
+    <div class="pattern-title">📐 English -CT- → Spanish -C- or -T- (C dropped)</div>
+    <div class="pattern-rule"><strong>The rule:</strong> Many English words with -ct- come from Latin -ct-. Spanish simplified this cluster by dropping one consonant. Once you see this pattern, hundreds of words match.</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">perfect</span><span class="es">perfecto</span><span class="pr">per-FEK-to</span></div>
+      <div class="pe-card"><span class="en">direct</span><span class="es">directo</span><span class="pr">dee-REK-to</span></div>
+      <div class="pe-card"><span class="en">exact</span><span class="es">exacto</span><span class="pr">ek-SAK-to</span></div>
+      <div class="pe-card"><span class="en">act</span><span class="es">acto</span><span class="pr">AK-to</span></div>
+      <div class="pe-card"><span class="en">fact</span><span class="es">el hecho</span><span class="pr">E-cho (ct→ch!)</span></div>
+      <div class="pe-card"><span class="en">night (noctis)</span><span class="es">la noche</span><span class="pr">NO-che (ct→ch!)</span></div>
+      <div class="pe-card"><span class="en">eight (octo)</span><span class="es">ocho</span><span class="pr">O-cho (ct→ch!)</span></div>
+      <div class="pe-card"><span class="en">milk (lacte)</span><span class="es">la leche</span><span class="pr">LE-che (ct→ch!)</span></div>
+    </div>
+  </div>
+
+  <div class="hl b"><strong>The -ct- → -ch- discovery:</strong> Latin -ct- regularly became -ch- in Spanish! <em>noctis → noche</em> (night) · <em>octo → ocho</em> (eight) · <em>lacte → leche</em> (milk) · <em>factu → hecho</em> (done/fact). This is beautiful — each Spanish CH in these words hides an ancient Latin -CT- cluster!</div>
+
+  <div class="sl">The Double Letter Simplification Pattern</div>
+  <div class="pattern-box">
+    <div class="pattern-title">✂️ English Double Consonants → Spanish Single</div>
+    <div class="pattern-rule"><strong>The rule:</strong> English words with double consonants (tt, pp, cc, ff) from French/Latin often become single consonants in Spanish (except rr and ll which are intentional!).</div>
+    <div class="pattern-examples">
+      <div class="pe-card"><span class="en">effect (ff)</span><span class="es">el efecto</span><span class="pr">e-FEK-to</span></div>
+      <div class="pe-card"><span class="en">office (ff)</span><span class="es">la oficina</span><span class="pr">o-fee-SEE-na</span></div>
+      <div class="pe-card"><span class="en">attention (tt)</span><span class="es">la atención</span><span class="pr">a-ten-SYON</span></div>
+      <div class="pe-card"><span class="en">professor (ss)</span><span class="es">el profesor</span><span class="pr">pro-fe-SOR</span></div>
+      <div class="pe-card"><span class="en">different (ff)</span><span class="es">diferente</span><span class="pr">dee-fe-REN-te</span></div>
+      <div class="pe-card"><span class="en">commission (mm)</span><span class="es">la comisión</span><span class="pr">ko-mee-SYON</span></div>
+    </div>
+  </div>
+
+  <div class="sl">The Complete Pattern System — Your Cheat Sheet</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>See English...</th><th>Try Spanish...</th><th>Reliability</th><th>Exceptions to watch</th></tr>
+      <tr><td class="hil">-tion</td><td>-ción (fem)</td><td class="grn">98% reliable</td><td class="nt">question→cuestión · version→versión</td></tr>
+      <tr><td class="hil">-ty</td><td>-dad/-tad (fem)</td><td class="grn">90% reliable</td><td class="nt">city→ciudad · duty→deber</td></tr>
+      <tr><td class="hil">-ous</td><td>-oso/-osa</td><td class="grn">85% reliable</td><td class="nt">serious→serio · various→varios</td></tr>
+      <tr><td class="hil">-al</td><td>-al (same!)</td><td class="grn">95% reliable</td><td class="nt">few exceptions</td></tr>
+      <tr><td class="hil">-ic</td><td>-ico/-ica</td><td class="grn">90% reliable</td><td class="nt">music→música (accent!)</td></tr>
+      <tr><td class="hil">-ible/-able</td><td>-ible/-able (same!)</td><td class="grn">92% reliable</td><td class="nt">comfortable→cómodo</td></tr>
+      <tr><td class="hil">-ive</td><td>-ivo/-iva</td><td class="grn">88% reliable</td><td class="nt">native→nativo ✓</td></tr>
+      <tr><td class="hil">-ate (verb)</td><td>-ar verb</td><td class="grn">85% reliable</td><td class="nt">create→crear · hate→odiar</td></tr>
+      <tr><td class="hil">-ist</td><td>-ista</td><td class="grn">95% reliable</td><td class="nt">few exceptions</td></tr>
+      <tr><td class="hil">-ly (adverb)</td><td>-mente</td><td class="grn">92% reliable</td><td class="nt">quickly→rápidamente ✓</td></tr>
+      <tr><td class="hil">-ment</td><td>-mento/-miento</td><td class="grn">80% reliable</td><td class="nt">government→gobierno ⚠️</td></tr>
+      <tr><td class="hil">-fy (verb)</td><td>-ficar</td><td class="grn">90% reliable</td><td class="nt">simplify→simplificar ✓</td></tr>
+    </table>
+  </div>
+
+  <div class="qc" id="q10">
+    <div class="qbdg">Module 10 Quiz</div>
+    <div class="qq">Latin "-ct-" regularly became "-ch-" in Spanish. Which of these is the correct Spanish word for "eight" (Latin: octo)?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q10',this,'w')">octo</button>
+      <button class="qopt" onclick="chk('q10',this,'c')">ocho (Latin octo → Spanish ocho, -ct- became -ch-)</button>
+      <button class="qopt" onclick="chk('q10',this,'w')">occo</button>
+      <button class="qopt" onclick="chk('q10',this,'w')">otto</button>
+    </div>
+    <div class="qfb" id="q10-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(11)">Final Module: Your Roadmap →</button>
+</div>
+
+<!-- ══════════════════════ MODULE 11 ══════════════════════ -->
+<div class="mod m11" id="mod11">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));">🗺️</div>
+    <div class="mhd-info">
+      <h2>Módulo 11: Tu Hoja de Ruta — Your Complete Learning Roadmap</h2>
+      <p>Everything you've learned consolidated + a structured, month-by-month roadmap to Spanish fluency — what to do next, what to use, and how to track your progress.</p>
+    </div>
+    <div class="mmeta">
+      <span class="ttag">⏱ ~25 min</span>
+      <span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Your Future</span>
+    </div>
+  </div>
+
+  <div class="sl">Everything You Now Know — Your Skills Inventory</div>
+
+  <!-- Consolidated Stats SVG -->
+  <div class="illus">
+    <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#f5f0ff,#fff5f8,#eef7ff);">
+      <rect x="0" y="0" width="900" height="30" fill="rgba(169,143,212,.12)"/>
+      <text x="450" y="21" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">🏆 Tu Inventario de Habilidades — Your Skills After This Course</text>
+      <!-- Stat blocks -->
+      <rect x="15" y="40" width="155" height="165" rx="14" fill="#e8ddf8" stroke="#a98fd4" stroke-width="1.5"/>
+      <text x="92" y="75" text-anchor="middle" font-size="36" font-weight="bold" fill="#6e48b8" font-family="Nunito,Arial">1000+</text>
+      <text x="92" y="98" text-anchor="middle" font-size="11" fill="#6e48b8" font-family="Nunito,Arial">Cognates &amp; Pattern</text>
+      <text x="92" y="112" text-anchor="middle" font-size="11" fill="#6e48b8" font-family="Nunito,Arial">words recognised</text>
+      <text x="92" y="160" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-tion/-cion · -ty/-dad</text>
+      <text x="92" y="175" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-ous/-oso · -al/-al</text>
+      <text x="92" y="190" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-ible · -ist · -ment</text>
+      <rect x="186" y="40" width="155" height="165" rx="14" fill="#fce8ed" stroke="#e091a8" stroke-width="1.5"/>
+      <text x="263" y="75" text-anchor="middle" font-size="36" font-weight="bold" fill="#b84d6e" font-family="Nunito,Arial">7</text>
+      <text x="263" y="95" text-anchor="middle" font-size="11" fill="#b84d6e" font-family="Nunito,Arial">Sentence structure</text>
+      <text x="263" y="109" text-anchor="middle" font-size="11" fill="#b84d6e" font-family="Nunito,Arial">rules mastered</text>
+      <text x="263" y="155" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">SVO order · Negation</text>
+      <text x="263" y="170" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Questions · Agreement</text>
+      <text x="263" y="185" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">Adj position · Subject drop</text>
+      <rect x="357" y="40" width="155" height="165" rx="14" fill="#dceefa" stroke="#7db8e0" stroke-width="1.5"/>
+      <text x="434" y="75" text-anchor="middle" font-size="36" font-weight="bold" fill="#2f7ab8" font-family="Nunito,Arial">12</text>
+      <text x="434" y="95" text-anchor="middle" font-size="11" fill="#2f7ab8" font-family="Nunito,Arial">Pattern types you</text>
+      <text x="434" y="109" text-anchor="middle" font-size="11" fill="#2f7ab8" font-family="Nunito,Arial">can apply</text>
+      <text x="434" y="155" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-tion · -ty · -al · -ous</text>
+      <text x="434" y="170" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-ive · -ible · -ist · -ate</text>
+      <text x="434" y="185" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-fy · -ly · -ment · sound shifts</text>
+      <rect x="528" y="40" width="155" height="165" rx="14" fill="#e6f9f1" stroke="#52c496" stroke-width="1.5"/>
+      <text x="605" y="75" text-anchor="middle" font-size="36" font-weight="bold" fill="#1a7a50" font-family="Nunito,Arial">16</text>
+      <text x="605" y="95" text-anchor="middle" font-size="11" fill="#1a7a50" font-family="Nunito,Arial">False friends you'll</text>
+      <text x="605" y="109" text-anchor="middle" font-size="11" fill="#1a7a50" font-family="Nunito,Arial">never confuse again</text>
+      <text x="605" y="155" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">embarazada · exitado</text>
+      <text x="605" y="170" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">librería · sensible</text>
+      <text x="605" y="185" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">actually · éxito</text>
+      <rect x="699" y="40" width="186" height="165" rx="14" fill="#fff9e6" stroke="#f5c842" stroke-width="1.5"/>
+      <text x="792" y="75" text-anchor="middle" font-size="36" font-weight="bold" fill="#a06818" font-family="Nunito,Arial">∞</text>
+      <text x="792" y="95" text-anchor="middle" font-size="11" fill="#a06818" font-family="Nunito,Arial">New words you can</text>
+      <text x="792" y="109" text-anchor="middle" font-size="11" fill="#a06818" font-family="Nunito,Arial">BUILD with suffixes</text>
+      <text x="792" y="155" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-ito/-ísimo/-ería</text>
+      <text x="792" y="170" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">-dor/-ción/-mente</text>
+      <text x="792" y="185" text-anchor="middle" font-size="9.5" fill="#8a7a9a" font-family="Nunito,Arial">re-/des-/pre-/super-</text>
+    </svg>
+  </div>
+
+  <div class="sl">Tu Hoja de Ruta — Month-by-Month Learning Plan</div>
+
+  <div class="roadmap">
+    <h4>🗺 The Realistic Path to Spanish Fluency — With These Skills as Your Foundation</h4>
+    <div class="rm-item">
+      <div class="rm-num" style="background:var(--lil-l);color:var(--lil-d);">1</div>
+      <div class="rm-info">
+        <h5>Month 1 — Consolidation + First Sentences (You start here!)</h5>
+        <p>Review all patterns from this course daily for 10 minutes. Build 5 original sentences using cognates. Learn 20 verbs in present tense. Start a vocabulary notebook organised by pattern (-ción words, -dad words, etc.). Target: read a simple Spanish text with 70% comprehension using pattern recognition.</p>
+        <div class="rm-time">⏱ 20-30 min/day · Anki app for patterns · HelloTalk for native partners</div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-num" style="background:var(--pnk-l);color:var(--pnk-d);">2-3</div>
+      <div class="rm-info">
+        <h5>Months 2-3 — Grammar Solidification</h5>
+        <p>Master past tense (pretérito: comí, fui, hablé) and imperfect (comía, era, tenía). Learn 100 core verbs with all conjugations. Add ser/estar nuances. Begin reading children's books or graded readers (Level A2). Use the sentence structure from Module 2 every day in your writing.</p>
+        <div class="rm-time">⏱ 30 min/day · Language Transfer audio course (free!) · Dreaming Spanish (YouTube)</div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-num" style="background:var(--blu-l);color:var(--blu-d);">4-6</div>
+      <div class="rm-info">
+        <h5>Months 4-6 — Active Speaking Phase</h5>
+        <p>Get a language partner on iTalki, Tandem or Preply. Have 3 conversations per week in Spanish. Learn subjunctive mood basics (para que, espero que, quiero que). Start watching Spanish TV with Spanish subtitles — La Casa de Papel (Spain), Club de Cuervos (Mexico), Narcos (Colombia). Your pattern recognition will help you decode new words in real time.</p>
+        <div class="rm-time">⏱ 45 min/day · iTalki tutors · Spanish Netflix + subtitles</div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-num" style="background:var(--grn-l);color:var(--grn-d);">7-9</div>
+      <div class="rm-info">
+        <h5>Months 7-9 — Intermediate Breakthrough (B1 Level)</h5>
+        <p>Read a real Spanish novel (start with "El Alquimista" by Paulo Coelho or "Como agua para chocolate" by Laura Esquivel). Write a daily journal in Spanish — one paragraph minimum. Master compound tenses: present perfect (he comido), conditional (comería). You'll understand 60-70% of real native speech.</p>
+        <div class="rm-time">⏱ 1 hour/day · Real books with dictionary · Voice journaling</div>
+      </div>
+    </div>
+    <div class="rm-item">
+      <div class="rm-num" style="background:#fff9e6;color:#a06818;border:1.5px solid #f5c842;">10-12</div>
+      <div class="rm-info">
+        <h5>Months 10-12 — Advanced Integration (B2 Level)</h5>
+        <p>Listen to Spanish podcasts (Español con Juan, Hoy Hablamos, Radio Ambulante). Read Spanish news (El País, BBC Mundo). Pursue DELE B2 certification if desired. At this stage, your pattern-recognition skills give you an enormous vocabulary advantage — thousands of new cognates become transparent. Aim for: thinking in Spanish at least partially.</p>
+        <div class="rm-time">⏱ Immersion as much as possible · Podcasts · Penpal writing</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Your Daily Practice System — 20 Minutes That Work</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Minutes</th><th>Activity</th><th>Tool</th><th>What It Builds</th></tr>
+      <tr><td class="hil">5 min</td><td>Anki flashcard review — pattern cognates</td><td class="pc2">Anki app (free)</td><td class="grn">Vocabulary retention</td></tr>
+      <tr><td class="hil">5 min</td><td>Write 3 Spanish sentences using today's vocabulary</td><td class="pc2">Notebook / Notes app</td><td class="grn">Sentence construction</td></tr>
+      <tr><td class="hil">5 min</td><td>Listen to Spanish audio (podcast, video, song)</td><td class="pc2">Spotify, YouTube</td><td class="grn">Listening comprehension</td></tr>
+      <tr><td class="hil">5 min</td><td>Read 1 paragraph of Spanish text (graded reader)</td><td class="pc2">Graded readers app</td><td class="grn">Pattern recognition</td></tr>
+      <tr><td class="hil">+10 min bonus</td><td>Text a language partner in Spanish via WhatsApp</td><td class="pc2">Tandem / HelloTalk</td><td class="grn">Real-world use</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">The Best Free Resources — Curated for Pattern Learners</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Resource</th><th>What It Is</th><th>Why Perfect for You</th><th>Skill Level</th></tr>
+      <tr><td class="hil">Language Transfer Spanish</td><td>Free audio course by Mihalis Eleftheriou</td><td class="grn">Built ENTIRELY on the pattern + cognate approach! Perfect complement to this course</td><td class="pc2">Beginner</td></tr>
+      <tr><td class="hil">Dreaming Spanish (YouTube)</td><td>Comprehensible input videos — all in Spanish</td><td class="grn">Your pattern recognition helps you understand more than you think</td><td class="pc2">Beginner → Advanced</td></tr>
+      <tr><td class="hil">Anki (app)</td><td>Spaced repetition flashcards</td><td class="grn">Create pattern-based decks: all -ción words, all -dad words etc.</td><td class="pc2">All levels</td></tr>
+      <tr><td class="hil">Conjuguemos.com</td><td>Free verb conjugation practice</td><td class="grn">Drill the verb endings from Module 2 until automatic</td><td class="pc2">Beginner → Intermediate</td></tr>
+      <tr><td class="hil">BBC Mundo / El País</td><td>Spanish news websites</td><td class="grn">Journalism = loads of cognates! Your patterns will fire constantly</td><td class="pc2">Intermediate → Advanced</td></tr>
+      <tr><td class="hil">iTalki.com</td><td>Find native Spanish tutors</td><td class="grn">Community tutors are affordable; use your patterns to show off!</td><td class="pc2">All levels</td></tr>
+      <tr><td class="hil">Radio Ambulante</td><td>NPR-style Spanish podcast</td><td class="grn">Slow, clear narration from across Latin America — great for patterns</td><td class="pc2">B1+</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Your 10 Most Important Habits Going Forward</div>
+  <div class="practice">
+    <div class="prac-title">🚀 10 Habits That Will Get You Fluent</div>
+    <div class="prac-item">Every time you learn an English word, check if it has a Spanish cognate using the patterns from this course. It will 9 times out of 10.</div>
+    <div class="prac-item">Never learn a noun without its article. Learn "la educación" not just "educación" — gender is non-negotiable.</div>
+    <div class="prac-item">When writing Spanish, consciously apply the adjective-after-noun rule EVERY time. It will become automatic within a month.</div>
+    <div class="prac-item">Use -ísimo every day. When something is good: buenísimo. When it's big: grandísimo. When it's important: importantísimo. This makes you sound immediately native.</div>
+    <div class="prac-item">Keep a "False Friends" notebook and add to it whenever you discover a new one. They are MEMORABLE because they're funny.</div>
+    <div class="prac-item">When you see a Spanish word you don't know, DON'T look it up immediately. Try the pattern approach first. Can you guess it?</div>
+    <div class="prac-item">Every week, read one Spanish text — even just a social media caption — and circle every cognate you spot. Track your success rate improving.</div>
+    <div class="prac-item">Practise -mente adverbs in conversation: replace "muy bien" with "perfectamente" · replace "muy rápido" with "rápidamente." This upgrades your Spanish instantly.</div>
+    <div class="prac-item">Start the Language Transfer Spanish audio course this week — it is the perfect audio companion to this written course. It's free and completely based on patterns.</div>
+    <div class="prac-item">Celebrate every milestone: 100 cognates recognised, first full conversation, first book finished. Language learning is a long-term project — the patterns you now know are your compound interest.</div>
+  </div>
+
+  <div class="sl">Final Grand Quizzes</div>
+  <div class="qc" id="q11a">
+    <div class="qbdg">Final Quiz A — Pattern Mastery</div>
+    <div class="qq">Using the patterns from this course, what is the most likely Spanish translation of the English word "motivation"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q11a',this,'w')">la motivito (using -ito suffix)</button>
+      <button class="qopt" onclick="chk('q11a',this,'c')">la motivación (motivation → -tion → -ción, feminine)</button>
+      <button class="qopt" onclick="chk('q11a',this,'w')">el motivar (infinitive verb form)</button>
+      <button class="qopt" onclick="chk('q11a',this,'w')">motivoso (adjective pattern -ous)</button>
+    </div>
+    <div class="qfb" id="q11a-fb"></div>
+  </div>
+
+  <div class="qc" id="q11b" style="margin-top:1rem;">
+    <div class="qbdg">Final Quiz B — Sentence Structure</div>
+    <div class="qq">Translate to Spanish: "The young artist creatively uses natural materials." (hint: adjective after noun, -mente adverb, -al adjective unchanged)</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q11b',this,'w')">La joven artista usa creative natural materiales.</button>
+      <button class="qopt" onclick="chk('q11b',this,'c')">La artista joven usa creativamente materiales naturales.</button>
+      <button class="qopt" onclick="chk('q11b',this,'w')">El artista joven usa creativamiente materiales naturale.</button>
+      <button class="qopt" onclick="chk('q11b',this,'w')">La artista joven usa creativo materiales naturales.</button>
+    </div>
+    <div class="qfb" id="q11b-fb"></div>
+  </div>
+
+  <div id="endZone" style="margin-top:1.2rem;">
+    <button class="nxt" onclick="finish()" id="endBtn" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      🌸 ¡Completar el Curso! — I've Mastered the Patterns!
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done">
+      <span class="trophy">🧠</span>
+      <h2>¡Increíble, estudiante de patrones!</h2>
+      <p>You have completed the full 6-hour <em>¡Patrones!</em> course — covering why English and Spanish share 10,000+ words, the full 7-rule Spanish sentence structure system with illustrated diagrams, all major noun/verb/adjective/adverb pattern families, a deep dive on -ción cognates across 6 semantic categories, the 100 most useful cognates in sentences, 16 false friends that will never fool you, prefix and suffix word-building, advanced sound shift patterns, and a complete month-by-month fluency roadmap with the best free resources.</p>
+      <div class="score-ring"><span id="snum">—</span><span>Score</span></div>
+      <p style="margin-top:1rem;"><strong>Start today:</strong> Download Anki and create your first pattern deck. Start Language Transfer Spanish. Write 5 sentences using cognates from this course. You now have the systematic foundation that most Spanish learners never get — use it!</p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:800;color:var(--lil-d);">Los patrones son tus superpoderes. Patterns are your superpowers. 💜</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.pg -->
+
+<script>
+const TOTAL=13;let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('active');if(i===n-1)b.classList.add('active');});
+  document.getElementById('prog').style.width=((n-1)/11*100+9.1)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){
+    btn.classList.add('ok');fb.textContent='✓ ¡Correcto! ¡Excelente trabajo!';fb.className='qfb y';scores[id]=1;
+  }else{
+    btn.classList.add('no');
+    sec.querySelectorAll('.qopt').forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');});
+    fb.textContent='✗ Not quite — correct answer highlighted above.';fb.className='qfb n';scores[id]=0;
+  }
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NECESITAR — The Complete 2-Hour Master Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Nunito:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lil:#c8b4e3;--lil-l:#f0e8ff;--lil-m:#a98fd4;--lil-d:#6e48b8;
+  --pnk:#f2c4ce;--pnk-l:#fce8ed;--pnk-m:#e091a8;--pnk-d:#b84d6e;
+  --blu:#b8d8f0;--blu-l:#dceefa;--blu-m:#7db8e0;--blu-d:#2f7ab8;
+  --grn-l:#e8f8f0;--grn-m:#4caf82;
+  --org-l:#fff3e0;--org-m:#f5a623;
+  --cream:#fefcf8;
+  --tx:#1a1028;--tx-m:#4a3660;--tx-s:#8a7a9a;
+  --bdr:rgba(200,180,227,.22);--sh:0 4px 32px rgba(120,80,180,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--tx);}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(145deg,#c8b4e3 0%,#f2c4ce 40%,#b8d8f0 100%);padding:3.5rem 2rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.hero-art{position:absolute;inset:0;pointer-events:none;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.32);border:1.5px solid rgba(255,255,255,.6);border-radius:100px;padding:5px 20px;font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:1rem;position:relative;z-index:1;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem);color:#fff;text-shadow:0 3px 24px rgba(70,20,120,.2);line-height:1.1;margin-bottom:.5rem;position:relative;z-index:1;}
+.hero-sub{font-size:14.5px;color:rgba(255,255,255,.92);max-width:600px;margin:.5rem auto 1.5rem;line-height:1.65;position:relative;z-index:1;}
+.hero-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:1.4rem;position:relative;z-index:1;}
+.hp{background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.44);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;color:#fff;}
+.prog-bg{background:rgba(255,255,255,.2);border-radius:100px;height:6px;max-width:680px;width:100%;overflow:hidden;margin:0 auto;position:relative;z-index:1;}
+.prog-fill{height:100%;background:rgba(255,255,255,.85);border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1);width:12.5%;}
+
+/* ── NAV ── */
+.tnav{display:flex;gap:5px;padding:.85rem 1.4rem;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr);flex-wrap:wrap;position:sticky;top:0;z-index:300;}
+.nb{padding:6px 12px;border-radius:100px;border:1.5px solid var(--lil-m);background:transparent;color:var(--tx-m);font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{background:var(--lil-l);}
+.nb.active{background:var(--lil-m);color:#fff;}
+.nb.done{background:var(--pnk-l);border-color:var(--pnk-m);color:var(--pnk-d);}
+
+/* ── PAGE ── */
+.pg{padding:2rem 1.5rem;max-width:980px;margin:0 auto;}
+.mod{display:none;animation:fu .4s ease;}
+.mod.active{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── MOD HEADER ── */
+.mhd{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;padding:1.5rem 1.7rem;background:#fff;border-radius:22px;border:1px solid var(--bdr);box-shadow:var(--sh);position:relative;overflow:hidden;}
+.mhd::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;border-radius:22px 0 0 22px;}
+.m1 .mhd::before,.m3 .mhd::before,.m5 .mhd::before,.m7 .mhd::before{background:linear-gradient(180deg,var(--lil-m),var(--pnk-m));}
+.m2 .mhd::before,.m4 .mhd::before,.m6 .mhd::before,.m8 .mhd::before{background:linear-gradient(180deg,var(--pnk-m),var(--blu-m));}
+.micon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;margin-left:6px;}
+.mhd-info h2{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--tx);line-height:1.2;}
+.mhd-info p{font-size:13px;color:var(--tx-s);margin-top:4px;line-height:1.5;}
+.mmeta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.ttag{background:var(--blu-l);color:var(--blu-d);border-radius:100px;padding:4px 13px;font-size:11px;font-weight:700;}
+.ltag{border-radius:100px;padding:3px 12px;font-size:10.5px;font-weight:700;}
+
+/* ── SECTION LABEL ── */
+.sl{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--tx-s);margin:2rem 0 .85rem;display:flex;align-items:center;gap:8px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* ── CONJUGATION TABLE ── */
+.conj-wrap{border-radius:18px;overflow:hidden;border:1px solid var(--bdr);box-shadow:var(--sh);margin:.8rem 0 1.2rem;}
+.conj-title{background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));padding:.9rem 1.4rem;font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:.6rem;}
+.conj-table{width:100%;border-collapse:collapse;background:#fff;}
+.conj-table th{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);padding:9px 14px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.conj-table td{padding:10px 14px;border-bottom:1px solid rgba(200,180,227,.18);font-size:14px;vertical-align:top;}
+.conj-table td.pro{color:var(--tx-s);font-weight:600;}
+.conj-table td.form{font-weight:800;color:var(--lil-d);font-size:1.05rem;}
+.conj-table td.pron{color:var(--blu-d);font-style:italic;font-size:12px;}
+.conj-table td.ex{color:var(--tx-m);font-size:13px;}
+.conj-table tr:nth-child(even) td{background:rgba(237,228,248,.2);}
+.conj-table tr:last-child td{border-bottom:none;}
+.tw{overflow-x:auto;margin:.5rem 0 1.1rem;}
+.vt{width:100%;border-collapse:collapse;font-size:13.5px;}
+.vt th{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));color:var(--lil-d);padding:9px 13px;text-align:left;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
+.vt td{padding:9px 13px;border-bottom:1px solid rgba(200,180,227,.18);color:var(--tx);vertical-align:top;}
+.vt td.hl{font-weight:800;color:var(--lil-d);}
+.vt td.pc{color:var(--blu-d);font-style:italic;font-size:12px;}
+.vt td.nt{color:var(--pnk-d);font-size:12px;font-weight:700;}
+.vt tr:nth-child(even) td{background:rgba(237,228,248,.2);}
+.vt tr:last-child td{border-bottom:none;}
+
+/* ── USE CARD ── */
+.use-card{background:#fff;border-radius:18px;border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--sh);margin:.8rem 0 1.2rem;}
+.use-header{padding:1.1rem 1.4rem .8rem;display:flex;align-items:center;gap:.9rem;}
+.use-num{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));color:#fff;font-weight:900;font-size:1.1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.use-hd h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--tx);}
+.use-hd p{font-size:12.5px;color:var(--tx-s);margin-top:2px;}
+.use-body{padding:.5rem 1.4rem 1.3rem;}
+.use-formula{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.75rem 1rem;margin-bottom:.9rem;font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.use-formula strong{color:var(--lil-d);font-size:1rem;}
+
+/* ── INFINITIVE BUILDER ── */
+.inf-visual{background:#fff;border-radius:18px;border:2px solid var(--lil-l);padding:1.3rem 1.5rem;margin:.8rem 0 1.1rem;box-shadow:var(--sh);}
+.inf-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--lil-d);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;}
+.inf-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(200,180,227,.25);flex-wrap:wrap;}
+.inf-row:last-child{border-bottom:none;}
+.blk-nec{background:linear-gradient(135deg,var(--lil-l),#e0d4f8);border:2px solid var(--lil-m);border-radius:10px;padding:.45rem .85rem;font-size:14px;font-weight:800;color:var(--lil-d);white-space:nowrap;}
+.blk-inf{background:linear-gradient(135deg,var(--pnk-l),#fcd4e0);border:2px solid var(--pnk-m);border-radius:10px;padding:.45rem .85rem;font-size:14px;font-weight:800;color:var(--pnk-d);white-space:nowrap;}
+.blk-obj{background:linear-gradient(135deg,var(--blu-l),#c4e4f4);border:2px solid var(--blu-m);border-radius:10px;padding:.45rem .85rem;font-size:14px;font-weight:800;color:var(--blu-d);white-space:nowrap;}
+.blk-eq{color:var(--tx-s);font-size:1.2rem;padding:0 4px;}
+.inf-meaning{font-size:13.5px;color:var(--tx-m);align-self:center;}
+
+/* ── DIALOGUE ── */
+.dlg{background:linear-gradient(145deg,var(--blu-l),rgba(220,238,250,.2));border-radius:16px;padding:1.2rem;margin:.7rem 0;border:1px solid rgba(184,216,240,.45);}
+.dlg-scene{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.dlg-scene::before{content:'🎬';font-size:.85rem;}
+.msg{margin:6px 0;}
+.msg.r{margin-left:22px;}
+.bbl{background:#fff;border-radius:12px;padding:9px 13px;font-size:13.5px;border:1px solid rgba(200,180,227,.18);}
+.bbl .sp{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.bbl .es{font-weight:700;color:var(--tx);line-height:1.5;}
+.bbl .en{font-size:11.5px;color:var(--tx-s);font-style:italic;margin-top:3px;}
+.bbl .nt{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:700;}
+
+/* ── HIGHLIGHTS ── */
+.hl{background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-left:4px solid var(--pnk-m);border-radius:0 13px 13px 0;padding:.9rem 1.1rem;margin:.7rem 0;font-size:13.5px;line-height:1.75;color:var(--tx-m);}
+.hl strong{color:var(--tx);}
+.hl.b{background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-left-color:var(--blu-m);}
+.hl.p{background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-left-color:var(--lil-m);}
+.hl.g{background:linear-gradient(135deg,var(--grn-l),var(--lil-l));border-left-color:var(--grn-m);}
+.hl.o{background:linear-gradient(135deg,var(--org-l),var(--pnk-l));border-left-color:var(--org-m);}
+.pbox{background:linear-gradient(135deg,#e8f4ff,#f0e8ff);border-radius:14px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(122,160,220,.25);}
+.plbl{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--blu-d);margin-bottom:.5rem;display:flex;align-items:center;gap:5px;}
+.plbl::before{content:'🔊';}
+.ptxt{font-size:13.5px;color:var(--tx-m);line-height:1.85;}
+.ipa{display:inline-block;background:#fff;border:1px solid var(--blu-l);border-radius:4px;padding:1px 7px;font-size:12px;color:var(--blu-d);font-family:monospace;margin:0 2px;}
+.tip{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.tip::before{content:'💡 ';font-size:.95rem;}
+.cul{background:linear-gradient(135deg,#fff9e6,#fff0fa);border-radius:13px;padding:1rem 1.2rem;margin:.7rem 0;border:1px solid rgba(240,190,80,.22);font-size:13.5px;color:var(--tx-m);line-height:1.75;}
+.cul::before{content:'🌟 ';font-size:.95rem;}
+
+/* ── COMPARE ── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:.6rem 0 1rem;}
+.cl{background:var(--lil-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(169,143,212,.28);}
+.cr{background:var(--pnk-l);border-radius:13px;padding:1rem;border:1.5px solid rgba(224,145,168,.28);}
+.cl h4{color:var(--lil-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cr h4{color:var(--pnk-d);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;}
+.cl p,.cr p{font-size:13px;color:var(--tx-m);line-height:1.75;}
+
+/* ── EXAMPLES GRID ── */
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:.5rem 0 1rem;}
+.ex-card{background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:13px;padding:.9rem 1rem;border:1px solid rgba(200,180,227,.2);}
+.ex-es{font-weight:800;color:var(--tx);font-size:14px;line-height:1.5;}
+.ex-en{font-size:12px;color:var(--tx-s);margin-top:3px;font-style:italic;}
+.ex-pr{font-size:11px;color:var(--blu-d);margin-top:2px;}
+.ex-nt{font-size:11px;color:var(--pnk-d);margin-top:3px;font-weight:700;}
+
+/* ── QUIZ ── */
+.qc{background:#fff;border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.3rem;border:1px solid var(--bdr);box-shadow:var(--sh);}
+.qbdg{display:inline-block;background:var(--lil-l);color:var(--lil-d);border-radius:100px;padding:3px 12px;font-size:11px;font-weight:800;margin-bottom:.8rem;}
+.qq{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:.85rem;line-height:1.5;}
+.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--blu-l);border:1.5px solid transparent;border-radius:11px;padding:10px 13px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;color:var(--tx);text-align:left;line-height:1.4;}
+.qopt:hover{border-color:var(--lil-m);background:var(--lil-l);}
+.qopt.ok{background:#d5f5e3;border-color:#58c98a;color:#1a5c38;}
+.qopt.no{background:var(--pnk-l);border-color:var(--pnk-m);color:#9c2e4e;}
+.qopt:disabled{cursor:default;}
+.qfb{margin-top:.8rem;font-size:13.5px;font-weight:700;min-height:20px;}
+.qfb.y{color:#1a5c38;}.qfb.n{color:#9c2e4e;}
+
+/* ── NEXT BTN ── */
+.nxt{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--blu-m),var(--lil-m));color:#fff;border:none;border-radius:100px;padding:13px 30px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:2rem;transition:all .25s;box-shadow:0 4px 20px rgba(130,90,190,.22);}
+.nxt:hover{transform:translateY(-2px);box-shadow:0 7px 24px rgba(130,90,190,.32);}
+
+/* ── WORKSHEET ── */
+.ws{background:#fff;border-radius:18px;border:2px solid var(--lil-m);padding:1.5rem;margin:.8rem 0;box-shadow:var(--sh);}
+.ws-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--lil-d);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem;}
+.ws-sub{font-size:12.5px;color:var(--tx-s);margin-bottom:1rem;}
+.ws-q{padding:10px 0;border-bottom:1px dashed rgba(200,180,227,.28);font-size:14px;color:var(--tx-m);line-height:1.8;}
+.ws-q:last-child{border-bottom:none;}
+.ws-q strong{color:var(--tx);}
+.blank{display:inline-block;border-bottom:2px solid var(--lil-m);min-width:90px;height:22px;background:var(--lil-l);border-radius:4px 4px 0 0;margin:0 4px;padding:0 6px;font-size:13px;font-family:'Nunito',sans-serif;color:var(--lil-d);vertical-align:bottom;}
+.blank:focus{outline:none;background:var(--pnk-l);border-color:var(--pnk-m);}
+.check-btn{background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));color:#fff;border:none;border-radius:100px;padding:10px 24px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:1rem;transition:all .2s;}
+.check-btn:hover{transform:translateY(-2px);}
+.ws-fb{margin-top:.8rem;font-size:13.5px;font-weight:700;color:var(--lil-d);min-height:20px;line-height:1.7;}
+.ans{background:var(--grn-l);color:var(--grn-m);border-radius:6px;padding:1px 8px;font-weight:800;font-size:13px;}
+
+/* ── COMPLETION ── */
+.done{text-align:center;padding:3rem 1.5rem 2rem;animation:fu .5s ease;}
+.done .trophy{font-size:5rem;display:block;margin-bottom:.5rem;}
+.done h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--tx);margin:.5rem 0;}
+.done p{font-size:15px;color:var(--tx-m);line-height:1.75;max-width:540px;margin:0 auto;}
+.score-ring{width:115px;height:115px;border-radius:50%;background:linear-gradient(135deg,var(--lil-m),var(--pnk-m));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;color:#fff;margin:1.5rem auto;box-shadow:0 8px 32px rgba(169,143,212,.45);}
+.score-ring span{font-size:11px;font-weight:500;opacity:.85;}
+
+@media(max-width:640px){.cmp,.qo{grid-template-columns:1fr;}.mhd{flex-wrap:wrap;}.mmeta{margin-left:0;flex-direction:row;flex-wrap:wrap;}}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="80" cy="80" r="190" fill="rgba(200,180,227,.1)"/>
+    <circle cx="1120" cy="250" r="130" fill="rgba(242,196,206,.1)"/>
+    <text x="60" y="230" font-size="110" fill="rgba(255,255,255,.06)" font-family="Playfair Display,serif" font-style="italic">necesitar</text>
+    <text x="650" y="90" font-size="80" fill="rgba(255,255,255,.05)" font-family="Playfair Display,serif">necesito</text>
+  </svg>
+  <div class="hero-badge">⚡ 2-Hour Deep Dive · The Complete NECESITAR Course</div>
+  <h1>NECESITAR<br><em style="font-size:.72em;">To Need · To Require · To Must</em></h1>
+  <p class="hero-sub">Every conjugation, every use, every infinitive combination — from "I need a coffee" to "We need to talk" to "She needed to leave." With mini-conversations, formal vs native comparison, pronunciation mastery and a full 30-question worksheet.</p>
+  <div class="hero-pills">
+    <span class="hp">📚 8 Modules</span>
+    <span class="hp">⏱ ~2 Hours</span>
+    <span class="hp">⚡ All Uses of NECESITAR</span>
+    <span class="hp">🔗 Infinitive Combinations</span>
+    <span class="hp">💬 Mini-Conversations</span>
+    <span class="hp">📝 Full Worksheet</span>
+  </div>
+  <div class="prog-bg"><div class="prog-fill" id="prog"></div></div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<div class="tnav">
+  <button class="nb active" onclick="go(1)">1 · What is NECESITAR?</button>
+  <button class="nb" onclick="go(2)">2 · Conjugation</button>
+  <button class="nb" onclick="go(3)">3 · + Noun Uses</button>
+  <button class="nb" onclick="go(4)">4 · + Infinitive (Core)</button>
+  <button class="nb" onclick="go(5)">5 · + Que + Subj.</button>
+  <button class="nb" onclick="go(6)">6 · Advanced Uses</button>
+  <button class="nb" onclick="go(7)">7 · Style & Culture</button>
+  <button class="nb" onclick="go(8)">8 · Worksheet</button>
+</div>
+
+<div class="pg">
+
+<!-- ═══════════ MODULE 1 ═══════════ -->
+<div class="mod m1 active" id="mod1">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">⚡</div>
+    <div class="mhd-info">
+      <h2>Módulo 1: ¿Qué es NECESITAR?</h2>
+      <p>NECESITAR is one of the most essential verbs in Spanish — expressing need, requirement, and necessity in every aspect of life. It's regular, powerful and endlessly useful.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~14 min</span><span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Introduction</span></div>
+  </div>
+
+  <div class="sl">The Power of NECESITAR — Why It's Indispensable</div>
+
+  <!-- SVG: NECESITAR vs QUERER vs TENER QUE -->
+  <div style="border-radius:18px;overflow:hidden;margin:.8rem 0 1.2rem;border:1px solid var(--bdr);">
+    <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:linear-gradient(135deg,#f5f0ff,#fff5f8,#eef7ff);">
+      <rect x="0" y="0" width="900" height="28" fill="rgba(169,143,212,.15)"/>
+      <text x="450" y="19" text-anchor="middle" font-size="12" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">⚡ NECESITAR vs QUERER vs TENER QUE — The Need Spectrum</text>
+      <!-- Three columns -->
+      <rect x="20" y="38" width="255" height="188" rx="14" fill="rgba(184,216,240,.25)" stroke="rgba(125,184,224,.4)" stroke-width="1.5"/>
+      <rect x="322" y="38" width="255" height="188" rx="14" fill="rgba(237,228,248,.35)" stroke="rgba(169,143,212,.4)" stroke-width="1.5"/>
+      <rect x="624" y="38" width="255" height="188" rx="14" fill="rgba(252,232,237,.3)" stroke="rgba(224,145,168,.4)" stroke-width="1.5"/>
+      <!-- Titles -->
+      <text x="148" y="60" text-anchor="middle" font-size="14" fill="#2f7ab8" font-weight="bold" font-family="Nunito,Arial">NECESITAR</text>
+      <text x="148" y="76" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">to need — personal necessity</text>
+      <text x="450" y="60" text-anchor="middle" font-size="14" fill="#6e48b8" font-weight="bold" font-family="Nunito,Arial">TENER QUE</text>
+      <text x="450" y="76" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">to have to — obligation</text>
+      <text x="752" y="60" text-anchor="middle" font-size="14" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">QUERER</text>
+      <text x="752" y="76" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">to want — desire</text>
+      <!-- Content -->
+      <text x="148" y="100" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Necesito dormir.</text>
+      <text x="148" y="116" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">I need to sleep (my body needs it)</text>
+      <text x="148" y="136" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Necesito agua.</text>
+      <text x="148" y="152" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">I need water (real necessity)</text>
+      <text x="148" y="172" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Necesito que me ayudes.</text>
+      <text x="148" y="188" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">I need you to help me</text>
+      <text x="450" y="100" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Tengo que dormir.</text>
+      <text x="450" y="116" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">I have to sleep (I must, obligation)</text>
+      <text x="450" y="136" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Hay que estudiar.</text>
+      <text x="450" y="152" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">One must study (impersonal)</text>
+      <text x="450" y="172" text-anchor="middle" font-size="10" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">→ stronger obligation than necesitar</text>
+      <text x="752" y="100" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Quiero dormir.</text>
+      <text x="752" y="116" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">I want to sleep (desire, not need)</text>
+      <text x="752" y="136" text-anchor="middle" font-size="10" fill="#4a3660" font-family="Nunito,Arial">Quiero agua.</text>
+      <text x="752" y="152" text-anchor="middle" font-size="10" fill="#8a7a9a" font-family="Nunito,Arial">I want water (preference)</text>
+      <text x="752" y="172" text-anchor="middle" font-size="10" fill="#b84d6e" font-weight="bold" font-family="Nunito,Arial">→ desire, choice, not necessity</text>
+    </svg>
+  </div>
+
+  <div class="hl p"><strong>The Essential Difference:</strong> NECESITAR expresses genuine need or requirement — physical, practical, emotional. TENER QUE expresses obligation — something you have to do, whether you want to or not. QUERER is pure desire — wanting without the force of necessity. In real Spanish speech, you'll mix all three constantly, so understanding the nuance of each is critical.</div>
+
+  <div class="sl">NECESITAR at a Glance — All Its Uses Preview</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px;margin:.5rem 0 1rem;">
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 1</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Necesitar + noun</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Necesito agua. / I need water.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--pnk-l),var(--lil-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--pnk-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 2 ★ KEY</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Necesitar + infinitive</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Necesito dormir. / I need to sleep.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--blu-l),var(--lil-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--blu-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 3</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Necesitar que + subjunctive</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Necesito que me ayudes.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--blu-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 4</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">No necesitar — negation</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">No necesitas venir. / You don't need to come.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--pnk-l),var(--blu-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--pnk-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 5</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Necesitarse — to be needed</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">Se necesita experiencia.</div>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));border-radius:12px;padding:.9rem;border:1px solid rgba(200,180,227,.2);">
+      <div style="font-size:10px;font-weight:800;color:var(--lil-d);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">USE 6</div>
+      <div style="font-weight:800;color:var(--tx);font-size:13.5px;">Idioms & set phrases</div>
+      <div style="font-size:12px;color:var(--tx-s);margin-top:2px;font-style:italic;">¡Lo que necesitaba! / Just what I needed!</div>
+    </div>
+  </div>
+
+  <div class="hl g"><strong>The good news:</strong> NECESITAR is a <em>completely regular -AR verb</em>. No stem changes, no irregular preterite, no surprises. Once you learn the -AR pattern, NECESITAR slots in perfectly. This makes it one of the easiest high-frequency verbs to master — all your energy can go into learning the uses and combinations.</div>
+
+  <div class="qc" id="q1">
+    <div class="qbdg">Module 1 Quiz</div>
+    <div class="qq">What is the key difference between "Necesito estudiar" and "Tengo que estudiar"?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q1',this,'w')">No difference — they mean exactly the same thing</button>
+      <button class="qopt" onclick="chk('q1',this,'c')">Necesito = I need to (personal necessity); Tengo que = I have to (stronger obligation/duty)</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Necesito is past tense; Tengo que is present tense</button>
+      <button class="qopt" onclick="chk('q1',this,'w')">Necesito is formal; Tengo que is casual</button>
+    </div>
+    <div class="qfb" id="q1-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(2)">Next: Full Conjugation →</button>
+</div>
+
+<!-- ═══════════ MODULE 2 ═══════════ -->
+<div class="mod m2" id="mod2">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">📊</div>
+    <div class="mhd-info">
+      <h2>Módulo 2: La Conjugación Completa</h2>
+      <p>All tenses, all persons — NECESITAR is beautifully regular. Learn the pattern once and every form falls into place perfectly.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~18 min</span><span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Full Conjugation</span></div>
+  </div>
+
+  <div class="sl">Present Tense — Presente de Indicativo</div>
+  <div class="conj-wrap">
+    <div class="conj-title">⚡ NECESITAR — Presente (100% Regular -AR)</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example Sentence</th></tr>
+      <tr><td class="pro">yo</td><td class="form">necesito</td><td class="pron">ne-se-SEE-to</td><td class="ex">Necesito más tiempo para pensar. — I need more time to think.</td></tr>
+      <tr><td class="pro">tú</td><td class="form">necesitas</td><td class="pron">ne-se-SEE-tas</td><td class="ex">¿Necesitas ayuda con eso? — Do you need help with that?</td></tr>
+      <tr><td class="pro">él / ella / usted</td><td class="form">necesita</td><td class="pron">ne-se-SEE-ta</td><td class="ex">Ella necesita descansar. — She needs to rest.</td></tr>
+      <tr><td class="pro">nosotros/as</td><td class="form">necesitamos</td><td class="pron">ne-se-see-TA-mos</td><td class="ex">Necesitamos hablar. — We need to talk.</td></tr>
+      <tr><td class="pro">vosotros/as</td><td class="form">necesitáis</td><td class="pron">ne-se-see-TAYS</td><td class="ex">¿Necesitáis algo más? — Do you all need anything else?</td></tr>
+      <tr><td class="pro">ellos / ellas / ustedes</td><td class="form">necesitan</td><td class="pron">ne-se-SEE-tan</td><td class="ex">Necesitan más información. — They need more information.</td></tr>
+    </table>
+  </div>
+
+  <div class="pbox">
+    <div class="plbl">NECESITAR Pronunciation — The Whole Word</div>
+    <div class="ptxt">
+      The word breaks as: ne-ce-si-<strong>TAR</strong> — 4 syllables, stress on the -TAR ending.<br>
+      <em>necesito</em> → <span class="ipa">ne-se-SEE-to</span> · C before E/I = S sound in Latin America, TH in Spain.<br>
+      <em>necesitas</em> → <span class="ipa">ne-se-SEE-tas</span> · <em>necesita</em> → <span class="ipa">ne-se-SEE-ta</span><br>
+      <em>necesitamos</em> → <span class="ipa">ne-se-see-TA-mos</span> — stress shifts to TA in nosotros form.<br>
+      <strong>Common error to avoid:</strong> "ne-CES-ito" ✗ → correct: "ne-se-SEE-to" ✓
+    </div>
+  </div>
+
+  <div class="sl">All Past Tenses</div>
+  <div class="conj-wrap">
+    <div class="conj-title">⏮ Pretérito Indefinido (Preterite — completed past)</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example</th></tr>
+      <tr><td class="pro">yo</td><td class="form">necesité</td><td class="pron">ne-se-see-TEH</td><td class="ex">Necesité tres horas para terminar. — I needed three hours to finish.</td></tr>
+      <tr><td class="pro">tú</td><td class="form">necesitaste</td><td class="pron">ne-se-see-TAS-te</td><td class="ex">¿Necesitaste ayuda ayer? — Did you need help yesterday?</td></tr>
+      <tr><td class="pro">él / ella</td><td class="form">necesitó</td><td class="pron">ne-se-see-TOH</td><td class="ex">Necesitó más tiempo del esperado. — He needed more time than expected.</td></tr>
+      <tr><td class="pro">nosotros</td><td class="form">necesitamos</td><td class="pron">ne-se-see-TA-mos</td><td class="ex">Necesitamos su firma urgente. — We needed their signature urgently.</td></tr>
+      <tr><td class="pro">ellos</td><td class="form">necesitaron</td><td class="pron">ne-se-see-TA-ron</td><td class="ex">Necesitaron más fondos. — They needed more funds.</td></tr>
+    </table>
+  </div>
+
+  <div class="tip">The nosotros form is IDENTICAL in present and preterite: <strong>necesitamos</strong>. Context always tells you which tense it is: "Hoy necesitamos..." (present) vs "Ayer necesitamos..." (preterite). This is the same for all regular -AR verbs!</div>
+
+  <div class="conj-wrap">
+    <div class="conj-title">🔄 Imperfecto (Imperfect — ongoing/habitual past need)</div>
+    <table class="conj-table">
+      <tr><th>Pronoun</th><th>Form</th><th>Pronunciation</th><th>Example</th></tr>
+      <tr><td class="pro">yo</td><td class="form">necesitaba</td><td class="pron">ne-se-see-TA-ba</td><td class="ex">De niña, necesitaba lentes. — As a girl, I needed glasses.</td></tr>
+      <tr><td class="pro">tú</td><td class="form">necesitabas</td><td class="pron">ne-se-see-TA-bas</td><td class="ex">Siempre necesitabas más tiempo. — You always needed more time.</td></tr>
+      <tr><td class="pro">él / ella</td><td class="form">necesitaba</td><td class="pron">ne-se-see-TA-ba</td><td class="ex">Necesitaba apoyo emocional. — She needed emotional support.</td></tr>
+      <tr><td class="pro">nosotros</td><td class="form">necesitábamos</td><td class="pron">ne-se-see-TA-ba-mos</td><td class="ex">Necesitábamos más espacio. — We needed more space.</td></tr>
+      <tr><td class="pro">ellos</td><td class="form">necesitaban</td><td class="pron">ne-se-see-TA-ban</td><td class="ex">Necesitaban un milagro. — They needed a miracle.</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">Future, Conditional & Subjunctive</div>
+  <div class="conj-wrap">
+    <div class="conj-title">🔮 Future, Conditional, Subjunctive — All Regular</div>
+    <table class="conj-table">
+      <tr><th>Tense</th><th>Yo form</th><th>Pronunciation</th><th>Example</th></tr>
+      <tr><td><strong>Future</strong></td><td class="form">necesitaré</td><td class="pron">ne-se-see-ta-REH</td><td class="ex">Necesitaré tu ayuda mañana. — I will need your help tomorrow.</td></tr>
+      <tr><td><strong>Conditional</strong></td><td class="form">necesitaría</td><td class="pron">ne-se-see-ta-REE-a</td><td class="ex">Necesitaría más información. — I would need more information.</td></tr>
+      <tr><td><strong>Pres. Subj.</strong></td><td class="form">necesite</td><td class="pron">ne-se-SEE-te</td><td class="ex">Espero que no necesite ayuda. — I hope she doesn't need help.</td></tr>
+      <tr><td><strong>Imp. Subj.</strong></td><td class="form">necesitara</td><td class="pron">ne-se-see-TA-ra</td><td class="ex">Si necesitara dinero, te llamaría. — If I needed money, I'd call you.</td></tr>
+      <tr><td><strong>Past Participle</strong></td><td class="form">necesitado/a</td><td class="pron">ne-se-see-TA-do</td><td class="ex">Han necesitado mucho apoyo. — They have needed a lot of support.</td></tr>
+      <tr><td><strong>Gerund</strong></td><td class="form">necesitando</td><td class="pron">ne-se-see-TAN-do</td><td class="ex">Sigo necesitando más tiempo. — I keep needing more time.</td></tr>
+    </table>
+  </div>
+
+  <div class="qc" id="q2">
+    <div class="qbdg">Module 2 Quiz</div>
+    <div class="qq">Which is the correct preterite form for "nosotros" and how do you know it's preterite not present?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q2',this,'w')">necesitemos — context doesn't matter, the form changes</button>
+      <button class="qopt" onclick="chk('q2',this,'c')">necesitamos — identical to the present form; context (time words like ayer) tells you the tense</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">necesitamos — the accent mark differentiates it from the present</button>
+      <button class="qopt" onclick="chk('q2',this,'w')">necesitaron — nosotros always takes the -ron ending in preterite</button>
+    </div>
+    <div class="qfb" id="q2-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(3)">Next: Noun Uses →</button>
+</div>
+
+<!-- ═══════════ MODULE 3 ═══════════ -->
+<div class="mod m3" id="mod3">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">🧱</div>
+    <div class="mhd-info">
+      <h2>Módulo 3: Necesitar + Sustantivo — Needing Things</h2>
+      <p>The foundational use — NECESITAR directly followed by a noun (with or without article). Covers physical, emotional, professional and abstract needs.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~18 min</span><span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Use 1 — Nouns</span></div>
+  </div>
+
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">1</div>
+      <div class="use-hd"><h3>Necesitar + Noun — Needing a Thing, Person or Concept</h3><p>The simplest structure: I need [something]. Physical needs, professional requirements, emotional needs.</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>NECESITAR + [article + noun] / [noun alone]</strong><br>
+        Necesito <u>agua</u>. · Necesitamos <u>un médico</u>. · Ella necesita <u>apoyo</u>. · ¿Necesitas <u>dinero</u>?
+      </div>
+
+      <div class="sl" style="margin-top:.8rem;">Physical Needs — Necesidades Físicas</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Necesito agua urgentemente.</div><div class="ex-en">I need water urgently.</div><div class="ex-pr">ne-se-SEE-to A-gwa</div></div>
+        <div class="ex-card"><div class="ex-es">Necesito dormir — estoy agotada.</div><div class="ex-en">I need sleep — I'm exhausted.</div><div class="ex-nt">dormir here as noun concept</div></div>
+        <div class="ex-card"><div class="ex-es">Necesita un médico ahora mismo.</div><div class="ex-en">He needs a doctor right now.</div></div>
+        <div class="ex-card"><div class="ex-es">Necesitamos comida para el viaje.</div><div class="ex-en">We need food for the trip.</div></div>
+      </div>
+
+      <div class="sl">Professional & Practical Needs — Necesidades Prácticas</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Necesito tu firma en este documento.</div><div class="ex-en">I need your signature on this document.</div></div>
+        <div class="ex-card"><div class="ex-es">La empresa necesita nuevos empleados.</div><div class="ex-en">The company needs new employees.</div></div>
+        <div class="ex-card"><div class="ex-es">Necesitamos más tiempo y recursos.</div><div class="ex-en">We need more time and resources.</div></div>
+        <div class="ex-card"><div class="ex-es">Necesitas permiso para entrar.</div><td class="ex-en">You need permission to enter.</div></div>
+        <div class="ex-card"><div class="ex-es">Necesita un pasaporte válido.</div><div class="ex-en">She needs a valid passport.</div></div>
+        <div class="ex-card"><div class="ex-es">¿Qué necesitas para empezar?</div><div class="ex-en">What do you need to start?</div></div>
+      </div>
+
+      <div class="sl">Emotional Needs — Necesidades Emocionales</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Necesito apoyo en este momento.</div><div class="ex-en">I need support right now.</div></div>
+        <div class="ex-card"><div class="ex-es">Los niños necesitan amor y estabilidad.</div><div class="ex-en">Children need love and stability.</div></div>
+        <div class="ex-card"><div class="ex-es">Necesitaba un abrazo enorme.</div><div class="ex-en">She needed a big hug.</div></div>
+        <div class="ex-card"><div class="ex-es">Necesito espacio para pensar.</div><div class="ex-en">I need space to think.</div></div>
+      </div>
+
+      <div class="cmp">
+        <div class="cl"><h4>📖 Formal Register</h4><p><em>Necesitamos su colaboración para llevar a cabo este proyecto.</em><br>We need your collaboration to carry out this project.<br><br><em>La situación requiere atención inmediata.</em> (requiere = very formal synonym)<br><em>Se requiere experiencia previa.</em></p></div>
+        <div class="cr"><h4>💬 Native / Casual</h4><p><em>¡Necesito un café ya!</em><br>I need a coffee NOW!<br><br><em>Oye, ¿necesitas algo?</em> — Hey, you need anything?<br><em>No necesito nada, gracias.</em><br><em>Necesito que me dejes en paz.</em></p></div>
+      </div>
+
+      <div class="dlg">
+        <div class="dlg-scene">🏥 Medical centre — Amina is unwell. NECESITAR + noun throughout in urgent context.</div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Disculpe, necesito ver a un médico urgente. Llevo dos días con mucha fiebre y necesito medicación.</div><div class="en">Excuse me, I need to see a doctor urgently. I've had a very high fever for two days and I need medication.</div><div class="nt">🔊 ne-se-SEE-to ver · ne-se-SEE-to me-dee-ka-SYON</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🏥 Recepcionista</div><div class="es">Claro, señorita. Necesita llevar su tarjeta sanitaria y un documento de identidad. ¿Los tiene?</div><div class="en">Of course, miss. You need to bring your health card and an ID document. Do you have them?</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Sí, los tengo aquí. ¿Y necesito cita previa o puedo pasar ahora?</div><div class="en">Yes, I have them here. And do I need a prior appointment or can I go in now?</div><div class="nt">💬 "cita previa" = prior appointment — key medical vocabulary!</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🏥 Recepcionista</div><div class="es">Con fiebre alta, no necesita cita. Puede pasar directamente a urgencias. Solo necesita el seguro médico.</div><div class="en">With a high fever, you don't need an appointment. You can go directly to A&E. You only need the medical insurance.</div><div class="nt">🌟 "no necesita cita" — negation of necesitar + noun. Notice how natural it flows!</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qc" id="q3">
+    <div class="qbdg">Module 3 Quiz</div>
+    <div class="qq">Which sentence uses NECESITAR + noun correctly?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q3',this,'w')">Necesito de un café. (wrong — no "de" needed)</button>
+      <button class="qopt" onclick="chk('q3',this,'c')">Necesito un café y un poco de tiempo. (correct — direct object, no preposition)</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Necesito a un café. (wrong — personal a is only for people)</button>
+      <button class="qopt" onclick="chk('q3',this,'w')">Necesito el café que bebo. (grammatically fine but overly complex for this use)</button>
+    </div>
+    <div class="qfb" id="q3-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(4)">Next: Necesitar + Infinitive ★ →</button>
+</div>
+
+<!-- ═══════════ MODULE 4 ═══════════ -->
+<div class="mod m4" id="mod4">
+  <div class="mhd">
+    <div class="micon" style="background:linear-gradient(135deg,var(--lil-l),var(--pnk-l));">🔗</div>
+    <div class="mhd-info">
+      <h2>Módulo 4: Necesitar + Infinitivo ★ — The Core Combination</h2>
+      <p>The most important module — how NECESITAR combines with infinitives to express needing to do things. Every tense, every type of verb, with full illustrated examples and conversations.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~22 min</span><span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">★ Key Module</span></div>
+  </div>
+
+  <div class="sl">The Golden Structure — NECESITAR + Infinitive</div>
+
+  <div class="inf-visual">
+    <div class="inf-title">🔗 How NECESITAR + Infinitive Works — Visual Formula</div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesito</div><div class="blk-eq">+</div><div class="blk-inf">dormir</div><div class="blk-eq">=</div><span class="inf-meaning">I need to sleep</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesitas</div><div class="blk-eq">+</div><div class="blk-inf">estudiar</div><div class="blk-eq">=</div><span class="inf-meaning">You need to study</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Ella necesita</div><div class="blk-eq">+</div><div class="blk-inf">descansar</div><div class="blk-eq">=</div><span class="inf-meaning">She needs to rest</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesitamos</div><div class="blk-eq">+</div><div class="blk-inf">hablar</div><div class="blk-eq">=</div><span class="inf-meaning">We need to talk</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">No necesitan</div><div class="blk-eq">+</div><div class="blk-inf">venir</div><div class="blk-eq">=</div><span class="inf-meaning">They don't need to come</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesitaba</div><div class="blk-eq">+</div><div class="blk-inf">salir</div><div class="blk-eq">=</div><span class="inf-meaning">She needed to leave (imperfect)</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesitaré</div><div class="blk-eq">+</div><div class="blk-inf">comprar</div><div class="blk-eq">+</div><div class="blk-obj">los libros</div><div class="blk-eq">=</div><span class="inf-meaning">I will need to buy the books</span>
+    </div>
+    <div style="margin-top:.8rem;font-size:13px;color:var(--tx-s);border-top:1px dashed var(--bdr);padding-top:.7rem;"><strong>THE KEY RULE:</strong> The infinitive NEVER changes — it stays in its base -ar/-er/-ir form regardless of who "needs" to do the action. Only NECESITAR conjugates. <em>Necesito / necesitas / necesita</em> all use the same DORMIR, ESTUDIAR, HABLAR.</div>
+  </div>
+
+  <div class="sl">NECESITAR + Infinitive Across All Tenses</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Tense</th><th>Spanish (yo)</th><th>English</th><th>Pronunciation</th><th>Notes</th></tr>
+      <tr><td><strong>Present</strong></td><td class="hl">Necesito hablar contigo.</td><td>I need to talk to you.</td><td class="pc">ne-se-SEE-to a-BLAR</td><td class="nt">Most common tense</td></tr>
+      <tr><td><strong>Preterite</strong></td><td class="hl">Necesité pedir ayuda.</td><td>I needed to ask for help. (and I did)</td><td class="pc">ne-se-see-TEH</td><td class="nt">Completed need</td></tr>
+      <tr><td><strong>Imperfect</strong></td><td class="hl">Necesitaba descansar.</td><td>I needed to rest. (ongoing past)</td><td class="pc">ne-se-see-TA-ba</td><td class="nt">Background/ongoing</td></tr>
+      <tr><td><strong>Future</strong></td><td class="hl">Necesitaré estudiar más.</td><td>I will need to study more.</td><td class="pc">ne-se-see-ta-REH</td><td class="nt">Future necessity</td></tr>
+      <tr><td><strong>Conditional</strong></td><td class="hl">Necesitaría más tiempo.</td><td>I would need more time.</td><td class="pc">ne-se-see-ta-REE-a</td><td class="nt">Hypothetical need</td></tr>
+      <tr><td><strong>Present Perf.</strong></td><td class="hl">He necesitado esperar.</td><td>I have needed to wait.</td><td class="pc">e ne-se-see-TA-do</td><td class="nt">Recent completed</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">30 Essential NECESITAR + Infinitive Combinations</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Combination</th><th>English</th><th>Context</th></tr>
+      <tr><td class="hl">necesitar hablar</td><td>to need to talk / speak</td><td class="nt">"Necesitamos hablar" = We need to talk (serious!)</td></tr>
+      <tr><td class="hl">necesitar dormir</td><td>to need to sleep</td><td class="nt">Physical need — most common daily use</td></tr>
+      <tr><td class="hl">necesitar descansar</td><td>to need to rest</td><td class="nt">After illness, work, exertion</td></tr>
+      <tr><td class="hl">necesitar saber</td><td>to need to know</td><td class="nt">"Necesito saber la verdad." — I need to know the truth.</td></tr>
+      <tr><td class="hl">necesitar entender</td><td>to need to understand</td><td class="nt">Academic, emotional, professional contexts</td></tr>
+      <tr><td class="hl">necesitar pedir</td><td>to need to ask for</td><td class="nt">"Necesito pedir un favor." — I need to ask a favour.</td></tr>
+      <tr><td class="hl">necesitar comprar</td><td>to need to buy</td><td class="nt">Shopping, errands, practicalities</td></tr>
+      <tr><td class="hl">necesitar llamar</td><td>to need to call</td><td class="nt">"Necesito llamar a mi madre." — urgent communication</td></tr>
+      <tr><td class="hl">necesitar estudiar</td><td>to need to study</td><td class="nt">Student life — extremely common</td></tr>
+      <tr><td class="hl">necesitar aprender</td><td>to need to learn</td><td class="nt">"Necesito aprender más vocabulario."</td></tr>
+      <tr><td class="hl">necesitar trabajar</td><td>to need to work</td><td class="nt">Professional necessity, financial need</td></tr>
+      <tr><td class="hl">necesitar comer / beber</td><td>to need to eat / drink</td><td class="nt">Basic physical needs — urgent register</td></tr>
+      <tr><td class="hl">necesitar salir</td><td>to need to leave / go out</td><td class="nt">"Necesito salir de aquí." — I need to get out of here.</td></tr>
+      <tr><td class="hl">necesitar ir</td><td>to need to go</td><td class="nt">"Necesito ir al baño." — universal daily phrase!</td></tr>
+      <tr><td class="hl">necesitar volver</td><td>to need to return / come back</td><td class="nt">"Necesito volver antes de las 10."</td></tr>
+      <tr><td class="hl">necesitar pensar</td><td>to need to think</td><td class="nt">"Necesito pensar en eso." — I need to think about it.</td></tr>
+      <tr><td class="hl">necesitar cambiar</td><td>to need to change</td><td class="nt">Things, behaviour, plans</td></tr>
+      <tr><td class="hl">necesitar ayudar / ser ayudado</td><td>to need to help / be helped</td><td class="nt">Active vs passive need</td></tr>
+      <tr><td class="hl">necesitar mejorar</td><td>to need to improve</td><td class="nt">"Necesito mejorar mi pronunciación."</td></tr>
+      <tr><td class="hl">necesitar terminar / acabar</td><td>to need to finish</td><td class="nt">Work, tasks, conversations</td></tr>
+    </table>
+  </div>
+
+  <div class="sl">NECESITAR + Infinitive with Object Pronouns</div>
+  <div class="inf-visual">
+    <div class="inf-title">🔗 Adding Object Pronouns — Two Positions, Same Meaning</div>
+    <div style="font-size:13px;color:var(--tx-s);margin-bottom:.8rem;">You can attach the pronoun to the infinitive OR place it before NECESITAR — both are correct!</div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesito</div><div class="blk-eq">+</div><div class="blk-inf">comprar<u>lo</u></div><div class="blk-eq">=</div><span class="inf-meaning">I need to buy it</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-obj"><u>Lo</u></div><div class="blk-eq">+</div><div class="blk-nec">necesito</div><div class="blk-eq">+</div><div class="blk-inf">comprar</div><div class="blk-eq">=</div><span class="inf-meaning">I need to buy it ✓ identical meaning!</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesitas</div><div class="blk-eq">+</div><div class="blk-inf">llama<u>rme</u></div><div class="blk-eq">=</div><span class="inf-meaning">You need to call me</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-obj"><u>Me</u></div><div class="blk-eq">+</div><div class="blk-nec">necesitas</div><div class="blk-eq">+</div><div class="blk-inf">llamar</div><div class="blk-eq">=</div><span class="inf-meaning">You need to call me ✓ same!</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesita</div><div class="blk-eq">+</div><div class="blk-inf">decír<u>nos</u>lo</div><div class="blk-eq">=</div><span class="inf-meaning">She needs to tell it to us</span>
+    </div>
+  </div>
+
+  <div class="sl">Contextual Conversations — NECESITAR + Infinitive in Action</div>
+
+  <div class="dlg">
+    <div class="dlg-scene">📚 Study stress — friends talking about what they need to do this week.</div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">Amina, ¿cómo estás? Tienes mala cara.</div><div class="en">Amina, how are you? You don't look well.</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Estoy agotada. Necesito dormir, necesito comer bien y necesito dejar de estudiar por una hora.</div><div class="en">I'm exhausted. I need to sleep, I need to eat properly and I need to stop studying for an hour.</div><div class="nt">Three consecutive necesito + infinitive — completely natural and very expressive!</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">¡Lo sabía! Necesitas salir a tomar aire fresco. Necesitamos las dos desconectar un poco.</div><div class="en">I knew it! You need to go out and get some fresh air. We both need to disconnect a bit.</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Tienes razón. Pero primero necesito acabar este ensayo. ¿Puedes esperar media hora?</div><div class="en">You're right. But first I need to finish this essay. Can you wait half an hour?</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">¡Claro! Y mientras tú acabas, yo necesito llamar a mi madre. ¡Nos vemos abajo!</div><div class="en">Of course! And while you finish, I need to call my mum. See you downstairs!</div><div class="nt">🌟 Six uses of necesitar + infinitive in one natural conversation!</div></div></div>
+  </div>
+
+  <div class="dlg">
+    <div class="dlg-scene">💼 Job interview — formal register. NECESITAR + infinitive in professional context.</div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👔 Entrevistador</div><div class="es">Señorita Osei, para este puesto necesitamos contratar a alguien que sepa trabajar bajo presión. ¿Cree que necesitaría tiempo para adaptarse?</div><div class="en">Miss Osei, for this position we need to hire someone who can work under pressure. Do you think you would need time to adapt?</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">En mi experiencia, necesito aprender los sistemas específicos de cada empresa, pero no necesito mucho tiempo para adaptarme al ritmo de trabajo. Soy muy autodidacta.</div><div class="en">In my experience, I need to learn the specific systems of each company, but I don't need much time to adapt to the work pace. I'm very self-taught.</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👔 Entrevistador</div><div class="es">Excelente. Necesitaríamos que empezara en dos semanas. ¿Necesita más tiempo para dar aviso en su trabajo actual?</div><div class="en">Excellent. We would need you to start in two weeks. Do you need more time to give notice at your current job?</div><div class="nt">💡 "Necesitaríamos que empezara" — conditional + imperfect subjunctive (advanced combination!)</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">No, no necesito más tiempo. Dos semanas es perfecto. Y necesito confirmar: ¿hay posibilidades de trabajo remoto?</div><div class="en">No, I don't need more time. Two weeks is perfect. And I need to confirm: are there possibilities for remote work?</div></div></div>
+  </div>
+
+  <div class="sl">Negative NECESITAR + Infinitive — You Don't Need To...</div>
+  <div class="hl b"><strong>No necesitar + infinitive</strong> is one of the most reassuring phrases in Spanish — telling someone they don't need to do something. It's warmer and more personal than "no tienes que." Compare: <em>No tienes que preocuparte</em> (you don't have to worry — obligation lifted) vs <em>No necesitas preocuparte</em> (you don't need to worry — reassurance, the worry isn't necessary). The second feels more caring.</div>
+  <div class="ex-grid">
+    <div class="ex-card"><div class="ex-es">No necesitas venir si no quieres.</div><div class="ex-en">You don't need to come if you don't want to.</div></div>
+    <div class="ex-card"><div class="ex-es">No necesita traer nada — todo está aquí.</div><div class="ex-en">You don't need to bring anything — everything's here.</div></div>
+    <div class="ex-card"><div class="ex-es">No necesitamos pedir permiso.</div><div class="ex-en">We don't need to ask for permission.</div></div>
+    <div class="ex-card"><div class="ex-es">No necesitan explicar nada.</div><div class="ex-en">They don't need to explain anything.</div></div>
+    <div class="ex-card"><div class="ex-es">¡No necesitas disculparte!</div><div class="ex-en">You don't need to apologise!</div></div>
+    <div class="ex-card"><div class="ex-es">No necesitabas decirme eso.</div><div class="ex-en">You didn't need to tell me that.</div></div>
+  </div>
+
+  <div class="qc" id="q4">
+    <div class="qbdg">Module 4 Quiz</div>
+    <div class="qq">"I needed to call you but I forgot." Which tense of NECESITAR and which form is correct?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q4',this,'w')">Necesito llamarte pero olvidé. (present — wrong, it's past)</button>
+      <button class="qopt" onclick="chk('q4',this,'c')">Necesitaba llamarte pero se me olvidó. (imperfect — ongoing past need)</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">Necesitaré llamarte pero olvidaré. (future — wrong tense)</button>
+      <button class="qopt" onclick="chk('q4',this,'w')">He necesitado llamarte pero olvidaba. (tenses don't match)</button>
+    </div>
+    <div class="qfb" id="q4-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(5)">Next: Necesitar que + Subj. →</button>
+</div>
+
+<!-- ═══════════ MODULE 5 ═══════════ -->
+<div class="mod m5" id="mod5">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">🌀</div>
+    <div class="mhd-info">
+      <h2>Módulo 5: Necesitar que + Subjuntivo — Needing Someone Else To Act</h2>
+      <p>When the need involves another person doing something — the subjunctive becomes essential. This is one of the most important advanced structures in Spanish.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~20 min</span><span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Subjunctive Use</span></div>
+  </div>
+
+  <div class="sl">Same Subject vs Different Subject — The Core Rule</div>
+  <div class="inf-visual">
+    <div class="inf-title">🔀 The Subject Switch — Why the Subjunctive Appears</div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesito</div><div class="blk-eq">+</div><div class="blk-inf">dormir</div><div class="blk-eq">=</div><span class="inf-meaning" style="color:var(--grn-m);font-weight:700;">✓ Same subject (I need to sleep myself) → infinitive</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesito</div><div class="blk-eq">+</div><div class="blk-obj">que tú</div><div class="blk-eq">+</div><div class="blk-inf">duerm<u>as</u></div><div class="blk-eq">=</div><span class="inf-meaning" style="color:var(--pnk-d);font-weight:700;">✓ Different subject (I need YOU to sleep) → que + subjunctive</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Necesitamos</div><div class="blk-eq">+</div><div class="blk-obj">que él</div><div class="blk-eq">+</div><div class="blk-inf">venga</div><div class="blk-eq">=</div><span class="inf-meaning">We need him to come → venga (subj. of venir)</span>
+    </div>
+    <div class="inf-row">
+      <div class="blk-nec">Ella necesita</div><div class="blk-eq">+</div><div class="blk-obj">que nosotros</div><div class="blk-eq">+</div><div class="blk-inf">llamemos</div><div class="blk-eq">=</div><span class="inf-meaning">She needs us to call → llamemos (subj. of llamar)</span>
+    </div>
+    <div style="margin-top:.8rem;font-size:13px;color:var(--pnk-d);font-weight:700;border-top:1px dashed var(--bdr);padding-top:.7rem;">⚠️ NEVER: "Necesito que tú dormir" — infinitive after "que" is ALWAYS wrong!</div>
+  </div>
+
+  <div class="hl"><strong>The Subjunctive Trigger Logic:</strong> NECESITAR + que signals that the speaker's need is directed at someone else's action. Because the outcome is uncertain (the other person might or might not do it), Spanish uses the subjunctive mood — the "unrealised action" mood. The speaker needs X to happen, but X is not yet a fact.</div>
+
+  <div class="sl">Key Subjunctive Forms After Necesitar que</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Infinitive</th><th>Subj. tú</th><th>Subj. él/ella</th><th>Subj. nosotros</th><th>Example</th></tr>
+      <tr><td class="hl">hablar</td><td>hables</td><td>hable</td><td>hablemos</td><td class="nt">Necesito que hables más despacio.</td></tr>
+      <tr><td class="hl">venir</td><td>vengas</td><td>venga</td><td>vengamos</td><td class="nt">Necesitan que vengas hoy.</td></tr>
+      <tr><td class="hl">saber</td><td>sepas</td><td>sepa</td><td>sepamos</td><td class="nt">Necesito que sepas la verdad.</td></tr>
+      <tr><td class="hl">estar</td><td>estés</td><td>esté</td><td>estemos</td><td class="nt">Necesito que estés aquí a las 8.</td></tr>
+      <tr><td class="hl">ser</td><td>seas</td><td>sea</td><td>seamos</td><td class="nt">Necesita que sea profesional.</td></tr>
+      <tr><td class="hl">hacer</td><td>hagas</td><td>haga</td><td>hagamos</td><td class="nt">Necesitamos que lo hagas hoy.</td></tr>
+      <tr><td class="hl">ir</td><td>vayas</td><td>vaya</td><td>vayamos</td><td class="nt">Necesitan que vayas con ellos.</td></tr>
+      <tr><td class="hl">traer</td><td>traigas</td><td>traiga</td><td>traigamos</td><td class="nt">Necesito que traigas los documentos.</td></tr>
+      <tr><td class="hl">decir</td><td>digas</td><td>diga</td><td>digamos</td><td class="nt">Necesito que me digas la verdad.</td></tr>
+      <tr><td class="hl">ayudar</td><td>ayudes</td><td>ayude</td><td>ayudemos</td><td class="nt">Necesito que me ayudes ahora.</td></tr>
+    </table>
+  </div>
+
+  <div class="ex-grid">
+    <div class="ex-card"><div class="ex-es">Necesito que me llames mañana.</div><div class="ex-en">I need you to call me tomorrow.</div></div>
+    <div class="ex-card"><div class="ex-es">La doctora necesita que descanse.</div><div class="ex-en">The doctor needs you to rest.</div></div>
+    <div class="ex-card"><div class="ex-es">Necesitamos que llegues puntual.</div><div class="ex-en">We need you to arrive on time.</div></div>
+    <div class="ex-card"><div class="ex-es">Necesito que alguien me escuche.</div><div class="ex-en">I need someone to listen to me.</div></div>
+    <div class="ex-card"><div class="ex-es">¿Necesitas que te explique algo?</div><div class="ex-en">Do you need me to explain anything?</div></div>
+    <div class="ex-card"><div class="ex-es">Necesitan que firmemos el contrato.</div><div class="ex-en">They need us to sign the contract.</div></div>
+  </div>
+
+  <div class="dlg">
+    <div class="dlg-scene">🎭 Theatre rehearsal — director needing cast to do specific things. NECESITAR + que throughout.</div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🎭 Director</div><div class="es">Amina, necesito que proyectes más la voz. El público del fondo no puede escucharte.</div><div class="en">Amina, I need you to project your voice more. The audience at the back can't hear you.</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Entendido. ¿Necesita también que cambie la posición en el escenario?</div><div class="en">Understood. Do you also need me to change position on stage?</div><div class="nt">💬 Amina using necesitar que + subjunctive naturally in her question!</div></div></div>
+    <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">🎭 Director</div><div class="es">Sí. Necesito que te muevas más hacia la derecha. Y necesito que Carlos — necesito que estés listo para tu entrada en el segundo acto.</div><div class="en">Yes. I need you to move more to the right. And I need Carlos — I need you to be ready for your entrance in act two.</div></div></div>
+    <div class="msg"><div class="bbl"><div class="sp" style="color:var(--blu-d);">🎭 Carlos</div><div class="es">¡Aquí estoy! Necesito saber exactamente cuándo debo entrar — ¿necesita que ensayemos esa parte?</div><div class="en">I'm here! I need to know exactly when I should enter — do you need us to rehearse that part?</div><div class="nt">🌟 Carlos uses BOTH structures: necesito saber (same subject) AND necesita que ensayemos (different subject)</div></div></div>
+  </div>
+
+  <div class="qc" id="q5">
+    <div class="qbdg">Module 5 Quiz</div>
+    <div class="qq">Complete: "La profesora necesita que los estudiantes ________ (traer) sus libros mañana."</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q5',this,'w')">traer (infinitive — wrong after que)</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">traen (present indicative — wrong mood)</button>
+      <button class="qopt" onclick="chk('q5',this,'c')">traigan (present subjunctive of traer — correct!)</button>
+      <button class="qopt" onclick="chk('q5',this,'w')">trajeron (preterite — wrong tense and mood)</button>
+    </div>
+    <div class="qfb" id="q5-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(6)">Next: Advanced Uses →</button>
+</div>
+
+<!-- ═══════════ MODULE 6 ═══════════ -->
+<div class="mod m6" id="mod6">
+  <div class="mhd">
+    <div class="micon" style="background:var(--blu-l);">🌟</div>
+    <div class="mhd-info">
+      <h2>Módulo 6: Usos Avanzados — SE NECESITA, Idioms & Combinations</h2>
+      <p>The impersonal se necesita, conditional softening, idiomatic expressions, and how NECESITAR combines with other verbs for advanced fluency.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~18 min</span><span class="ltag" style="background:var(--blu-l);color:var(--blu-d);">Advanced</span></div>
+  </div>
+
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">5</div>
+      <div class="use-hd"><h3>Se Necesita / Se Necesitan — The Impersonal Form</h3><p>Like a job posting or instruction — expressing what is needed without specifying who needs it</p></div>
+    </div>
+    <div class="use-body">
+      <div class="use-formula">
+        <strong>SE NECESITA + singular noun / SE NECESITAN + plural noun</strong><br>
+        <em>Se necesita</em> paciencia. · <em>Se necesitan</em> dos personas. · <em>Se necesita</em> experiencia previa.
+      </div>
+      <div class="hl p"><strong>Agreement rule:</strong> SE NECESITA is used with singular nouns; SE NECESITAN with plural. The noun after "se" is actually the subject — the verb agrees with it, just like GUSTAR. This structure is everywhere in job ads, instructions, signs and formal requirements.</div>
+      <div class="ex-grid">
+        <div class="ex-card"><div class="ex-es">Se necesita camarero/a con experiencia.</div><div class="ex-en">Experienced waiter/waitress needed. (job ad)</div></div>
+        <div class="ex-card"><div class="ex-es">Se necesitan dos testigos para firmar.</div><div class="ex-en">Two witnesses are needed to sign.</div></div>
+        <div class="ex-card"><div class="ex-es">Se necesita mucha paciencia para enseñar.</div><div class="ex-en">A lot of patience is needed to teach.</div></div>
+        <div class="ex-card"><div class="ex-es">Se necesita reserva previa.</div><div class="ex-en">Prior booking required. (sign/notice)</div></div>
+        <div class="ex-card"><div class="ex-es">Para este trabajo se necesitan idiomas.</div><div class="ex-en">Languages are needed for this job.</div></div>
+        <div class="ex-card"><div class="ex-es">No se necesita experiencia previa.</div><div class="ex-en">No prior experience needed.</div></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-scene">📋 Job board at the language school — Amina reads adverts using SE NECESITA.</div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">Mira este anuncio: "Se necesita monitor/a de español para clases grupales. Se necesita título universitario y se necesitan al menos dos años de experiencia."</div><div class="en">Look at this advert: "Spanish instructor needed for group classes. A university degree is needed and at least two years of experience are needed."</div><div class="nt">🌟 Se necesita (singular) + se necesitan (plural) — perfect agreement in authentic job ad language!</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">¿Cumples los requisitos? Para ese puesto también se necesita mucha paciencia y creatividad.</div><div class="en">Do you meet the requirements? For that position a lot of patience and creativity are also needed.</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Creo que sí! Solo se necesita solicitar online. ¿Me ayudas a rellenar el formulario?</div><div class="en">I think so! You only need to apply online. Will you help me fill in the form?</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="use-card">
+    <div class="use-header">
+      <div class="use-num">6</div>
+      <div class="use-hd"><h3>Set Phrases & Idioms with NECESITAR</h3><p>Fixed expressions that native speakers use naturally — memorise these as complete units</p></div>
+    </div>
+    <div class="use-body">
+      <div class="tw">
+        <table class="vt">
+          <tr><th>Expression</th><th>Meaning</th><th>Register</th><th>Example in Context</th></tr>
+          <tr><td class="hl">¡Lo que necesitaba!</td><td>Just what I needed! (sarcastic OR genuine)</td><td class="nt">Casual</td><td class="hl" style="color:var(--tx-m);">"¡Lluvia! ¡Lo que necesitaba!" (sarcastic) or "¡Un café! ¡Lo que necesitaba!" (genuine)</td></tr>
+          <tr><td class="hl">Necesitar + más que el aire</td><td>To need more than air itself / desperately need</td><td class="nt">Very casual</td><td class="hl" style="color:var(--tx-m);">"Te necesito más que el aire que respiro." (dramatic/romantic)</td></tr>
+          <tr><td class="hl">¿Qué más necesitas?</td><td>What more do you need? (exasperation or service)</td><td class="nt">Neutral</td><td class="hl" style="color:var(--tx-m);">Waiter: "¿Qué más necesitan?" Parent: "¿Qué más necesitas de mí?"</td></tr>
+          <tr><td class="hl">No necesito que me lo digan</td><td>I don't need to be told / I know</td><td class="nt">Assertive</td><td class="hl" style="color:var(--tx-m);">"No necesito que me lo digas dos veces." — I don't need to be told twice.</td></tr>
+          <tr><td class="hl">Es lo que se necesitaba</td><td>It's what was needed / that's exactly it</td><td class="nt">Formal/neutral</td><td class="hl" style="color:var(--tx-m);">"Esta solución es exactamente lo que se necesitaba."</td></tr>
+          <tr><td class="hl">Sin necesidad de</td><td>Without needing to / without the need for</td><td class="nt">Formal</td><td class="hl" style="color:var(--tx-m);">"Puede entrar sin necesidad de reserva."</td></tr>
+          <tr><td class="hl">Necesitamos hablar</td><td>We need to talk (always serious!)</td><td class="nt">Universal</td><td class="hl" style="color:var(--tx-m);">Three of the most dreaded words in any language. Always signals a serious conversation.</td></tr>
+        </table>
+      </div>
+
+      <div class="dlg">
+        <div class="dlg-scene">😄 Amina and friends — mixed register, idioms flowing naturally.</div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">Amina, necesitamos hablar.</div><div class="en">Amina, we need to talk.</div><div class="nt">😬 Three words that cause instant panic!</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Dios mío! ¿Qué pasó?</div><div class="en">Oh my God! What happened?</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">Ja, ja, ja. Nada grave. Solo necesito que me ayudes a escoger un vestido para la fiesta.</div><div class="en">Ha ha ha. Nothing serious. I just need you to help me choose a dress for the party.</div><div class="nt">Sara used the dreadful phrase then immediately reveals it's trivial — classic humor!</div></div></div>
+        <div class="msg"><div class="bbl"><div class="sp" style="color:var(--lil-m);">👩🏾 Amina</div><div class="es">¡Sara! ¡Me diste un susto! ¡No necesito ese estrés!</div><div class="en">Sara! You scared me! I don't need that stress!</div></div></div>
+        <div class="msg r"><div class="bbl"><div class="sp" style="color:var(--pnk-m);">👩 Sara</div><div class="es">¡Lo que necesitabas! ¡Un poco de emoción en la vida! Venga, mira estos vestidos...</div><div class="en">Just what you needed! A little excitement in life! Come on, look at these dresses...</div><div class="nt">🌟 "¡Lo que necesitabas!" — imperfect of the idiom, gentle sarcasm/teasing</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">NECESITAR + Other Verb Structures — Advanced Combinations</div>
+  <div class="tw">
+    <table class="vt">
+      <tr><th>Structure</th><th>Example</th><th>English</th><th>Notes</th></tr>
+      <tr><td class="hl">necesitar + seguir + -ndo</td><td>Necesito seguir practicando.</td><td>I need to keep practising.</td><td class="nt">seguir + gerund = to keep doing</td></tr>
+      <tr><td class="hl">necesitar + poder + inf.</td><td>Necesito poder concentrarme.</td><td>I need to be able to concentrate.</td><td class="nt">Double infinitive chain</td></tr>
+      <tr><td class="hl">necesitar + dejar de + inf.</td><td>Necesitas dejar de fumar.</td><td>You need to stop smoking.</td><td class="nt">dejar de = to stop doing</td></tr>
+      <tr><td class="hl">necesitar + empezar a + inf.</td><td>Necesitamos empezar a estudiar.</td><td>We need to start studying.</td><td class="nt">empezar a = to start doing</td></tr>
+      <tr><td class="hl">necesitar + volver a + inf.</td><td>Necesita volver a intentarlo.</td><td>She needs to try again.</td><td class="nt">volver a = to do again</td></tr>
+      <tr><td class="hl">necesitar + terminar de + inf.</td><td>Necesito terminar de leer esto.</td><td>I need to finish reading this.</td><td class="nt">terminar de = to finish doing</td></tr>
+      <tr><td class="hl">necesitar + intentar + inf.</td><td>Necesito intentar hablar con ella.</td><td>I need to try talking to her.</td><td class="nt">Try + action chain</td></tr>
+      <tr><td class="hl">necesitar + saber + inf.</td><td>Necesitas saber cocinar.</td><td>You need to know how to cook.</td><td class="nt">saber + inf. = to know how to</td></tr>
+    </table>
+  </div>
+
+  <div class="qc" id="q6">
+    <div class="qbdg">Module 6 Quiz</div>
+    <div class="qq">In a job advert: "Se necesitan personas bilingües." Why "necesitan" (plural) not "necesita" (singular)?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q6',this,'w')">Because "personas" is feminine — feminine nouns take plural verbs</button>
+      <button class="qopt" onclick="chk('q6',this,'c')">Because "personas bilingües" is plural — the verb agrees with the noun that follows "se necesita/n"</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Random choice — both forms are always interchangeable</button>
+      <button class="qopt" onclick="chk('q6',this,'w')">Because job ads always use the plural form regardless of the noun</button>
+    </div>
+    <div class="qfb" id="q6-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(7)">Next: Style & Culture →</button>
+</div>
+
+<!-- ═══════════ MODULE 7 ═══════════ -->
+<div class="mod m7" id="mod7">
+  <div class="mhd">
+    <div class="micon" style="background:var(--lil-l);">🌍</div>
+    <div class="mhd-info">
+      <h2>Módulo 7: Estilo, Pronunciación y Cultura</h2>
+      <p>NECESITAR across formal and native registers, regional variations, style tips to sound more natural, and full pronunciation mastery of every form.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~14 min</span><span class="ltag" style="background:var(--lil-l);color:var(--lil-d);">Style & Culture</span></div>
+  </div>
+
+  <div class="sl">Formal vs Native — The Complete NECESITAR Style Guide</div>
+  <div style="overflow-x:auto;margin:.5rem 0 1.2rem;">
+    <table class="vt">
+      <tr><th>Situation</th><th>📖 Formal</th><th>💬 Native / Casual</th></tr>
+      <tr><td><strong>Asking for something</strong></td><td class="hl" style="color:var(--tx-m);font-style:italic;">Necesitaría su asistencia para este asunto.</td><td class="hl" style="color:var(--tx-m);font-style:italic;">Necesito que me eches una mano.</td></tr>
+      <tr><td><strong>Telling someone they don't need to</strong></td><td class="hl" style="color:var(--tx-m);font-style:italic;">No es necesario que usted esté presente.</td><td class="hl" style="color:var(--tx-m);font-style:italic;">No hace falta que vengas. / No necesitas venir.</td></tr>
+      <tr><td><strong>Urgency</strong></td><td class="hl" style="color:var(--tx-m);font-style:italic;">Requiero asistencia médica inmediata.</td><td class="hl" style="color:var(--tx-m);font-style:italic;">¡Necesito un médico ya! / ¡Es urgente!</td></tr>
+      <tr><td><strong>Professional need</strong></td><td class="hl" style="color:var(--tx-m);font-style:italic;">Se requiere experiencia demostrable en el sector.</td><td class="hl" style="color:var(--tx-m);font-style:italic;">Se necesita experiencia. / Hay que tener experiencia.</td></tr>
+      <tr><td><strong>Emotional need</strong></td><td class="hl" style="color:var(--tx-m);font-style:italic;">Requiero apoyo en este momento difícil.</td><td class="hl" style="color:var(--tx-m);font-style:italic;">Te necesito. / Necesito que estés aquí.</td></tr>
+      <tr><td><strong>Instruction/rule</strong></td><td class="hl" style="color:var(--tx-m);font-style:italic;">Es imprescindible presentar documentación.</td><td class="hl" style="color:var(--tx-m);font-style:italic;">Se necesita el pasaporte. / Hay que traer el DNI.</td></tr>
+    </table>
+  </div>
+
+  <div class="cmp">
+    <div class="cl"><h4>🇪🇸 Spain Usage</h4><p>In Spain, <em>necesitar</em> is used freely at all levels. The word <em>falta</em> is also very commonly used as a softer synonym: <em>"¿Qué te falta?"</em> (What do you lack/need?) and <em>"No hace falta"</em> (There's no need / it's not necessary). Native speakers swap between necesitar and "hacer falta" constantly.</p></div>
+    <div class="cr"><h4>🌎 Latin America Usage</h4><p>In Mexico, Colombia and Venezuela, <em>necesitar</em> is used identically but the conditional <em>necesitaría</em> for polite requests is more common. <em>"¿Me necesitas?"</em> (Do you need me?) is also used as an emotional/romantic expression far more freely than in Spain.</p></div>
+  </div>
+
+  <div class="cul">The phrase <strong>"Necesitamos hablar"</strong> (We need to talk) holds the same cultural weight in Spanish as in English — it universally signals a serious, potentially difficult conversation ahead. No matter the language, these three words cause the same stomach drop. In informal Mexican Spanish, people often say <em>"tenemos que hablar"</em> (we have to talk) with equal gravitas. The dread is cross-cultural.</div>
+
+  <div class="sl">NECESITAR Pronunciation — Every Form Mastered</div>
+  <div class="pbox">
+    <div class="plbl">Complete Pronunciation Guide — NECESITAR</div>
+    <div class="ptxt">
+      <strong>The infinitive:</strong> ne-ce-si-<strong>TAR</strong> → <span class="ipa">ne-se-see-TAR</span><br>
+      C before E/I: S in Latin America · soft TH in Spain<br><br>
+      <strong>Present tense:</strong><br>
+      <em>necesito</em> <span class="ipa">ne-se-SEE-to</span> · <em>necesitas</em> <span class="ipa">ne-se-SEE-tas</span> · <em>necesita</em> <span class="ipa">ne-se-SEE-ta</span><br>
+      <em>necesitamos</em> <span class="ipa">ne-se-see-TA-mos</span> · <em>necesitan</em> <span class="ipa">ne-se-SEE-tan</span><br><br>
+      <strong>Preterite:</strong><br>
+      <em>necesité</em> <span class="ipa">ne-se-see-TEH</span> · <em>necesitó</em> <span class="ipa">ne-se-see-TOH</span> (note written accent marks on both!)<br>
+      <em>necesitaron</em> <span class="ipa">ne-se-see-TA-ron</span><br><br>
+      <strong>Imperfect:</strong><br>
+      <em>necesitaba</em> <span class="ipa">ne-se-see-TA-ba</span> · <em>necesitaban</em> <span class="ipa">ne-se-see-TA-ban</span><br><br>
+      <strong>Future:</strong> <em>necesitaré</em> <span class="ipa">ne-se-see-ta-REH</span> · <em>necesitarán</em> <span class="ipa">ne-se-see-ta-RAN</span><br><br>
+      <strong>8 sentences to read aloud for practice:</strong><br>
+      1. Necesito llamarte ahora mismo. <span class="ipa">ne-se-SEE-to ya-MAR-te</span><br>
+      2. Ella necesitaba más tiempo para terminar. <span class="ipa">ne-se-see-TA-ba</span><br>
+      3. Necesitamos hablar urgentemente. <span class="ipa">ne-se-see-TA-mos a-BLAR</span><br>
+      4. ¿Necesitas ayuda con el proyecto? <span class="ipa">ne-se-SEE-tas a-YOO-da</span><br>
+      5. Se necesitan tres personas para moverlo. <span class="ipa">ne-se-SEE-tan</span><br>
+      6. No necesitaré tu ayuda — puedo sola. <span class="ipa">ne-se-see-ta-REH</span><br>
+      7. Necesité pedir un préstamo para comprarlo. <span class="ipa">ne-se-see-TEH</span><br>
+      8. Necesita que alguien le diga la verdad. <span class="ipa">ne-se-SEE-ta · DEE-ga</span>
+    </div>
+  </div>
+
+  <div class="qc" id="q7">
+    <div class="qbdg">Module 7 Quiz</div>
+    <div class="qq">Your Spanish friend says "No hace falta que vengas." What does this mean and which verb is a synonym of necesitar here?</div>
+    <div class="qo">
+      <button class="qopt" onclick="chk('q7',this,'w')">There's no time for you to come — hacer = time</button>
+      <button class="qopt" onclick="chk('q7',this,'c')">You don't need to come — "hacer falta" is a synonym of "necesitar" meaning "to be needed/necessary"</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">It's not making sense for you to come — falta = mistake</button>
+      <button class="qopt" onclick="chk('q7',this,'w')">You are missing out on coming — falta = absence</button>
+    </div>
+    <div class="qfb" id="q7-fb"></div>
+  </div>
+  <button class="nxt" onclick="go(8)">Final Module: Worksheet →</button>
+</div>
+
+<!-- ═══════════ MODULE 8 — WORKSHEET ═══════════ -->
+<div class="mod m8" id="mod8">
+  <div class="mhd">
+    <div class="micon" style="background:var(--pnk-l);">📝</div>
+    <div class="mhd-info">
+      <h2>Módulo 8: Hoja de Práctica Completa — The Full NECESITAR Worksheet</h2>
+      <p>A comprehensive 30-question worksheet covering all uses, all tenses, infinitive combinations, translation, error correction and creative writing.</p>
+    </div>
+    <div class="mmeta"><span class="ttag">⏱ ~30 min</span><span class="ltag" style="background:var(--pnk-l);color:var(--pnk-d);">Full Worksheet</span></div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="sl">SECTION A — Conjugation Drill</div>
+  <div class="ws">
+    <div class="ws-title">⚡ A: Write the correct form of NECESITAR</div>
+    <div class="ws-sub">Conjugate NECESITAR in the tense and person shown.</div>
+    <div class="ws-q">1. Yo ________ (present) hablar contigo ahora mismo. <input class="blank" id="a1" placeholder="..."/></div>
+    <div class="ws-q">2. Ella ________ (present) descansar — está muy cansada. <input class="blank" id="a2" placeholder="..."/></div>
+    <div class="ws-q">3. Nosotros ________ (present) más información antes de decidir. <input class="blank" id="a3" placeholder="..."/></div>
+    <div class="ws-q">4. ¿Tú ________ (present) ayuda con el formulario? <input class="blank" id="a4" placeholder="..."/></div>
+    <div class="ws-q">5. Ellos ________ (preterite) tres días para completar el proyecto. <input class="blank" id="a5" placeholder="..."/></div>
+    <div class="ws-q">6. De niño, él siempre ________ (imperfect) que le repitieran todo dos veces. <input class="blank" id="a6" placeholder="..."/></div>
+    <div class="ws-q">7. Mañana yo ________ (future) salir temprano para llegar a tiempo. <input class="blank" id="a7" placeholder="..."/></div>
+    <div class="ws-q">8. Si tuviéramos más fondos, ________ (conditional, nosotros) contratar más personal. <input class="blank" id="a8" placeholder="..."/></div>
+    <div class="ws-q">9. Espero que ella no ________ (present subj.) nuestra ayuda — es muy independiente. <input class="blank" id="a9" placeholder="..."/></div>
+    <div class="ws-q">10. Siguen ________ (gerund) más tiempo — el proyecto no acaba. <input class="blank" id="a10" placeholder="..."/></div>
+    <button class="check-btn" onclick="checkA()">Check Section A ✓</button>
+    <div class="ws-fb" id="a-fb"></div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="sl">SECTION B — NECESITAR + Infinitive Builder</div>
+  <div class="ws">
+    <div class="ws-title">🔗 B: Combine NECESITAR with the correct infinitive</div>
+    <div class="ws-sub">Write the complete sentence using NECESITAR + infinitive in the tense shown.</div>
+    <div class="ws-q">11. (yo / present) ___ to go to the supermarket before it closes. <br><input class="blank" id="b1" placeholder="Necesito ir..." style="min-width:280px;"/></div>
+    <div class="ws-q">12. (ella / imperfect) She needed to call the doctor but didn't have the number.<br><input class="blank" id="b2" placeholder="Necesitaba llamar..." style="min-width:280px;"/></div>
+    <div class="ws-q">13. (nosotros / future) We will need to buy new books for next term.<br><input class="blank" id="b3" placeholder="Necesitaremos comprar..." style="min-width:280px;"/></div>
+    <div class="ws-q">14. (tú / negative present) You don't need to apologise — it wasn't your fault.<br><input class="blank" id="b4" placeholder="No necesitas disculparte..." style="min-width:280px;"/></div>
+    <div class="ws-q">15. (ellos / preterite) They needed to ask for permission before entering.<br><input class="blank" id="b5" placeholder="Necesitaron pedir..." style="min-width:280px;"/></div>
+    <button class="check-btn" onclick="checkB()">Reveal Section B Answers ✓</button>
+    <div class="ws-fb" id="b-fb"></div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="sl">SECTION C — NECESITAR + que + Subjunctive</div>
+  <div class="ws">
+    <div class="ws-title">🌀 C: Complete with NECESITAR + que + correct subjunctive</div>
+    <div class="ws-sub">Remember: necesitar + que triggers the subjunctive when subjects are different!</div>
+    <div class="ws-q">16. El médico necesita que el paciente ________ (tomar) la medicación cada 8 horas. <input class="blank" id="c1" placeholder="..."/></div>
+    <div class="ws-q">17. Necesito que tú ________ (ser) honesta conmigo ahora mismo. <input class="blank" id="c2" placeholder="..."/></div>
+    <div class="ws-q">18. ¿Necesitas que nosotros ________ (traer) algo a la fiesta? <input class="blank" id="c3" placeholder="..."/></div>
+    <div class="ws-q">19. La empresa necesita que los empleados ________ (llegar) puntuales cada día. <input class="blank" id="c4" placeholder="..."/></div>
+    <div class="ws-q">20. Necesitamos que alguien ________ (quedarse) a cuidar a los niños esta noche. <input class="blank" id="c5" placeholder="..."/></div>
+    <button class="check-btn" onclick="checkC()">Check Section C ✓</button>
+    <div class="ws-fb" id="c-fb"></div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="sl">SECTION D — Error Correction</div>
+  <div class="ws">
+    <div class="ws-title">🔧 D: Find and fix the mistake in each sentence</div>
+    <div class="ws-q">21. "Necesito de agua urgentemente." → Fix: <input class="blank" id="d1" placeholder="..." style="min-width:200px;"/></div>
+    <div class="ws-q">22. "Necesito que tú venir mañana." → Fix: <input class="blank" id="d2" placeholder="..." style="min-width:200px;"/></div>
+    <div class="ws-q">23. "Se necesita veinte personas para el evento." → Fix: <input class="blank" id="d3" placeholder="..." style="min-width:200px;"/></div>
+    <div class="ws-q">24. "Ella necesito hablar con el director." → Fix: <input class="blank" id="d4" placeholder="..." style="min-width:200px;"/></div>
+    <div class="ws-q">25. "Necesito que ella viene pronto." → Fix: <input class="blank" id="d5" placeholder="..." style="min-width:200px;"/></div>
+    <button class="check-btn" onclick="checkD()">Reveal Section D Answers ✓</button>
+    <div class="ws-fb" id="d-fb"></div>
+  </div>
+
+  <!-- SECTION E -->
+  <div class="sl">SECTION E — Translation into Spanish</div>
+  <div class="ws">
+    <div class="ws-title">🌍 E: Translate using NECESITAR + the correct structure</div>
+    <div class="ws-q">26. "Experienced teacher needed. Spanish and English required." (job ad — use se necesita/n)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="Se necesita..."></textarea></div>
+    <div class="ws-q">27. "I need to keep practising every day." (use necesitar + seguir + gerund)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="Necesito seguir..."></textarea></div>
+    <div class="ws-q">28. "You didn't need to buy flowers — you're too kind!" (past tense)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="No necesitabas..."></textarea></div>
+    <div class="ws-q">29. "They would need us to work on weekends." (conditional + que + subj.)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="Necesitarían que..."></textarea></div>
+    <div class="ws-q">30. "The only thing she needed was someone to listen to her." (imperfect)<br><textarea style="width:100%;border:1.5px solid var(--lil-l);border-radius:8px;padding:8px;font-family:'Nunito',sans-serif;font-size:13px;margin-top:5px;resize:none;height:50px;" placeholder="Lo único que necesitaba..."></textarea></div>
+    <button class="check-btn" onclick="checkE()">Reveal Section E Model Answers ✓</button>
+    <div class="ws-fb" id="e-fb"></div>
+  </div>
+
+  <!-- CREATIVE WRITING -->
+  <div class="sl">SECTION F — Creative Writing Challenge</div>
+  <div class="ws">
+    <div class="ws-title">✍️ F: Write your own paragraph — 8-10 sentences using NECESITAR in at least 5 different ways</div>
+    <div class="ws-sub">Include: necesitar + noun · necesitar + infinitive (multiple tenses) · necesitar que + subjunctive · se necesita · no necesitar · at least one idiom.</div>
+    <textarea style="width:100%;border:2px solid var(--lil-m);border-radius:12px;padding:1rem;font-family:'Nunito',sans-serif;font-size:14px;resize:vertical;min-height:170px;margin-top:.5rem;" placeholder="Para aprender español necesito... También necesito que... En mi vida diaria necesito... Se necesita mucha dedicación para... No necesito que nadie me lo diga — ¡lo sé!..."></textarea>
+    <div style="margin-top:.8rem;font-size:13px;color:var(--tx-s);">
+      <strong>Checklist:</strong><br>
+      ☐ necesitar + noun (e.g. necesito tiempo)<br>
+      ☐ necesitar + infinitive present tense<br>
+      ☐ necesitar + infinitive past tense (imperfect or preterite)<br>
+      ☐ necesitar que + subjunctive<br>
+      ☐ se necesita / se necesitan<br>
+      ☐ no necesitar (negation)<br>
+      ☐ one set phrase or idiom
+    </div>
+  </div>
+
+  <!-- ANSWER KEY -->
+  <div class="sl">📋 Complete Answer Key</div>
+  <div id="answer-key" style="display:none;">
+    <div style="background:#fff;border-radius:16px;border:2px solid var(--grn-m);padding:1.3rem 1.5rem;margin:.8rem 0;">
+      <div style="font-size:11px;font-weight:800;color:var(--grn-m);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.9rem;">✅ FULL ANSWER KEY</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;font-size:13.5px;">
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>1.</strong> <span class="ans">necesito</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>2.</strong> <span class="ans">necesita</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>3.</strong> <span class="ans">necesitamos</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>4.</strong> <span class="ans">necesitas</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>5.</strong> <span class="ans">necesitaron</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>6.</strong> <span class="ans">necesitaba</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>7.</strong> <span class="ans">necesitaré</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>8.</strong> <span class="ans">necesitaríamos</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>9.</strong> <span class="ans">necesite</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>10.</strong> <span class="ans">necesitando</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>11.</strong> <span class="ans">Necesito ir al supermercado antes de que cierre.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>12.</strong> <span class="ans">Necesitaba llamar al médico pero no tenía el número.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>13.</strong> <span class="ans">Necesitaremos comprar libros nuevos para el próximo trimestre.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>14.</strong> <span class="ans">No necesitas disculparte — no fue tu culpa.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>15.</strong> <span class="ans">Necesitaron pedir permiso antes de entrar.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>16.</strong> <span class="ans">tome</span> (subj. of tomar)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>17.</strong> <span class="ans">seas</span> (subj. of ser, tú)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>18.</strong> <span class="ans">traigamos</span> (subj. of traer, nosotros)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>19.</strong> <span class="ans">lleguen</span> (subj. of llegar, ellos)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>20.</strong> <span class="ans">se quede</span> (subj. of quedarse, alguien)</div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>21.</strong> <span class="ans">Remove "de" → Necesito agua urgentemente</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>22.</strong> <span class="ans">venir → vengas (subj. after que)</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>23.</strong> <span class="ans">necesita → se necesitan (plural: veinte personas)</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>24.</strong> <span class="ans">necesito → necesita (ella = necesita)</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>25.</strong> <span class="ans">viene → venga (subjunctive after que)</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>26.</strong> <span class="ans">Se necesita profesor/a con experiencia. Se necesitan español e inglés.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>27.</strong> <span class="ans">Necesito seguir practicando cada día.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>28.</strong> <span class="ans">No necesitabas comprar flores — eres demasiado amable.</span></div>
+        <div style="padding:6px 0;border-bottom:1px dashed rgba(200,180,227,.25);"><strong>29.</strong> <span class="ans">Necesitarían que trabajáramos los fines de semana.</span></div>
+        <div style="padding:6px 0;"><strong>30.</strong> <span class="ans">Lo único que necesitaba era que alguien la escuchara.</span></div>
+      </div>
+    </div>
+  </div>
+  <button class="check-btn" onclick="document.getElementById('answer-key').style.display='block';this.style.display='none';" style="margin-top:.5rem;">📋 Show Complete Answer Key</button>
+
+  <div id="endZone" style="margin-top:1.2rem;">
+    <button class="nxt" onclick="finish()" style="background:linear-gradient(135deg,var(--pnk-m),var(--lil-m));">
+      ⚡ ¡He dominado NECESITAR! — Finish the Course
+    </button>
+  </div>
+
+  <div id="doneDiv" style="display:none;">
+    <div class="done">
+      <span class="trophy">⚡</span>
+      <h2>¡Lo lograste — ya dominas NECESITAR!</h2>
+      <p>You have mastered the full NECESITAR course — every tense (present, preterite, imperfect, future, conditional, subjunctive), all six uses from noun objects to the impersonal SE NECESITA, the complete infinitive combination system, the life-changing NECESITAR + que + subjunctive structure, idiomatic expressions including "¡Lo que necesitaba!" and "Necesitamos hablar," formal vs native register, pronunciation of every single form, and 30 practice questions with model answers.</p>
+      <div class="score-ring"><span id="snum">—</span><span>Quiz Score</span></div>
+      <p style="margin-top:1rem;"><strong>Your next verb:</strong> PODER (to be able to / can) follows beautiful patterns and pairs naturally with NECESITAR: <em>"Necesito poder estudiar más"</em> / <em>"¿Puedes ayudarme? Necesito que puedas venir."</em> Master PODER next and your modal verb system will be complete.</p>
+      <p style="margin-top:.9rem;font-size:1.05rem;font-weight:800;color:var(--lil-d);">¡Todo lo que necesitas ya lo tienes! Everything you need — you already have it! 💜⚡</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.pg -->
+
+<script>
+const TOTAL=7;let scores={};
+function go(n){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.getElementById('mod'+n).classList.add('active');
+  document.querySelectorAll('.nb').forEach((b,i)=>{b.classList.remove('active');if(i===n-1)b.classList.add('active');});
+  document.getElementById('prog').style.width=((n-1)/8*100+12.5)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk(id,btn,r){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.qopt').forEach(o=>{o.disabled=true;});
+  const fb=document.getElementById(id+'-fb');
+  if(r==='c'){btn.classList.add('ok');fb.textContent='✓ ¡Correcto! ¡Perfecto!';fb.className='qfb y';scores[id]=1;}
+  else{btn.classList.add('no');sec.querySelectorAll('.qopt').forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes(",'c'"))o.classList.add('ok');});fb.textContent='✗ Not quite — correct answer highlighted!';fb.className='qfb n';scores[id]=0;}
+}
+const ansA={a1:'necesito',a2:'necesita',a3:'necesitamos',a4:'necesitas',a5:'necesitaron',a6:'necesitaba',a7:'necesitaré',a8:'necesitaríamos',a9:'necesite',a10:'necesitando'};
+const ansC={c1:'tome',c2:'seas',c3:'traigamos',c4:'lleguen',c5:'se quede'};
+function checkA(){
+  let s=0;
+  for(let k in ansA){const el=document.getElementById(k);const v=el.value.trim().toLowerCase();if(v===ansA[k]){s++;el.style.borderColor='var(--grn-m)';el.style.background='var(--grn-l)';}else{el.style.borderColor='var(--pnk-m)';el.style.background='var(--pnk-l)';}}
+  const fb=document.getElementById('a-fb');fb.textContent=`Score: ${s}/10. ${s===10?'¡Perfecto!':s>=7?'¡Muy bien!':s>=4?'¡Bien — sigue practicando!':'Review Module 2 conjugation tables.'}`;fb.style.color=s>=8?'var(--grn-m)':'var(--pnk-d)';
+}
+function checkB(){
+  const fb=document.getElementById('b-fb');
+  fb.innerHTML='<strong>Model answers:</strong><br>11. Necesito ir al supermercado antes de que cierre.<br>12. Necesitaba llamar al médico pero no tenía el número.<br>13. Necesitaremos comprar libros nuevos para el próximo trimestre.<br>14. No necesitas disculparte — no fue tu culpa.<br>15. Necesitaron pedir permiso antes de entrar.';
+  fb.style.color='var(--lil-d)';
+}
+function checkC(){
+  let s=0;
+  for(let k in ansC){const el=document.getElementById(k);const v=el.value.trim().toLowerCase();if(v===ansC[k]||v===ansC[k].replace(' ','')){s++;el.style.borderColor='var(--grn-m)';el.style.background='var(--grn-l)';}else{el.style.borderColor='var(--pnk-m)';el.style.background='var(--pnk-l)';}}
+  const fb=document.getElementById('c-fb');fb.textContent=`Score: ${s}/5. ${s===5?'¡Perfecto! You understand the subjunctive trigger!':s>=3?'Good — review any you missed in Module 5.':'Go back to Module 5 for subjunctive patterns.'}`;fb.style.color=s>=4?'var(--grn-m)':'var(--pnk-d)';
+}
+function checkD(){
+  document.getElementById('d-fb').innerHTML='<strong>Corrections:</strong><br>21. Remove "de" → Necesito agua urgentemente (no preposition with necesitar!)<br>22. venir → vengas — que + subjunctive, not infinitive<br>23. necesita → se necesitan — "veinte personas" is plural<br>24. necesito → necesita — ella form is necesita<br>25. viene → venga — subjunctive after necesitar que';
+  document.getElementById('d-fb').style.color='var(--lil-d)';
+}
+function checkE(){
+  document.getElementById('e-fb').innerHTML='<strong>Model answers:</strong><br>26. Se necesita profesor/a con experiencia. Se necesitan español e inglés.<br>27. Necesito seguir practicando cada día.<br>28. No necesitabas comprar flores — eres demasiado amable/generosa.<br>29. Necesitarían que trabajáramos los fines de semana.<br>30. Lo único que necesitaba era que alguien la escuchara.';
+  document.getElementById('e-fb').style.color='var(--lil-d)';
+}
+function finish(){
+  document.getElementById('endZone').style.display='none';
+  document.getElementById('doneDiv').style.display='block';
+  const c=Object.values(scores).filter(v=>v===1).length;
+  document.getElementById('snum').textContent=Math.round(c/TOTAL*100)+'%';
+  document.getElementById('prog').style.width='100%';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.add('done'));
+}
+</script>
+</body>
+</html>
